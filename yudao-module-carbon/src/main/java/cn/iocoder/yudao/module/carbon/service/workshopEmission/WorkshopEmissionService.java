@@ -1,0 +1,62 @@
+package cn.iocoder.yudao.module.carbon.service.workshopEmission;
+
+import java.util.*;
+import javax.validation.*;
+import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.*;
+import cn.iocoder.yudao.module.carbon.dal.dataobject.workshopEmission.WorkshopEmissionDO;
+import cn.iocoder.yudao.framework.common.pojo.PageResult;
+import cn.iocoder.yudao.framework.common.pojo.PageParam;
+
+/**
+ * 车间碳排放汇总 Service 接口
+ *
+ * @author 芋道源码
+ */
+public interface WorkshopEmissionService {
+
+    /**
+     * 创建车间碳排放汇总
+     *
+     * @param createReqVO 创建信息
+     * @return 编号
+     */
+    Long createWorkshopEmission(@Valid WorkshopEmissionSaveReqVO createReqVO);
+
+    /**
+     * 更新车间碳排放汇总
+     *
+     * @param updateReqVO 更新信息
+     */
+    void updateWorkshopEmission(@Valid WorkshopEmissionSaveReqVO updateReqVO);
+
+    /**
+     * 删除车间碳排放汇总
+     *
+     * @param id 编号
+     */
+    void deleteWorkshopEmission(Long id);
+
+    /**
+    * 批量删除车间碳排放汇总
+    *
+    * @param ids 编号
+    */
+    void deleteWorkshopEmissionListByIds(List<Long> ids);
+
+    /**
+     * 获得车间碳排放汇总
+     *
+     * @param id 编号
+     * @return 车间碳排放汇总
+     */
+    WorkshopEmissionDO getWorkshopEmission(Long id);
+
+    /**
+     * 获得车间碳排放汇总分页
+     *
+     * @param pageReqVO 分页查询
+     * @return 车间碳排放汇总分页
+     */
+    PageResult<WorkshopEmissionDO> getWorkshopEmissionPage(WorkshopEmissionPageReqVO pageReqVO);
+
+}
