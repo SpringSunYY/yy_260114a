@@ -15,8 +15,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
-import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.EQUIPMENT_EMISSION_NOT_EXISTS;
-import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.WORKSHOP_EMISSION_REPORT_DATE_ERROR;
+import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.*;
 
 /**
  * 设备碳排放数据 Service 实现类
@@ -46,7 +45,7 @@ public class EquipmentEmissionServiceImpl implements EquipmentEmissionService {
         if (ObjectUtil.isNotNull(createReqVO.getReportStartDate()) && ObjectUtil.isNotNull(createReqVO.getReportEndDate())) {
             //判断开始时间是否小于结束时间
             if (createReqVO.getReportStartDate().isAfter(createReqVO.getReportEndDate())) {
-                throw exception(WORKSHOP_EMISSION_REPORT_DATE_ERROR);
+                throw exception(EQUIPMENT_EMISSION_REPORT_DATE_ERROR);
             }
         }
     }

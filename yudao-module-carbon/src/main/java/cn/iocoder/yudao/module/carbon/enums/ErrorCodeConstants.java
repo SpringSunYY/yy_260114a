@@ -54,4 +54,8 @@ public interface ErrorCodeConstants {
     // ========== 设备碳排放数据 ==========
     ErrorCode EQUIPMENT_EMISSION_NOT_EXISTS = new ErrorCode(1007000101, "设备碳排放数据不存在");
     ErrorCode EQUIPMENT_EMISSION_REPORT_DATE_ERROR = new ErrorCode(1007000102, "报表开始时间不能小于结束时间");
+
+    // ========== 碳排放明细 ==========
+    ErrorCode EMISSION_DETAIL_NOT_EXISTS = new ErrorCode(1008000101, "碳排放明细不存在");
+    ErrorCode EMISSION_DETAIL_REPORT_DATE_ERROR = new ErrorCode(1008000102, "报表开始时间不能小于结束时间");
 }
