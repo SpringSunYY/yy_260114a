@@ -1,5 +1,4 @@
 import request from '@/config/axios'
-import type { Dayjs } from 'dayjs';
 
 /** 产品-物料关联信息 */
 export interface ProductMaterial {
@@ -51,4 +50,4 @@ export const ProductMaterialApi = {
   exportProductMaterial: async (params) => {
     return await request.download({ url: `/carbon/product-material/export-excel`, params })
   },
-}
+}

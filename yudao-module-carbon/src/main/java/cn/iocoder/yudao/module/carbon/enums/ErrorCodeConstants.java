@@ -40,4 +40,10 @@ public interface ErrorCodeConstants {
 
     ErrorCode ENERGY_DATA_NOT_EXISTS = new ErrorCode(100300901, "能源数据不存在");
 
+    // ========== 碳排放类型配置 ==========
+    ErrorCode EMISSION_TYPE_NOT_EXISTS = new ErrorCode(1004000101, "碳排放类型配置不存在");
+
+    // ========== 企业碳排放数据 ==========
+    ErrorCode ENTERPRISE_EMISSION_NOT_EXISTS = new ErrorCode(1005000101, "企业碳排放数据不存在");
+    ErrorCode ENTERPRISE_EMISSION_REPORT_DATE_ERROR = new ErrorCode(1005000102, "报表开始时间不能小于结束时间");
 }

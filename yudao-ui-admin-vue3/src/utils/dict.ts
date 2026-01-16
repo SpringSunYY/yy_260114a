@@ -265,5 +265,6 @@ export enum DICT_TYPE {
 
   CARBON_DATA_STATUS = 'carbon_data_status', // 数据状态: 1-草稿 2-提交 3-审核通过 4-审核驳回
 
-  CHAIN_DEPOSIT_STATUS = 'chain_deposit_status' // 数据上链状态 0-未存证 1-存证中 2-存证成功 3-存证失败
+  CHAIN_DEPOSIT_STATUS = 'chain_deposit_status', // 数据上链状态 0-未存证 1-存证中 2-存证成功 3-存证失败
+
 }

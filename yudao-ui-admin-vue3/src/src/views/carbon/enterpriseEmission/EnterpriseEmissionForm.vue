@@ -1,0 +1,317 @@
+<template>
+  <Dialog :title="dialogTitle" v-model="dialogVisible">
+    <el-form
+      ref="formRef"
+      :model="formData"
+      :rules="formRules"
+      label-width="100px"
+      v-loading="formLoading"
+    >
+      <el-row :gutter="20">
+          <el-col :span="12">
+      <el-form-item label="企业ID" prop="enterpriseId">
+        <el-input v-model="formData.enterpriseId" placeholder="请输入企业ID" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="企业统一社会信用代码" prop="enterpriseCode">
+        <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="企业名称" prop="enterpriseName">
+        <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="报告日期" prop="reportDate">
+        <el-date-picker
+          v-model="formData.reportDate"
+          type="date"
+          value-format="x"
+          placeholder="选择报告日期"
+        />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="报告开始日期" prop="reportStartDate">
+        <el-date-picker
+          v-model="formData.reportStartDate"
+          type="date"
+          value-format="x"
+          placeholder="选择报告开始日期"
+        />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="报告结束日期" prop="reportEndDate">
+        <el-date-picker
+          v-model="formData.reportEndDate"
+          type="date"
+          value-format="x"
+          placeholder="选择报告结束日期"
+        />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="总碳排放" prop="totalEmission">
+        <el-input v-model="formData.totalEmission" placeholder="请输入总碳排放" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="能源碳排放（吨CO2当量）" prop="energyEmission">
+        <el-input v-model="formData.energyEmission" placeholder="请输入能源碳排放（吨CO2当量）" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="物料碳排放（吨CO2当量）" prop="materialEmission">
+        <el-input v-model="formData.materialEmission" placeholder="请输入物料碳排放（吨CO2当量）" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="原材料碳排放" prop="rawMaterialEmission">
+        <el-input v-model="formData.rawMaterialEmission" placeholder="请输入原材料碳排放" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="辅料碳排放" prop="auxiliaryMaterialEmission">
+        <el-input v-model="formData.auxiliaryMaterialEmission" placeholder="请输入辅料碳排放" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="过程碳排放（吨CO2当量）" prop="processEmission">
+        <el-input v-model="formData.processEmission" placeholder="请输入过程碳排放（吨CO2当量）" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="计算方法" prop="calculationMethod">
+        <el-input v-model="formData.calculationMethod" placeholder="请输入计算方法" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="工业总产值（万元）" prop="totalOutputValue">
+        <el-input v-model="formData.totalOutputValue" placeholder="请输入工业总产值（万元）" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="工业增加值（万元）" prop="addedValue">
+        <el-input v-model="formData.addedValue" placeholder="请输入工业增加值（万元）" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="职工总数" prop="totalEmployees">
+        <el-input v-model="formData.totalEmployees" placeholder="请输入职工总数" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="建筑面积" prop="totalFloorArea">
+        <el-input v-model="formData.totalFloorArea" placeholder="请输入建筑面积" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="配额分配量" prop="quotaAllocation">
+        <el-input v-model="formData.quotaAllocation" placeholder="请输入配额分配量" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="配额消耗量" prop="quotaConsumption">
+        <el-input v-model="formData.quotaConsumption" placeholder="请输入配额消耗量" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="配额结余" prop="quotaBalance">
+        <el-input v-model="formData.quotaBalance" placeholder="请输入配额结余" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="数据来源" prop="dataSource">
+        <el-input v-model="formData.dataSource" placeholder="请输入数据来源" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="数据质量等级: 1-高 2-中 3-低" prop="dataQuality">
+        <el-select v-model="formData.dataQuality" placeholder="请选择数据质量等级: 1-高 2-中 3-低">
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CARBON_DATA_QUALITY)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="数据状态" prop="dataStatus">
+        <el-select v-model="formData.dataStatus" placeholder="请选择数据状态">
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CARBON_DATA_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="存证记录ID" prop="depositRecordId">
+        <el-input v-model="formData.depositRecordId" placeholder="请输入存证记录ID" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="存证状态" prop="depositStatus">
+        <el-select v-model="formData.depositStatus" placeholder="请选择存证状态">
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CHAIN_DEPOSIT_VERIFY_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="备注" prop="remark">
+        <el-input v-model="formData.remark" placeholder="请输入备注" />
+      </el-form-item>
+          </el-col>
+          <el-col :span="12">
+      <el-form-item label="扩展数据" prop="extData">
+        <el-input v-model="formData.extData" placeholder="请输入扩展数据" />
+      </el-form-item>
+          </el-col>
+      </el-row>
+    </el-form>
+    <template #footer>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">取 消</el-button>
+    </template>
+  </Dialog>
+</template>
+<script setup lang="ts">
+import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
+import { EnterpriseEmissionApi, EnterpriseEmission } from '@/api/carbon/enterpriseEmission'
+
+/** 企业碳排放数据 表单 */
+defineOptions({ name: 'EnterpriseEmissionForm' })
+
+const { t } = useI18n() // 国际化
+const message = useMessage() // 消息弹窗
+
+const dialogVisible = ref(false) // 弹窗的是否展示
+const dialogTitle = ref('') // 弹窗的标题
+const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
+const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const formData = ref({
+  id: undefined,
+  enterpriseId: undefined,
+  enterpriseCode: undefined,
+  enterpriseName: undefined,
+  reportDate: undefined,
+  reportStartDate: undefined,
+  reportEndDate: undefined,
+  totalEmission: undefined,
+  energyEmission: undefined,
+  materialEmission: undefined,
+  rawMaterialEmission: undefined,
+  auxiliaryMaterialEmission: undefined,
+  processEmission: undefined,
+  calculationMethod: undefined,
+  totalOutputValue: undefined,
+  addedValue: undefined,
+  totalEmployees: undefined,
+  totalFloorArea: undefined,
+  quotaAllocation: undefined,
+  quotaConsumption: undefined,
+  quotaBalance: undefined,
+  dataSource: undefined,
+  dataQuality: undefined,
+  dataStatus: undefined,
+  depositRecordId: undefined,
+  depositStatus: undefined,
+  remark: undefined,
+  extData: undefined
+})
+const formRules = reactive({
+  enterpriseCode: [{ required: true, message: '企业统一社会信用代码不能为空', trigger: 'blur' }],
+  enterpriseName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
+  totalEmission: [{ required: true, message: '总碳排放不能为空', trigger: 'blur' }]
+})
+const formRef = ref() // 表单 Ref
+
+/** 打开弹窗 */
+const open = async (type: string, id?: number) => {
+  dialogVisible.value = true
+  dialogTitle.value = t('action.' + type)
+  formType.value = type
+  resetForm()
+  // 修改时，设置数据
+  if (id) {
+    formLoading.value = true
+    try {
+      formData.value = await EnterpriseEmissionApi.getEnterpriseEmission(id)
+    } finally {
+      formLoading.value = false
+    }
+  }
+}
+defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+
+/** 提交表单 */
+const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+const submitForm = async () => {
+  // 校验表单
+  await formRef.value.validate()
+  // 提交请求
+  formLoading.value = true
+  try {
+    const data = formData.value as unknown as EnterpriseEmission
+    if (formType.value === 'create') {
+      await EnterpriseEmissionApi.createEnterpriseEmission(data)
+      message.success(t('common.createSuccess'))
+    } else {
+      await EnterpriseEmissionApi.updateEnterpriseEmission(data)
+      message.success(t('common.updateSuccess'))
+    }
+    dialogVisible.value = false
+    // 发送操作成功的事件
+    emit('success')
+  } finally {
+    formLoading.value = false
+  }
+}
+
+/** 重置表单 */
+const resetForm = () => {
+  formData.value = {
+    id: undefined,
+    enterpriseId: undefined,
+    enterpriseCode: undefined,
+    enterpriseName: undefined,
+    reportDate: undefined,
+    reportStartDate: undefined,
+    reportEndDate: undefined,
+    totalEmission: undefined,
+    energyEmission: undefined,
+    materialEmission: undefined,
+    rawMaterialEmission: undefined,
+    auxiliaryMaterialEmission: undefined,
+    processEmission: undefined,
+    calculationMethod: undefined,
+    totalOutputValue: undefined,
+    addedValue: undefined,
+    totalEmployees: undefined,
+    totalFloorArea: undefined,
+    quotaAllocation: undefined,
+    quotaConsumption: undefined,
+    quotaBalance: undefined,
+    dataSource: undefined,
+    dataQuality: undefined,
+    dataStatus: undefined,
+    depositRecordId: undefined,
+    depositStatus: undefined,
+    remark: undefined,
+    extData: undefined
+  }
+  formRef.value?.resetFields()
+}
+</script>
