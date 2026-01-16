@@ -207,7 +207,7 @@
               :precision="2"
               style="width: 100%"
               v-model="formData.equipmentUtilization"
-              placeholder="请输入设备利用率（%）"
+              placeholder="请输入设备利用率"
             />
           </el-form-item>
         </el-col>

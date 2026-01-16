@@ -14,8 +14,7 @@ import javax.annotation.Resource;
 import java.util.List;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
-import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.ENTERPRISE_EMISSION_REPORT_DATE_ERROR;
-import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.WORKSHOP_EMISSION_NOT_EXISTS;
+import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.*;
 
 /**
  * 车间碳排放汇总 Service 实现类
@@ -31,6 +30,7 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
 
     @Override
     public Long createWorkshopEmission(WorkshopEmissionSaveReqVO createReqVO) {
+
         validateBase(createReqVO);
         // 插入
         WorkshopEmissionDO workshopEmission = BeanUtils.toBean(createReqVO, WorkshopEmissionDO.class);
@@ -45,7 +45,7 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
         if (ObjectUtil.isNotNull(createReqVO.getReportStartDate()) && ObjectUtil.isNotNull(createReqVO.getReportEndDate())) {
             //判断开始时间是否小于结束时间
             if (createReqVO.getReportStartDate().isAfter(createReqVO.getReportEndDate())) {
-                throw exception(ENTERPRISE_EMISSION_REPORT_DATE_ERROR);
+                throw exception(WORKSHOP_EMISSION_REPORT_DATE_ERROR);
             }
         }
     }
