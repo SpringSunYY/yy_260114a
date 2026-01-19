@@ -56,13 +56,11 @@ const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   name: undefined,
-  apiKey: undefined,
   status: undefined,
   remark: undefined
 })
 const formRules = reactive({
   name: [{ required: true, message: '名称不能为空', trigger: 'blur' }],
-  apiKey: [{ required: true, message: 'APIKEY不能为空', trigger: 'blur' }],
   status: [{ required: true, message: '状态不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
@@ -114,7 +112,6 @@ const resetForm = () => {
   formData.value = {
     id: undefined,
     name: undefined,
-    apiKey: undefined,
     status: undefined,
     remark: undefined
   }

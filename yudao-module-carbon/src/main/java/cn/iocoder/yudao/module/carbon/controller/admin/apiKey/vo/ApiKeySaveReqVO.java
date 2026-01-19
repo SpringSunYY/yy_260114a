@@ -1,9 +1,9 @@
 package cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.*;
-import java.util.*;
-import javax.validation.constraints.*;
+import lombok.Data;
+
+import javax.validation.constraints.NotEmpty;
 
 @Schema(description = "管理后台 - APIKEY信息新增/修改 Request VO")
 @Data

@@ -13,11 +13,14 @@ import static cn.iocoder.yudao.framework.common.util.date.DateUtils.FORMAT_YEAR_
 @Data
 public class ApiKeyPageReqVO extends PageParam {
 
-    @Schema(description = "编号", example = "16512")
+    @Schema(description = "编号", example = "1024")
     private Long id;
 
-    @Schema(description = "名称", example = "芋艿")
+    @Schema(description = "名称", example = "王五")
     private String name;
+
+    @Schema(description = "AK", example = "5690")
+    private String accessKeyId;
 
     @Schema(description = "状态", example = "1")
     private String status;

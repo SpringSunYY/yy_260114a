@@ -14,21 +14,21 @@ import java.time.LocalDateTime;
 @ExcelIgnoreUnannotated
 public class ApiKeyRespVO {
 
-    @Schema(description = "编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "16512")
+    @Schema(description = "编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "30198")
     @ExcelProperty("编号")
     private Long id;
 
-    @Schema(description = "名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "芋艿")
+    @Schema(description = "名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "王五")
     @ExcelProperty("名称")
     private String name;
 
-    @Schema(description = "APIKEY", requiredMode = Schema.RequiredMode.REQUIRED)
-    @ExcelProperty("APIKEY")
-    private String apiKey;
+    @Schema(description = "AK", requiredMode = Schema.RequiredMode.REQUIRED, example = "5690")
+    @ExcelProperty("AK")
+    private String accessKeyId;
 
     @Schema(description = "状态", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
     @ExcelProperty(value = "状态", converter = DictConvert.class)
-    @DictFormat("carbon_api_key_status")
+    @DictFormat("carbon_api_key_status") // TODO 代码优化：建议设置到对应的 DictTypeConstants 枚举类中
     private String status;
 
     @Schema(description = "备注", example = "你说的对")

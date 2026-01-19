@@ -32,13 +32,18 @@ public class ApiKeyDO extends BaseDO {
      */
     private String name;
     /**
-     * APIKEY
+     * AK
      */
-    private String apiKey;
+    private String accessKeyId;
     /**
      * 状态
+     *
      */
     private String status;
+    /**
+     * SK
+     */
+    private String secretAccessKey;
     /**
      * 备注
      */
