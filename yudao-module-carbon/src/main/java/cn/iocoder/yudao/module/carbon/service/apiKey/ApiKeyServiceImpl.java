@@ -4,6 +4,7 @@ import cn.hutool.core.util.IdUtil;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeyPageReqVO;
+import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeyRestSKReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeySaveReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.apiKey.ApiKeyDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.apiKey.ApiKeyMapper;
@@ -69,6 +70,16 @@ public class ApiKeyServiceImpl implements ApiKeyService {
         // 更新
         ApiKeyDO updateObj = BeanUtils.toBean(updateReqVO, ApiKeyDO.class);
         apiKeyMapper.updateById(updateObj);
+    }
+
+    @Override
+    public int resetApiKeySK(ApiKeyRestSKReqVO reqVO) {
+        // 校验存在
+        validateApiKeyExists(reqVO.getId());
+        String password = encodePassword(reqVO.getSecretAccessKey());
+        reqVO.setSecretAccessKey(password);
+        ApiKeyDO apiKey = BeanUtils.toBean(reqVO, ApiKeyDO.class);
+        return apiKeyMapper.updateById(apiKey);
     }
 
     @Override

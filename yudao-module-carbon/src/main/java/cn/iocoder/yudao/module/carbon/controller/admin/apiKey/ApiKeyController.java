@@ -45,6 +45,13 @@ public class ApiKeyController {
         return success(apiKeyService.createApiKey(createReqVO));
     }
 
+    @PutMapping("/reset")
+    @PreAuthorize("@ss.hasPermission('carbon:api-key:create')")
+    @Operation(summary = "重置APIKEY-SK信息")
+    public CommonResult<Integer> resetApiKeySK(@Valid @RequestBody ApiKeyRestSKReqVO reqVO) {
+        return success(apiKeyService.resetApiKeySK(reqVO));
+    }
+
     @PutMapping("/update")
     @Operation(summary = "更新APIKEY信息")
     @PreAuthorize("@ss.hasPermission('carbon:api-key:update')")

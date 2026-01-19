@@ -28,7 +28,7 @@ public class ApiKeyRespVO {
 
     @Schema(description = "状态", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
     @ExcelProperty(value = "状态", converter = DictConvert.class)
-    @DictFormat("carbon_api_key_status") // TODO 代码优化：建议设置到对应的 DictTypeConstants 枚举类中
+    @DictFormat("carbon_api_key_status")
     private String status;
 
     @Schema(description = "备注", example = "你说的对")

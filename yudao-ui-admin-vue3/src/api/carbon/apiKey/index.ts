@@ -1,14 +1,19 @@
 import request from '@/config/axios'
-import type { Dayjs } from 'dayjs';
 
 /** APIKEY信息信息 */
 export interface ApiKey {
-          id: number; // 编号
-          name?: string; // 名称
-          apiKey?: string; // APIKEY
-          status?: string; // 状态
-          remark: string; // 备注
-  }
+  id: number; // 编号
+  name?: string; // 名称
+  apiKey?: string; // APIKEY
+  status?: string; // 状态
+  remark: string; // 备注
+}
+
+export interface ApiKeyResetSecretAccessKey {
+  id: number // 编号
+  name?: string;
+  secretAccessKey?: string // sk
+}
 
 // APIKEY信息 API
 export const ApiKeyApi = {
@@ -30,6 +35,11 @@ export const ApiKeyApi = {
   // 修改APIKEY信息
   updateApiKey: async (data: ApiKey) => {
     return await request.put({ url: `/carbon/api-key/update`, data })
+  },
+
+  //重置sk
+  resetSecretAccessKey: async (data: ApiKeyResetSecretAccessKey) => {
+    return await request.put({ url: `/carbon/api-key/reset`, data })
   },
 
   // 删除APIKEY信息

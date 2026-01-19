@@ -1,11 +1,13 @@
 package cn.iocoder.yudao.module.carbon.service.apiKey;
 
-import java.util.*;
-import javax.validation.*;
-import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.*;
-import cn.iocoder.yudao.module.carbon.dal.dataobject.apiKey.ApiKeyDO;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
-import cn.iocoder.yudao.framework.common.pojo.PageParam;
+import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeyPageReqVO;
+import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeyRestSKReqVO;
+import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeySaveReqVO;
+import cn.iocoder.yudao.module.carbon.dal.dataobject.apiKey.ApiKeyDO;
+
+import javax.validation.Valid;
+import java.util.List;
 
 /**
  * APIKEY信息 Service 接口
@@ -30,6 +32,14 @@ public interface ApiKeyService {
     void updateApiKey(@Valid ApiKeySaveReqVO updateReqVO);
 
     /**
+     * 重置APIKEY信息
+     *
+     * @param reqVO 重置信息
+     * @return 编号
+     */
+    int resetApiKeySK(@Valid ApiKeyRestSKReqVO reqVO);
+
+    /**
      * 删除APIKEY信息
      *
      * @param id 编号
@@ -37,10 +47,10 @@ public interface ApiKeyService {
     void deleteApiKey(Long id);
 
     /**
-    * 批量删除APIKEY信息
-    *
-    * @param ids 编号
-    */
+     * 批量删除APIKEY信息
+     *
+     * @param ids 编号
+     */
     void deleteApiKeyListByIds(List<Long> ids);
 
     /**

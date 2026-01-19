@@ -138,6 +138,14 @@
           </el-button>
           <el-button
             link
+            type="primary"
+            @click="handleResetPwd(scope.row)"
+            v-hasPermi="['carbon:api-key:create']"
+          >
+            重置
+          </el-button>
+          <el-button
+            link
             type="danger"
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['carbon:api-key:delete']"
@@ -161,11 +169,11 @@
 </template>
 
 <script setup lang="ts">
-import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE, getStrDictOptions } from '@/utils/dict'
 import { isEmpty } from '@/utils/is'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
-import { ApiKeyApi, ApiKey } from '@/api/carbon/apiKey'
+import { ApiKey, ApiKeyApi, ApiKeyResetSecretAccessKey } from '@/api/carbon/apiKey'
 import ApiKeyForm from './ApiKeyForm.vue'
 
 /** APIKEY信息 列表 */
@@ -199,6 +207,17 @@ const getList = async () => {
   } finally {
     loading.value = false
   }
+}
+
+const handleResetPwd = async (row: ApiKeyResetSecretAccessKey) => {
+  try {
+    // 重置的二次确认
+    const result = await message.prompt('请输入"' + row.name + '"的新密码', t('common.reminder'))
+    const password = result.value
+    // 发起重置
+    await ApiKeyApi.resetSecretAccessKey({ id: row.id, secretAccessKey: password })
+    message.success('修改成功，新密码是：' + password)
+  } catch {}
 }
 
 /** 搜索按钮操作 */
