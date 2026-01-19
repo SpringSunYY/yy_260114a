@@ -8,6 +8,7 @@ import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeyRestSKReq
 import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeySaveReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.apiKey.ApiKeyDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.apiKey.ApiKeyMapper;
+import cn.iocoder.yudao.module.carbon.enums.CarbonApiKeyStatusEnum;
 import cn.iocoder.yudao.module.infra.api.config.ConfigApi;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,7 @@ import java.util.List;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.API_KEY_NOT_EXISTS;
+import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.API_KEY_STATUS_2;
 import static cn.iocoder.yudao.module.system.service.user.AdminUserServiceImpl.USER_INIT_PASSWORD_KEY;
 
 /**
@@ -111,6 +113,24 @@ public class ApiKeyServiceImpl implements ApiKeyService {
     @Override
     public PageResult<ApiKeyDO> getApiKeyPage(ApiKeyPageReqVO pageReqVO) {
         return apiKeyMapper.selectPage(pageReqVO);
+    }
+
+    @Override
+    public ApiKeyDO validateApiKey(String accessKeyId, String secretAccessKey) {
+        // 根据AK查询APIKEY信息
+        ApiKeyDO apiKey = apiKeyMapper.selectByAccessKeyId(accessKeyId);
+        if (apiKey == null) {
+            throw exception(API_KEY_NOT_EXISTS);
+        }
+        //如果状态禁用，则不允许使用
+        if (apiKey.getStatus().equals(CarbonApiKeyStatusEnum.CARBON_API_KEY_STATUS_2.getValue())) {
+            throw exception(API_KEY_STATUS_2);
+        }
+        // 校验SK是否正确
+        if (!passwordEncoder.matches(secretAccessKey, apiKey.getSecretAccessKey())) {
+            throw exception(API_KEY_NOT_EXISTS);
+        }
+        return apiKey;
     }
 
 }

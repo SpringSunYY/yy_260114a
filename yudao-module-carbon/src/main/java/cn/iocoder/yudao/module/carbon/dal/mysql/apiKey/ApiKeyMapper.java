@@ -1,7 +1,5 @@
 package cn.iocoder.yudao.module.carbon.dal.mysql.apiKey;
 
-import java.util.*;
-
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX;
 import cn.iocoder.yudao.framework.mybatis.core.mapper.BaseMapperX;
@@ -25,6 +23,10 @@ public interface ApiKeyMapper extends BaseMapperX<ApiKeyDO> {
                 .likeIfPresent(ApiKeyDO::getCreator, reqVO.getCreator())
                 .betweenIfPresent(ApiKeyDO::getCreateTime, reqVO.getCreateTime())
                 .orderByDesc(ApiKeyDO::getId));
+    }
+
+    default ApiKeyDO selectByAccessKeyId(String accessKeyId) {
+        return selectOne(ApiKeyDO::getAccessKeyId, accessKeyId);
     }
 
 }

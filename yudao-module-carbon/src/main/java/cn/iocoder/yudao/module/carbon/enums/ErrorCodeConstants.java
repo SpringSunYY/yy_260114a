@@ -64,4 +64,5 @@ public interface ErrorCodeConstants {
 
     // ========== APIKEY信息 ==========
     ErrorCode API_KEY_NOT_EXISTS = new ErrorCode(1001000101, "APIKEY信息不存在");
+    ErrorCode API_KEY_STATUS_2 = new ErrorCode(1001000102, "APIKEY状态异常");
 }

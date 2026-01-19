@@ -69,4 +69,13 @@ public interface ApiKeyService {
      */
     PageResult<ApiKeyDO> getApiKeyPage(ApiKeyPageReqVO pageReqVO);
 
+    /**
+     * 验证APIKEY信息
+     *
+     * @param accessKeyId AK
+     * @param secretAccessKey SK
+     * @return APIKEY信息
+     */
+    ApiKeyDO validateApiKey(String accessKeyId, String secretAccessKey);
+
 }
