@@ -61,4 +61,7 @@ public interface ErrorCodeConstants {
 
     // ========== 产品碳排放数据 ==========
     ErrorCode PRODUCT_EMISSION_NOT_EXISTS = new ErrorCode(1009000101, "产品碳排放数据不存在");
+
+    // ========== APIKEY信息 ==========
+    ErrorCode API_KEY_NOT_EXISTS = new ErrorCode(1001000101, "APIKEY信息不存在");
 }

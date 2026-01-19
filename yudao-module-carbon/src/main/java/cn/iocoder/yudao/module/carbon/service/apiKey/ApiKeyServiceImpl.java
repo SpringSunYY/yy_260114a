@@ -1,0 +1,83 @@
+package cn.iocoder.yudao.module.carbon.service.apiKey;
+
+import cn.hutool.core.util.IdUtil;
+import cn.iocoder.yudao.framework.common.pojo.PageResult;
+import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
+import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeyPageReqVO;
+import cn.iocoder.yudao.module.carbon.controller.admin.apiKey.vo.ApiKeySaveReqVO;
+import cn.iocoder.yudao.module.carbon.dal.dataobject.apiKey.ApiKeyDO;
+import cn.iocoder.yudao.module.carbon.dal.mysql.apiKey.ApiKeyMapper;
+import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
+
+import javax.annotation.Resource;
+import java.util.List;
+
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.API_KEY_NOT_EXISTS;
+
+/**
+ * APIKEY信息 Service 实现类
+ *
+ * @author 芋道源码
+ */
+@Service
+@Validated
+public class ApiKeyServiceImpl implements ApiKeyService {
+
+    @Resource
+    private ApiKeyMapper apiKeyMapper;
+
+    @Override
+    public Long createApiKey(ApiKeySaveReqVO createReqVO) {
+        String key = IdUtil.fastSimpleUUID();
+        // 插入
+        ApiKeyDO apiKey = BeanUtils.toBean(createReqVO, ApiKeyDO.class);
+        apiKey.setApiKey(key);
+        apiKeyMapper.insert(apiKey);
+
+        // 返回
+        return apiKey.getId();
+    }
+
+    @Override
+    public void updateApiKey(ApiKeySaveReqVO updateReqVO) {
+        // 校验存在
+        validateApiKeyExists(updateReqVO.getId());
+        // 更新
+        ApiKeyDO updateObj = BeanUtils.toBean(updateReqVO, ApiKeyDO.class);
+        apiKeyMapper.updateById(updateObj);
+    }
+
+    @Override
+    public void deleteApiKey(Long id) {
+        // 校验存在
+        validateApiKeyExists(id);
+        // 删除
+        apiKeyMapper.deleteById(id);
+    }
+
+    @Override
+        public void deleteApiKeyListByIds(List<Long> ids) {
+        // 删除
+        apiKeyMapper.deleteByIds(ids);
+        }
+
+
+    private void validateApiKeyExists(Long id) {
+        if (apiKeyMapper.selectById(id) == null) {
+            throw exception(API_KEY_NOT_EXISTS);
+        }
+    }
+
+    @Override
+    public ApiKeyDO getApiKey(Long id) {
+        return apiKeyMapper.selectById(id);
+    }
+
+    @Override
+    public PageResult<ApiKeyDO> getApiKeyPage(ApiKeyPageReqVO pageReqVO) {
+        return apiKeyMapper.selectPage(pageReqVO);
+    }
+
+}

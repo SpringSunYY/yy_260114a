@@ -266,6 +266,8 @@ export enum DICT_TYPE {
   CARBON_DATA_STATUS = 'carbon_data_status', // 数据状态: 1-草稿 2-提交 3-审核通过 4-审核驳回
 
   CHAIN_DEPOSIT_STATUS = 'chain_deposit_status', // 数据上链状态 0-未存证 1-存证中 2-存证成功 3-存证失败
-  CARBON_EMISSION_DETAIL_SOURCE_TYPE= 'carbon_emission_detail_source_type',
-  CARBON_CARBON_ENTERPRISE= 'carbon_carbon_enterprise',
+  CARBON_EMISSION_DETAIL_SOURCE_TYPE = 'carbon_emission_detail_source_type',
+  CARBON_CARBON_ENTERPRISE = 'carbon_carbon_enterprise',
+
+  CARBON_API_KEY_STATUS = 'carbon_api_key_status'
 }
