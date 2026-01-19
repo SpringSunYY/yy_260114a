@@ -1,17 +1,14 @@
-package cn.iocoder.yudao.module.carbon.controller.open;
+package cn.iocoder.yudao.module.carbon.controller.open.enterpriseEmission;
 
 import cn.iocoder.yudao.framework.common.pojo.CommonResult;
-import cn.iocoder.yudao.framework.common.pojo.PageResult;
-import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
-import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.EnterpriseEmissionPageReqVO;
-import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.EnterpriseEmissionRespVO;
-import cn.iocoder.yudao.module.carbon.dal.dataobject.enterpriseEmission.EnterpriseEmissionDO;
+import cn.iocoder.yudao.module.carbon.controller.open.enterpriseEmission.vo.OpenEnterpriseEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.framework.annotation.OpenApiAnnotation;
 import cn.iocoder.yudao.module.carbon.service.enterpriseEmission.EnterpriseEmissionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -32,18 +29,16 @@ import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
 @RestController
 @RequestMapping("/admin-api/carbon/open/enterprise-emission")
 @Validated
-
 public class OpenEnterpriseEmissionController {
     @Resource
     private EnterpriseEmissionService enterpriseEmissionService;
 
 
-    @GetMapping("/page")
-    @Operation(summary = "获得企业碳排放数据分页")
+    @PostMapping("/create")
+    @Operation(summary = "创建企业碳排放数据")
     @OpenApiAnnotation
-    public CommonResult<PageResult<EnterpriseEmissionRespVO>> getEnterpriseEmissionPage(@Valid EnterpriseEmissionPageReqVO pageReqVO) {
-        PageResult<EnterpriseEmissionDO> pageResult = enterpriseEmissionService.getEnterpriseEmissionPage(pageReqVO);
-        return success(BeanUtils.toBean(pageResult, EnterpriseEmissionRespVO.class));
+    public CommonResult<Long> createEnterpriseEmission(@Valid @RequestBody OpenEnterpriseEmissionSaveReqVO createReqVO) {
+        return success(enterpriseEmissionService.createEnterpriseEmissionByOpen(createReqVO));
     }
 
 }

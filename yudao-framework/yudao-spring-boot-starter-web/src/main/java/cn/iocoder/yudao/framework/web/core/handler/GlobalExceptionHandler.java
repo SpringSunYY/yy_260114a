@@ -16,6 +16,7 @@ import cn.iocoder.yudao.framework.common.util.monitor.TracerUtils;
 import cn.iocoder.yudao.framework.common.util.servlet.ServletUtils;
 import cn.iocoder.yudao.framework.web.core.util.WebFrameworkUtils;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
+import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import com.google.common.util.concurrent.UncheckedExecutionException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -184,6 +185,11 @@ public class GlobalExceptionHandler {
         if (ex.getCause() instanceof InvalidFormatException) {
             InvalidFormatException invalidFormatException = (InvalidFormatException) ex.getCause();
             return CommonResult.error(BAD_REQUEST.getCode(), String.format("请求参数类型错误:%s", invalidFormatException.getValue()));
+        }
+        if (ex.getCause() instanceof MismatchedInputException) {
+            MismatchedInputException mismatchedInputException = (MismatchedInputException) ex.getCause();
+            String fieldName = extractFieldNameFromMismatchedInputException(mismatchedInputException);
+            return CommonResult.error(BAD_REQUEST.getCode(), String.format("请求参数类型错误: %s 字段类型不匹配", fieldName));
         }
         if (StrUtil.startWith(ex.getMessage(), "Required request body is missing")) {
             return CommonResult.error(BAD_REQUEST.getCode(), "请求参数类型错误: request body 缺失");
@@ -435,6 +441,22 @@ public class GlobalExceptionHandler {
                     "[IoT 物联网 yudao-module-iot - 表结构未导入][参考 https://doc.iocoder.cn/iot/build/ 开启]");
         }
         return null;
+    }
+
+    /**
+     * 从 MismatchedInputException 中提取字段名
+     */
+    private String extractFieldNameFromMismatchedInputException(MismatchedInputException ex) {
+        String path = ex.getPathReference();
+        if (StrUtil.isNotEmpty(path)) {
+            // 从路径引用中提取字段名
+            int startIndex = path.lastIndexOf("[\"") + 2;
+            int endIndex = path.lastIndexOf("\"]");
+            if (startIndex > 1 && endIndex > startIndex) {
+                return path.substring(startIndex, endIndex);
+            }
+        }
+        return "未知字段";
     }
 
 }

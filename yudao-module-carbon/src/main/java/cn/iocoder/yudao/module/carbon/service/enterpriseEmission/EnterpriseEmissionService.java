@@ -1,11 +1,13 @@
 package cn.iocoder.yudao.module.carbon.service.enterpriseEmission;
 
-import java.util.*;
-import javax.validation.*;
-import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.*;
-import cn.iocoder.yudao.module.carbon.dal.dataobject.enterpriseEmission.EnterpriseEmissionDO;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
-import cn.iocoder.yudao.framework.common.pojo.PageParam;
+import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.EnterpriseEmissionPageReqVO;
+import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.EnterpriseEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.controller.open.enterpriseEmission.vo.OpenEnterpriseEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.dal.dataobject.enterpriseEmission.EnterpriseEmissionDO;
+
+import javax.validation.Valid;
+import java.util.List;
 
 /**
  * 企业碳排放数据 Service 接口
@@ -23,6 +25,14 @@ public interface EnterpriseEmissionService {
     Long createEnterpriseEmission(@Valid EnterpriseEmissionSaveReqVO createReqVO);
 
     /**
+     * 创建企业碳排放数据-外部接口
+     *
+     * @param createReqVO 创建信息
+     * @return 编号
+     */
+    Long createEnterpriseEmissionByOpen(@Valid OpenEnterpriseEmissionSaveReqVO createReqVO);
+
+    /**
      * 更新企业碳排放数据
      *
      * @param updateReqVO 更新信息
@@ -37,10 +47,10 @@ public interface EnterpriseEmissionService {
     void deleteEnterpriseEmission(Long id);
 
     /**
-    * 批量删除企业碳排放数据
-    *
-    * @param ids 编号
-    */
+     * 批量删除企业碳排放数据
+     *
+     * @param ids 编号
+     */
     void deleteEnterpriseEmissionListByIds(List<Long> ids);
 
     /**
