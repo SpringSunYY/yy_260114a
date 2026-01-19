@@ -35,7 +35,7 @@ public class OpenApiAnnotationAspect {
     @Pointcut("@annotation(openApiAnnotation)")
     public void openApiAnnotationPointcut(OpenApiAnnotation openApiAnnotation) {}
 
-    @Before("openApiAnnotationPointcut(openApiAnnotation)")
+    @Before(value = "openApiAnnotationPointcut(openApiAnnotation)", argNames = "joinPoint,openApiAnnotation")
     public void validateApiKey(JoinPoint joinPoint, OpenApiAnnotation openApiAnnotation) {
         // 检查注解是否启用
         if (!openApiAnnotation.enable()) {
@@ -45,9 +45,6 @@ public class OpenApiAnnotationAspect {
         // 获取当前请求
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
         HttpServletRequest request = attributes.getRequest();
-
-        System.out.println("检测到 @OpenApiAnnotation 注解，开始校验: " +
-            joinPoint.getSignature().getDeclaringTypeName() + "." + joinPoint.getSignature().getName());
 
         // 从请求头获取AK和SK
         String accessKeyId = request.getHeader("X-ak");
