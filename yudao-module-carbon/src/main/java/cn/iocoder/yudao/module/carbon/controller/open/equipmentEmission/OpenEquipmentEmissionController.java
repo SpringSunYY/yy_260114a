@@ -1,7 +1,6 @@
 package cn.iocoder.yudao.module.carbon.controller.open.equipmentEmission;
 
 import cn.iocoder.yudao.framework.common.pojo.CommonResult;
-import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.EquipmentEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.controller.open.equipmentEmission.vo.OpenEquipmentEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.framework.annotation.OpenApiAnnotation;
 import cn.iocoder.yudao.module.carbon.service.equipmentEmission.EquipmentEmissionService;
