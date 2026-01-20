@@ -1,11 +1,14 @@
 package cn.iocoder.yudao.module.carbon.service.equipmentEmission;
 
-import java.util.*;
-import javax.validation.*;
-import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.*;
-import cn.iocoder.yudao.module.carbon.dal.dataobject.equipmentEmission.EquipmentEmissionDO;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
-import cn.iocoder.yudao.framework.common.pojo.PageParam;
+import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.EquipmentEmissionPageReqVO;
+import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.EquipmentEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.controller.open.equipmentEmission.OpenEquipmentEmissionController;
+import cn.iocoder.yudao.module.carbon.controller.open.equipmentEmission.vo.OpenEquipmentEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.dal.dataobject.equipmentEmission.EquipmentEmissionDO;
+
+import javax.validation.Valid;
+import java.util.List;
 
 /**
  * 设备碳排放数据 Service 接口
@@ -23,6 +26,14 @@ public interface EquipmentEmissionService {
     Long createEquipmentEmission(@Valid EquipmentEmissionSaveReqVO createReqVO);
 
     /**
+     * 创建设备碳排放数据 外部接口
+     *
+     * @param createReqVO 创建信息
+     * @return 编号
+     */
+    Long createEquipmentEmissionByOpen(@Valid OpenEquipmentEmissionSaveReqVO createReqVO);
+
+    /**
      * 更新设备碳排放数据
      *
      * @param updateReqVO 更新信息
@@ -37,10 +48,10 @@ public interface EquipmentEmissionService {
     void deleteEquipmentEmission(Long id);
 
     /**
-    * 批量删除设备碳排放数据
-    *
-    * @param ids 编号
-    */
+     * 批量删除设备碳排放数据
+     *
+     * @param ids 编号
+     */
     void deleteEquipmentEmissionListByIds(List<Long> ids);
 
     /**
@@ -58,5 +69,4 @@ public interface EquipmentEmissionService {
      * @return 设备碳排放数据分页
      */
     PageResult<EquipmentEmissionDO> getEquipmentEmissionPage(EquipmentEmissionPageReqVO pageReqVO);
-
 }

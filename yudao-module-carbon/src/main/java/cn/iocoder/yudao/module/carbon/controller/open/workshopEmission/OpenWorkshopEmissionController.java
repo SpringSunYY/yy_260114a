@@ -17,7 +17,7 @@ import javax.validation.Valid;
 
 import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
 
-@Tag(name = "管理后台 - 车间碳排放汇总")
+@Tag(name = "外部接口 - 车间碳排放汇总")
 @RestController
 @RequestMapping("/admin-api/carbon/open/workshop-emission")
 @Validated

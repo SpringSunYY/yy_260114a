@@ -268,7 +268,7 @@
       <el-table-column label="存证状态" align="center" prop="depositStatus">
         <template #default="scope">
           <dict-tag
-            :type="DICT_TYPE.CHAIN_DEPOSIT_VERIFY_STATUS"
+            :type="DICT_TYPE.CHAIN_DEPOSIT_STATUS"
             :value="scope.row.depositStatus"
           />
         </template>

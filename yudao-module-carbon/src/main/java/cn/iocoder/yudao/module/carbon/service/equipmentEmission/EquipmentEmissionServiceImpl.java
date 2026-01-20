@@ -5,7 +5,8 @@ import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.EquipmentEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.EquipmentEmissionSaveReqVO;
-import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.controller.open.equipmentEmission.OpenEquipmentEmissionController;
+import cn.iocoder.yudao.module.carbon.controller.open.equipmentEmission.vo.OpenEquipmentEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.equipmentEmission.EquipmentEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.equipmentEmission.EquipmentEmissionMapper;
 import org.springframework.stereotype.Service;
@@ -15,7 +16,8 @@ import javax.annotation.Resource;
 import java.util.List;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
-import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.*;
+import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.EQUIPMENT_EMISSION_NOT_EXISTS;
+import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.EQUIPMENT_EMISSION_REPORT_DATE_ERROR;
 
 /**
  * 设备碳排放数据 Service 实现类
@@ -31,20 +33,31 @@ public class EquipmentEmissionServiceImpl implements EquipmentEmissionService {
 
     @Override
     public Long createEquipmentEmission(EquipmentEmissionSaveReqVO createReqVO) {
-        validateBase(createReqVO);
         // 插入
         EquipmentEmissionDO equipmentEmission = BeanUtils.toBean(createReqVO, EquipmentEmissionDO.class);
+        validateBase(equipmentEmission);
         equipmentEmissionMapper.insert(equipmentEmission);
 
         // 返回
         return equipmentEmission.getId();
     }
 
-    private static void validateBase(EquipmentEmissionSaveReqVO createReqVO) {
+    @Override
+    public Long createEquipmentEmissionByOpen(OpenEquipmentEmissionSaveReqVO createReqVO) {
+        // 插入
+        EquipmentEmissionDO equipmentEmission = BeanUtils.toBean(createReqVO, EquipmentEmissionDO.class);
+        validateBase(equipmentEmission);
+        equipmentEmissionMapper.insert(equipmentEmission);
+
+        // 返回
+        return equipmentEmission.getId();
+    }
+
+    private static void validateBase(EquipmentEmissionDO emissionDO) {
         //基础校验
-        if (ObjectUtil.isNotNull(createReqVO.getReportStartDate()) && ObjectUtil.isNotNull(createReqVO.getReportEndDate())) {
+        if (ObjectUtil.isNotNull(emissionDO.getReportStartDate()) && ObjectUtil.isNotNull(emissionDO.getReportEndDate())) {
             //判断开始时间是否小于结束时间
-            if (createReqVO.getReportStartDate().isAfter(createReqVO.getReportEndDate())) {
+            if (emissionDO.getReportStartDate().isAfter(emissionDO.getReportEndDate())) {
                 throw exception(EQUIPMENT_EMISSION_REPORT_DATE_ERROR);
             }
         }
@@ -52,11 +65,11 @@ public class EquipmentEmissionServiceImpl implements EquipmentEmissionService {
 
     @Override
     public void updateEquipmentEmission(EquipmentEmissionSaveReqVO updateReqVO) {
-        validateBase(updateReqVO);
         // 校验存在
         validateEquipmentEmissionExists(updateReqVO.getId());
         // 更新
         EquipmentEmissionDO updateObj = BeanUtils.toBean(updateReqVO, EquipmentEmissionDO.class);
+        validateBase(updateObj);
         equipmentEmissionMapper.updateById(updateObj);
     }
 
