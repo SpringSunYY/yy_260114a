@@ -1,11 +1,13 @@
 package cn.iocoder.yudao.module.carbon.service.workshopEmission;
 
-import java.util.*;
-import javax.validation.*;
-import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.*;
-import cn.iocoder.yudao.module.carbon.dal.dataobject.workshopEmission.WorkshopEmissionDO;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
-import cn.iocoder.yudao.framework.common.pojo.PageParam;
+import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionPageReqVO;
+import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.controller.open.workshopEmission.vo.OpenWorkshopEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.dal.dataobject.workshopEmission.WorkshopEmissionDO;
+
+import javax.validation.Valid;
+import java.util.List;
 
 /**
  * 车间碳排放汇总 Service 接口
@@ -23,6 +25,14 @@ public interface WorkshopEmissionService {
     Long createWorkshopEmission(@Valid WorkshopEmissionSaveReqVO createReqVO);
 
     /**
+     * 创建车间碳排放汇总-外部接口
+     *
+     * @param createReqVO 创建信息
+     * @return 编号
+     */
+    Long createWorkshopEmissionByOpen(@Valid OpenWorkshopEmissionSaveReqVO createReqVO);
+
+    /**
      * 更新车间碳排放汇总
      *
      * @param updateReqVO 更新信息
@@ -37,10 +47,10 @@ public interface WorkshopEmissionService {
     void deleteWorkshopEmission(Long id);
 
     /**
-    * 批量删除车间碳排放汇总
-    *
-    * @param ids 编号
-    */
+     * 批量删除车间碳排放汇总
+     *
+     * @param ids 编号
+     */
     void deleteWorkshopEmissionListByIds(List<Long> ids);
 
     /**

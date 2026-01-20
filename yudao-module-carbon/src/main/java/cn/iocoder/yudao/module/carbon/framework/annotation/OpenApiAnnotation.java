@@ -15,4 +15,14 @@ public @interface OpenApiAnnotation {
      * 可通过设置 enable 为 false 禁用
      */
     boolean enable() default true;
+
+    /**
+     * 是否需要初始化字段
+     */
+    boolean init() default true;
+
+    /**
+     * 需要初始化字段
+     */
+    String initField() default "creator";
 }

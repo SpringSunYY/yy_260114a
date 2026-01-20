@@ -5,6 +5,7 @@ import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.controller.open.workshopEmission.vo.OpenWorkshopEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.workshopEmission.WorkshopEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.workshopEmission.WorkshopEmissionMapper;
 import org.springframework.stereotype.Service;
@@ -31,20 +32,30 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
     @Override
     public Long createWorkshopEmission(WorkshopEmissionSaveReqVO createReqVO) {
 
-        validateBase(createReqVO);
         // 插入
         WorkshopEmissionDO workshopEmission = BeanUtils.toBean(createReqVO, WorkshopEmissionDO.class);
+        validateBase(workshopEmission);
         workshopEmissionMapper.insert(workshopEmission);
 
         // 返回
         return workshopEmission.getId();
     }
 
-    private static void validateBase(WorkshopEmissionSaveReqVO createReqVO) {
+    @Override
+    public Long createWorkshopEmissionByOpen(OpenWorkshopEmissionSaveReqVO createReqVO) {
+                // 插入
+        WorkshopEmissionDO workshopEmission = BeanUtils.toBean(createReqVO, WorkshopEmissionDO.class);
+        validateBase(workshopEmission);
+        workshopEmissionMapper.insert(workshopEmission);
+        // 返回
+        return workshopEmission.getId();
+    }
+
+    private static void validateBase(WorkshopEmissionDO emissionDO) {
         //基础校验
-        if (ObjectUtil.isNotNull(createReqVO.getReportStartDate()) && ObjectUtil.isNotNull(createReqVO.getReportEndDate())) {
+        if (ObjectUtil.isNotNull(emissionDO.getReportStartDate()) && ObjectUtil.isNotNull(emissionDO.getReportEndDate())) {
             //判断开始时间是否小于结束时间
-            if (createReqVO.getReportStartDate().isAfter(createReqVO.getReportEndDate())) {
+            if (emissionDO.getReportStartDate().isAfter(emissionDO.getReportEndDate())) {
                 throw exception(WORKSHOP_EMISSION_REPORT_DATE_ERROR);
             }
         }
@@ -52,11 +63,11 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
 
     @Override
     public void updateWorkshopEmission(WorkshopEmissionSaveReqVO updateReqVO) {
-        validateBase(updateReqVO);
         // 校验存在
         validateWorkshopEmissionExists(updateReqVO.getId());
         // 更新
         WorkshopEmissionDO updateObj = BeanUtils.toBean(updateReqVO, WorkshopEmissionDO.class);
+        validateBase(updateObj);
         workshopEmissionMapper.updateById(updateObj);
     }
 

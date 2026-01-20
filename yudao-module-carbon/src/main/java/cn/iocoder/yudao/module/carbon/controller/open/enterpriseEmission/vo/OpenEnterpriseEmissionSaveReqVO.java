@@ -101,4 +101,7 @@ public class OpenEnterpriseEmissionSaveReqVO {
     @Schema(description = "扩展数据")
     private String extData;
 
+    @Schema(description = "创建者")
+    private String creator;
+
 }

@@ -40,6 +40,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.validation.ConstraintViolation;
 import javax.validation.ConstraintViolationException;
 import javax.validation.ValidationException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -72,7 +73,7 @@ public class GlobalExceptionHandler {
      * 因为 Filter 不走 SpringMVC 的流程，但是我们又需要兜底处理异常，所以这里提供一个全量的异常处理过程，保持逻辑统一。
      *
      * @param request 请求
-     * @param ex 异常
+     * @param ex      异常
      * @return 通用返回
      */
     public CommonResult<?> allExceptionHandler(HttpServletRequest request, Throwable ex) {
@@ -112,12 +113,15 @@ public class GlobalExceptionHandler {
         if (ex instanceof AccessDeniedException) {
             return accessDeniedExceptionHandler(request, (AccessDeniedException) ex);
         }
+        if (ex instanceof SQLIntegrityConstraintViolationException) {
+            return sqlIntegrityConstraintViolationExceptionHandler((SQLIntegrityConstraintViolationException) ex);
+        }
         return defaultExceptionHandler(request, ex);
     }
 
     /**
      * 处理 SpringMVC 请求参数缺失
-     *
+     * <p>
      * 例如说，接口上设置了 @RequestParam("xx") 参数，结果并未传递 xx 参数
      */
     @ExceptionHandler(value = MissingServletRequestParameterException.class)
@@ -128,7 +132,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理 SpringMVC 请求参数类型错误
-     *
+     * <p>
      * 例如说，接口上设置了 @RequestParam("xx") 参数为 Integer，结果传递 xx 参数类型为 String
      */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
@@ -175,7 +179,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理 SpringMVC 请求参数类型错误
-     *
+     * <p>
      * 例如说，接口上设置了 @RequestBody 实体中 xx 属性类型为 Integer，结果传递 xx 参数类型为 String
      */
     @ExceptionHandler(HttpMessageNotReadableException.class)
@@ -227,7 +231,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理 SpringMVC 请求地址不存在
-     *
+     * <p>
      * 注意，它需要设置如下两个配置项：
      * 1. spring.mvc.throw-exception-if-no-handler-found 为 true
      * 2. spring.mvc.static-path-pattern 为 /statics/**
@@ -240,7 +244,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理 SpringMVC 请求方法不正确
-     *
+     * <p>
      * 例如说，A 接口的方法为 GET 方式，结果请求方法为 POST 方式，导致不匹配
      */
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
@@ -251,7 +255,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理 SpringMVC 请求的 Content-Type 不正确
-     *
+     * <p>
      * 例如说，A 接口的 Content-Type 为 application/json，结果请求的 Content-Type 为 application/octet-stream，导致不匹配
      */
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
@@ -262,7 +266,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理 Spring Security 权限不足的异常
-     *
+     * <p>
      * 来源是，使用 @PreAuthorize 注解，AOP 进行权限拦截
      */
     @ExceptionHandler(value = AccessDeniedException.class)
@@ -274,7 +278,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理 Guava UncheckedExecutionException
-     *
+     * <p>
      * 例如说，缓存加载报错，可见 <a href="https://t.zsxq.com/UszdH">https://t.zsxq.com/UszdH</a>
      */
     @ExceptionHandler(value = UncheckedExecutionException.class)
@@ -283,8 +287,96 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 处理业务异常 ServiceException
+     * 处理数据库约束违反异常
+     * <p>
+     * 例如说，唯一键约束违反、重复数据插入等
+     */
+    @ExceptionHandler(value = SQLIntegrityConstraintViolationException.class)
+    public CommonResult<?> sqlIntegrityConstraintViolationExceptionHandler(SQLIntegrityConstraintViolationException ex) {
+        log.warn("[sqlIntegrityConstraintViolationExceptionHandler]", ex);
+        String message = ex.getMessage();
+
+        // 处理唯一键约束违反的情况
+        if (message != null && message.contains("Duplicate entry")) {
+            return handleDuplicateEntry(message);
+        }
+
+        // 默认处理
+        return CommonResult.error(INTERNAL_SERVER_ERROR.getCode(), "数据库操作失败：" + ex.getMessage());
+    }
+
+    /**
+     * 处理重复数据插入的情况
      *
+     * @param message SQL错误信息
+     * @return 友好的错误提示
+     */
+    private CommonResult<?> handleDuplicateEntry(String message) {
+        try {
+            // 解析重复的值和键名
+            String duplicateValue = extractDuplicateValue(message);
+            String keyName = extractKeyName(message);
+
+            // 根据表名和键名生成友好的提示信息
+            String friendlyMessage = generateFriendlyMessage(keyName, duplicateValue);
+
+            return CommonResult.error(BAD_REQUEST.getCode(), friendlyMessage);
+        } catch (Exception e) {
+            log.warn("[handleDuplicateEntry] 解析重复数据信息失败，使用通用提示", e);
+            return CommonResult.error(BAD_REQUEST.getCode(), "数据重复，请检查输入信息");
+        }
+    }
+
+    /**
+     * 从SQL错误信息中提取重复的值
+     */
+    private String extractDuplicateValue(String message) {
+        // 找到 'Duplicate entry ' 和第一个单引号后的内容
+        int startIndex = message.indexOf("Duplicate entry '");
+        if (startIndex == -1) return null;
+
+        startIndex += "Duplicate entry '".length();
+        int endIndex = message.indexOf("'", startIndex);
+        if (endIndex == -1) return null;
+
+        return message.substring(startIndex, endIndex);
+    }
+
+    /**
+     * 从SQL错误信息中提取键名
+     */
+    private String extractKeyName(String message) {
+        // 找到 'for key ' 后的内容
+        int startIndex = message.indexOf("for key '");
+        if (startIndex == -1) return null;
+
+        startIndex += "for key '".length();
+        int endIndex = message.indexOf("'", startIndex);
+        if (endIndex == -1) return null;
+
+        String fullKey = message.substring(startIndex, endIndex);
+
+        // 如果包含表名前缀，提取键名部分
+        int dotIndex = fullKey.lastIndexOf('.');
+        return dotIndex != -1 ? fullKey.substring(dotIndex + 1) : fullKey;
+    }
+
+    /**
+     * 根据表名和键名生成提示信息
+     */
+    private String generateFriendlyMessage(String keyName, String duplicateValue) {
+        // 通用提示
+        if (keyName != null) {
+            return String.format("数据:(%s)已存在，违反唯一约束（%s），请检查输入信息", keyName, duplicateValue);
+        }
+
+        // 默认提示
+        return String.format("数据重复（%s），请检查输入信息", duplicateValue);
+    }
+
+    /**
+     * 处理业务异常 ServiceException
+     * <p>
      * 例如说，商品库存不足，用户手机号已存在。
      */
     @ExceptionHandler(value = ServiceException.class)
@@ -318,6 +410,12 @@ public class GlobalExceptionHandler {
             return serviceExceptionHandler((ServiceException) ex.getCause());
         }
 
+        // 特殊：处理数据库约束违反异常
+        CommonResult<?> constraintResult = handleConstraintViolationException(ex);
+        if (constraintResult != null) {
+            return constraintResult;
+        }
+
         // 情况一：处理表不存在的异常
         CommonResult<?> tableNotExistsResult = handleTableNotExists(ex);
         if (tableNotExistsResult != null) {
@@ -341,7 +439,7 @@ public class GlobalExceptionHandler {
             // 执行插入 errorLog
             apiErrorLogApi.createApiErrorLogAsync(errorLog);
         } catch (Throwable th) {
-            log.error("[createExceptionLog][url({}) log({}) 发生异常]", req.getRequestURI(),  JsonUtils.toJsonString(errorLog), th);
+            log.error("[createExceptionLog][url({}) log({}) 发生异常]", req.getRequestURI(), JsonUtils.toJsonString(errorLog), th);
         }
     }
 
@@ -373,6 +471,35 @@ public class GlobalExceptionHandler {
         errorLog.setUserAgent(ServletUtils.getUserAgent(request));
         errorLog.setUserIp(ServletUtils.getClientIP(request));
         errorLog.setExceptionTime(LocalDateTime.now());
+    }
+
+    /**
+     * 处理数据库约束违反异常（包括嵌套异常）
+     *
+     * @param ex 异常
+     * @return 如果是约束违反异常，则返回对应的 CommonResult
+     */
+    private CommonResult<?> handleConstraintViolationException(Throwable ex) {
+        // 检查直接异常
+        if (ex instanceof SQLIntegrityConstraintViolationException) {
+            return sqlIntegrityConstraintViolationExceptionHandler((SQLIntegrityConstraintViolationException) ex);
+        }
+
+        // 检查嵌套异常
+        Throwable cause = ex.getCause();
+        if (cause instanceof SQLIntegrityConstraintViolationException) {
+            return sqlIntegrityConstraintViolationExceptionHandler((SQLIntegrityConstraintViolationException) cause);
+        }
+
+        // 检查更深层次的嵌套异常
+        while (cause != null) {
+            if (cause instanceof SQLIntegrityConstraintViolationException) {
+                return sqlIntegrityConstraintViolationExceptionHandler((SQLIntegrityConstraintViolationException) cause);
+            }
+            cause = cause.getCause();
+        }
+
+        return null;
     }
 
     /**

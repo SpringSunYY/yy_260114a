@@ -1,5 +1,6 @@
 package cn.iocoder.yudao.module.carbon.framework.annotation;
 
+import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.apiKey.ApiKeyDO;
 import cn.iocoder.yudao.module.carbon.service.apiKey.ApiKeyService;
@@ -32,11 +33,14 @@ public class OpenApiAnnotationAspect {
     @Resource
     private ApiKeyService apiKeyService;
 
-    @Pointcut("@annotation(openApiAnnotation)")
-    public void openApiAnnotationPointcut(OpenApiAnnotation openApiAnnotation) {}
+    @Pointcut("@annotation(cn.iocoder.yudao.module.carbon.framework.annotation.OpenApiAnnotation)")
+    public void openApiAnnotationPointcut() {}
 
-    @Before(value = "openApiAnnotationPointcut(openApiAnnotation)", argNames = "joinPoint,openApiAnnotation")
-    public void validateApiKey(JoinPoint joinPoint, OpenApiAnnotation openApiAnnotation) {
+    @Before("openApiAnnotationPointcut()")
+    public void validateApiKey(JoinPoint joinPoint) {
+        // 获取方法上的注解
+        OpenApiAnnotation openApiAnnotation = getAnnotation(joinPoint);
+
         // 检查注解是否启用
         if (!openApiAnnotation.enable()) {
             return;
@@ -68,6 +72,102 @@ public class OpenApiAnnotationAspect {
         if (apiKey == null) {
             throw exception(API_KEY_NOT_EXISTS);
         }
+
+        // 初始化数据
+        if (openApiAnnotation.init()) {
+            initRequestData(joinPoint, openApiAnnotation.initField(), apiKey.getName());
+        }
+
+    }
+
+    /**
+     * 初始化请求数据
+     *
+     * @param joinPoint 连接点
+     * @param fieldName 字段名
+     * @param fieldValue 字段值
+     */
+    private void initRequestData(JoinPoint joinPoint, String fieldName, String fieldValue) {
+        Object[] args = joinPoint.getArgs();
+        if (args != null) {
+            // 找到第一个非基本类型的参数
+            for (Object arg : args) {
+                if (arg != null && !isPrimitiveOrWrapper(arg.getClass())) {
+                    try {
+                        ReflectUtil.setFieldValue(arg, fieldName, fieldValue);
+                    } catch (Exception e) {
+                        // 忽略设置失败的情况，比如字段不存在
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    /**
+     * 获取方法上的注解
+     *
+     * @param joinPoint 连接点
+     * @return 注解实例
+     */
+    private OpenApiAnnotation getAnnotation(JoinPoint joinPoint) {
+        try {
+            return ((org.aspectj.lang.reflect.MethodSignature) joinPoint.getSignature())
+                    .getMethod()
+                    .getAnnotation(OpenApiAnnotation.class);
+        } catch (Exception e) {
+            // 如果上面的方法失败，尝试另一种方式
+            try {
+                Class<?> targetClass = joinPoint.getTarget().getClass();
+                String methodName = joinPoint.getSignature().getName();
+                Class<?>[] parameterTypes = ((org.aspectj.lang.reflect.MethodSignature) joinPoint.getSignature()).getParameterTypes();
+
+                java.lang.reflect.Method method = targetClass.getMethod(methodName, parameterTypes);
+                return method.getAnnotation(OpenApiAnnotation.class);
+            } catch (Exception ex) {
+                // 如果都失败了，返回默认注解
+                return new OpenApiAnnotation() {
+                    @Override
+                    public Class<? extends java.lang.annotation.Annotation> annotationType() {
+                        return OpenApiAnnotation.class;
+                    }
+
+                    @Override
+                    public boolean enable() {
+                        return true;
+                    }
+
+                    @Override
+                    public boolean init() {
+                        return true;
+                    }
+
+                    @Override
+                    public String initField() {
+                        return "creator";
+                    }
+                };
+            }
+        }
+    }
+
+    /**
+     * 判断是否为基本类型或包装类型
+     *
+     * @param clazz 类
+     * @return 是否为基本类型或包装类型
+     */
+    private boolean isPrimitiveOrWrapper(Class<?> clazz) {
+        return clazz.isPrimitive() ||
+               clazz == String.class ||
+               clazz == Integer.class ||
+               clazz == Long.class ||
+               clazz == Double.class ||
+               clazz == Float.class ||
+               clazz == Boolean.class ||
+               clazz == Character.class ||
+               clazz == Byte.class ||
+               clazz == Short.class;
     }
 
 }
