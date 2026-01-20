@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.carbon.service.productEmission;
 import java.util.*;
 import javax.validation.*;
 import cn.iocoder.yudao.module.carbon.controller.admin.productEmission.vo.*;
+import cn.iocoder.yudao.module.carbon.controller.open.productEmission.vo.OpenProductEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.productEmission.ProductEmissionDO;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.pojo.PageParam;
@@ -21,6 +22,14 @@ public interface ProductEmissionService {
      * @return 编号
      */
     Long createProductEmission(@Valid ProductEmissionSaveReqVO createReqVO);
+
+    /**
+     * 创建产品碳排放数据 外部接口
+     *
+     * @param createReqVO 创建信息
+     * @return 编号
+     */
+    Long createProductEmissionByOpen(@Valid OpenProductEmissionSaveReqVO createReqVO);
 
     /**
      * 更新产品碳排放数据
