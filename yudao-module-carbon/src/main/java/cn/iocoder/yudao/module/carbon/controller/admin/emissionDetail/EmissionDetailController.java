@@ -44,7 +44,6 @@ public class EmissionDetailController {
     public CommonResult<Long> createEmissionDetail(@Valid @RequestBody EmissionDetailSaveReqVO createReqVO) {
         return success(emissionDetailService.createEmissionDetail(createReqVO));
     }
-
     @PutMapping("/update")
     @Operation(summary = "更新碳排放明细")
     @PreAuthorize("@ss.hasPermission('carbon:emission-detail:update')")

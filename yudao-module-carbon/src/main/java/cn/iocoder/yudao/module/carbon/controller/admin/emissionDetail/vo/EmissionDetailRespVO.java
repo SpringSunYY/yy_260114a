@@ -38,7 +38,7 @@ public class EmissionDetailRespVO {
 
     @Schema(description = "来源编码", requiredMode = Schema.RequiredMode.REQUIRED)
     @ExcelProperty("来源编码")
-    private Long sourceCode;
+    private String sourceCode;
 
     @Schema(description = "排放类型编码", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
     @ExcelProperty("排放类型编码")

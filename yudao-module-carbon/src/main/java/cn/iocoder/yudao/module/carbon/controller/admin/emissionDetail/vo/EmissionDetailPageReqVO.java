@@ -24,7 +24,7 @@ public class EmissionDetailPageReqVO extends PageParam {
     private String sourceType;
 
     @Schema(description = "来源编码")
-    private Long sourceCode;
+    private String sourceCode;
 
     @Schema(description = "排放类型编码", example = "1")
     private String emissionType;

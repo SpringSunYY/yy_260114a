@@ -1,14 +1,13 @@
 package cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail;
 
-import lombok.*;
-import java.util.*;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
-import java.time.LocalDateTime;
-import com.baomidou.mybatisplus.annotation.*;
 import cn.iocoder.yudao.framework.mybatis.core.dataobject.BaseDO;
+import com.baomidou.mybatisplus.annotation.KeySequence;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 /**
  * 碳排放明细 DO
@@ -40,7 +39,6 @@ public class EmissionDetailDO extends BaseDO {
     private String enterpriseCode;
     /**
      * 来源类型
-     *
      */
     private String sourceType;
     /**
@@ -50,7 +48,7 @@ public class EmissionDetailDO extends BaseDO {
     /**
      * 来源编码
      */
-    private Long sourceCode;
+    private String sourceCode;
     /**
      * 排放类型编码
      */
@@ -93,17 +91,14 @@ public class EmissionDetailDO extends BaseDO {
     private String dataSource;
     /**
      * 数据质量等级: 1-高 2-中 3-低
-     *
      */
     private Integer dataQuality;
     /**
      * 核查状态
-     *
      */
     private Integer verificationStatus;
     /**
      * 数据状态
-     *
      */
     private Integer dataStatus;
     /**
@@ -112,7 +107,6 @@ public class EmissionDetailDO extends BaseDO {
     private Long depositRecordId;
     /**
      * 存证状态
-     *
      */
     private Integer depositStatus;
     /**

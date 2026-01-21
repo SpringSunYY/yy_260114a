@@ -1,12 +1,14 @@
 package cn.iocoder.yudao.module.carbon.controller.admin.productEmission.vo;
 
+import cn.iocoder.yudao.module.carbon.controller.admin.emissionDetail.vo.EmissionDetailRespVO;
+import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.*;
+import lombok.Data;
 
-import java.time.LocalDateTime;
-import java.util.*;
-import javax.validation.constraints.*;
+import javax.validation.constraints.NotEmpty;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Schema(description = "管理后台 - 产品碳排放数据新增/修改 Request VO")
 @Data
@@ -138,5 +140,8 @@ public class ProductEmissionSaveReqVO {
 
     @Schema(description = "备注", example = "随便")
     private String remark;
+
+    @Schema(description = "碳排放明细列表")
+    private List<EmissionDetailDO> emissionDetails;
 
 }

@@ -1,12 +1,13 @@
 package cn.iocoder.yudao.module.carbon.controller.admin.emissionDetail.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.*;
+import lombok.Data;
 
-import java.time.LocalDateTime;
-import java.util.*;
-import javax.validation.constraints.*;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Schema(description = "管理后台 - 碳排放明细新增/修改 Request VO")
 @Data
@@ -32,8 +33,8 @@ public class EmissionDetailSaveReqVO {
     private Long sourceId;
 
     @Schema(description = "来源编码", requiredMode = Schema.RequiredMode.REQUIRED)
-    @NotNull(message = "来源编码不能为空")
-    private Long sourceCode;
+    @NotEmpty(message = "来源编码不能为空")
+    private String sourceCode;
 
     @Schema(description = "排放类型编码", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
     @NotEmpty(message = "排放类型编码不能为空")
@@ -42,10 +43,10 @@ public class EmissionDetailSaveReqVO {
     @Schema(description = "报告日期")
     private LocalDateTime reportDate;
 
-    @Schema(description = "周开始日期（冗余来源表）")
+    @Schema(description = "周开始日期")
     private LocalDateTime reportStartDate;
 
-    @Schema(description = "周结束日期（冗余来源表）")
+    @Schema(description = "周结束日期")
     private LocalDateTime reportEndDate;
 
     @Schema(description = "活动数据")

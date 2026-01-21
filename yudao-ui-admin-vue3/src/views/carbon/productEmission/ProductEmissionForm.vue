@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="1200">
     <el-form
       ref="formRef"
       :model="formData"
@@ -307,6 +307,17 @@
         </el-col>
       </el-row>
     </el-form>
+    <!-- 子表的表单 -->
+    <el-tabs v-model="subTabsName">
+      <el-tab-pane label="碳排放明细" name="emissionDetail">
+        <EmissionDetailForm
+          ref="emissionDetailFormRef"
+          :source-id="formData.id"
+          source-type="PRODUCT"
+          :source-code="formData.productCode"
+        />
+      </el-tab-pane>
+    </el-tabs>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
@@ -315,6 +326,8 @@
 </template>
 <script setup lang="ts">
 import { ProductEmissionApi, ProductEmission } from '@/api/carbon/productEmission'
+import EmissionDetailForm from './components/EmissionDetailForm.vue'
+import { EmissionDetailApi } from '@/api/carbon/emissionDetail'
 
 /** 产品碳排放数据 表单 */
 defineOptions({ name: 'ProductEmissionForm' })
@@ -377,6 +390,10 @@ const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 
+/** 子表的表单 */
+const subTabsName = ref('emissionDetail')
+const emissionDetailFormRef = ref()
+
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
@@ -400,12 +417,26 @@ const emit = defineEmits(['success']) // 定义 success 事件，用于操作成
 const submitForm = async () => {
   // 校验表单
   await formRef.value.validate()
+  // 校验子表单
+  try {
+    await emissionDetailFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'emissionDetail'
+    return
+  }
   // 提交请求
   formLoading.value = true
   try {
     const data = formData.value as unknown as ProductEmission
+    // 拼接子表的数据
+    const emissionDetails = emissionDetailFormRef.value.getData()
+    emissionDetails.forEach((item) => {
+      item.sourceType = 'PRODUCT'
+      item.sourceCode = data.productCode
+    })
+    data.emissionDetails = emissionDetails
     if (formType.value === 'create') {
-      await ProductEmissionApi.createProductEmission(data)
+       await ProductEmissionApi.createProductEmission(data)
       message.success(t('common.createSuccess'))
     } else {
       await ProductEmissionApi.updateProductEmission(data)

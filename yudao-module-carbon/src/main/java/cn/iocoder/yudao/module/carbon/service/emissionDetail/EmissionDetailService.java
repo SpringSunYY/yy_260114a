@@ -1,5 +1,6 @@
 package cn.iocoder.yudao.module.carbon.service.emissionDetail;
 
+import java.time.LocalDateTime;
 import java.util.*;
 import javax.validation.*;
 import cn.iocoder.yudao.module.carbon.controller.admin.emissionDetail.vo.*;
@@ -68,4 +69,14 @@ public interface EmissionDetailService {
      */
     PageResult<EmissionDetailDO> getEmissionDetailPage(EmissionDetailPageReqVO pageReqVO);
 
+    void createEmissionDetailList(Long sourceId,
+                                  String sourceCode,String sourceType,
+                                  LocalDateTime reportStartTime,LocalDateTime reportEndTime,
+                                  List<EmissionDetailDO> list);
+
+    void updateEmissionDetailList(Long sourceId, String sourceCode, String sourceType,
+                                  LocalDateTime reportStartTime, LocalDateTime reportEndTime,
+                                  List<EmissionDetailDO> list);
+
+    void deleteEmissionDetailList(Long sourceId, String sourceCode, String sourceType);
 }
