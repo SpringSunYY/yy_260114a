@@ -19,7 +19,7 @@ import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
 
 @Tag(name = "外部接口 - 设备碳排放数据")
 @RestController
-@RequestMapping("/admin-api/carbon/open/equipment-emission")
+@RequestMapping("/api/carbon/open/equipment-emission")
 @Validated
 public class OpenEquipmentEmissionController {
 
