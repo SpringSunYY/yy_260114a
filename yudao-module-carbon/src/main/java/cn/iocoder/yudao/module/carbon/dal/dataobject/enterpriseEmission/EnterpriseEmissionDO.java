@@ -1,25 +1,13 @@
 package cn.iocoder.yudao.module.carbon.dal.dataobject.enterpriseEmission;
 
+import cn.iocoder.yudao.framework.mybatis.core.dataobject.BaseDO;
+import com.baomidou.mybatisplus.annotation.KeySequence;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.*;
 
-import java.time.LocalDate;
-import java.util.*;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
-import java.math.BigDecimal;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.time.LocalDateTime;
-import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.mybatis.core.dataobject.BaseDO;
 
 /**
  * 企业碳排放数据 DO
@@ -56,15 +44,15 @@ public class EnterpriseEmissionDO extends BaseDO {
     /**
      * 报告日期
      */
-    private LocalDate reportDate;
+    private LocalDateTime reportDate;
     /**
      * 报告开始日期
      */
-    private LocalDate reportStartDate;
+    private LocalDateTime reportStartDate;
     /**
      * 报告结束日期
      */
-    private LocalDate reportEndDate;
+    private LocalDateTime reportEndDate;
     /**
      * 总碳排放
      */

@@ -8,7 +8,10 @@ import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.Ent
 import cn.iocoder.yudao.module.carbon.controller.open.enterpriseEmission.vo.OpenEnterpriseEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.enterpriseEmission.EnterpriseEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.enterpriseEmission.EnterpriseEmissionMapper;
+import cn.iocoder.yudao.module.carbon.enums.CarbonEmissionDetailSourceTypeEnum;
+import cn.iocoder.yudao.module.carbon.service.emissionDetail.EmissionDetailService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import javax.annotation.Resource;
@@ -30,22 +33,35 @@ public class EnterpriseEmissionServiceImpl implements EnterpriseEmissionService 
     @Resource
     private EnterpriseEmissionMapper enterpriseEmissionMapper;
 
+    @Resource
+    private EmissionDetailService emissionDetailService;
+
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Long createEnterpriseEmission(EnterpriseEmissionSaveReqVO createReqVO) {
         // 插入
         EnterpriseEmissionDO enterpriseEmission = BeanUtils.toBean(createReqVO, EnterpriseEmissionDO.class);
         validateBase(enterpriseEmission);
         enterpriseEmissionMapper.insert(enterpriseEmission);
+        // 更新子表
+        emissionDetailService.createEmissionDetailList(enterpriseEmission.getId(), enterpriseEmission.getEnterpriseCode(),
+                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_ENTERPRISE.getValue(),
+                enterpriseEmission.getReportStartDate(), enterpriseEmission.getReportEndDate(), createReqVO.getEmissionDetails());
 
         // 返回
         return enterpriseEmission.getId();
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Long createEnterpriseEmissionByOpen(OpenEnterpriseEmissionSaveReqVO createReqVO) {
         EnterpriseEmissionDO enterpriseEmission = BeanUtils.toBean(createReqVO, EnterpriseEmissionDO.class);
         validateBase(enterpriseEmission);
         enterpriseEmissionMapper.insert(enterpriseEmission);
+        // 更新子表
+        emissionDetailService.createEmissionDetailList(enterpriseEmission.getId(), enterpriseEmission.getEnterpriseCode(),
+                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_ENTERPRISE.getValue(),
+                enterpriseEmission.getReportStartDate(), enterpriseEmission.getReportEndDate(), createReqVO.getEmissionDetails());
 
         // 返回
         return enterpriseEmission.getId();
@@ -63,6 +79,7 @@ public class EnterpriseEmissionServiceImpl implements EnterpriseEmissionService 
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateEnterpriseEmission(EnterpriseEmissionSaveReqVO updateReqVO) {
         // 校验存在
         validateEnterpriseEmissionExists(updateReqVO.getId());
@@ -70,27 +87,42 @@ public class EnterpriseEmissionServiceImpl implements EnterpriseEmissionService 
         EnterpriseEmissionDO updateObj = BeanUtils.toBean(updateReqVO, EnterpriseEmissionDO.class);
         validateBase(updateObj);
         enterpriseEmissionMapper.updateById(updateObj);
+        // 更新子表
+        emissionDetailService.createEmissionDetailList(updateObj.getId(), updateObj.getEnterpriseCode(),
+                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_ENTERPRISE.getValue(),
+                updateObj.getReportStartDate(), updateObj.getReportEndDate(), updateReqVO.getEmissionDetails());
+
     }
 
     @Override
     public void deleteEnterpriseEmission(Long id) {
         // 校验存在
-        validateEnterpriseEmissionExists(id);
+        EnterpriseEmissionDO enterpriseEmissionDO = validateEnterpriseEmissionExists(id);
+        emissionDetailService.deleteEmissionDetailList(enterpriseEmissionDO.getId(), enterpriseEmissionDO.getEnterpriseCode(),
+                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_ENTERPRISE.getValue());
         // 删除
         enterpriseEmissionMapper.deleteById(id);
     }
 
     @Override
     public void deleteEnterpriseEmissionListByIds(List<Long> ids) {
+        ids.forEach(id -> {
+            // 校验存在
+            EnterpriseEmissionDO enterpriseEmissionDO = validateEnterpriseEmissionExists(id);
+            emissionDetailService.deleteEmissionDetailList(enterpriseEmissionDO.getId(), enterpriseEmissionDO.getEnterpriseCode(),
+                    CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_ENTERPRISE.getValue());
+        });
         // 删除
         enterpriseEmissionMapper.deleteByIds(ids);
     }
 
 
-    private void validateEnterpriseEmissionExists(Long id) {
-        if (enterpriseEmissionMapper.selectById(id) == null) {
+    private EnterpriseEmissionDO validateEnterpriseEmissionExists(Long id) {
+        EnterpriseEmissionDO enterpriseEmissionDO = enterpriseEmissionMapper.selectById(id);
+        if (enterpriseEmissionDO == null) {
             throw exception(ENTERPRISE_EMISSION_NOT_EXISTS);
         }
+        return enterpriseEmissionDO;
     }
 
     @Override

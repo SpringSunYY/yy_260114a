@@ -20,7 +20,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="企业统一社会信用代码" min-width="150">
+      <el-table-column label="社会信用代码" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item
             :prop="`${$index}.enterpriseCode`"
@@ -81,21 +81,24 @@
       <el-table-column label="活动数据" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.activityData`" class="mb-0px!">
-            <el-input v-model="row.activityData" placeholder="请输入活动数据" />
+            <el-input-number
+              :precision="2" v-model="row.activityData" placeholder="请输入活动数据" />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="活动数据单位" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.activityUnit`" class="mb-0px!">
-            <el-input v-model="row.activityUnit" placeholder="请输入活动数据单位" />
+            <el-input-number
+              :precision="2" v-model="row.activityUnit" placeholder="请输入活动数据单位" />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="排放因子" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.emissionFactor`" class="mb-0px!">
-            <el-input v-model="row.emissionFactor" placeholder="请输入排放因子" />
+            <el-input-number
+              :precision="2" v-model="row.emissionFactor" placeholder="请输入排放因子" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -106,7 +109,11 @@
             :rules="formRules.emissionAmount"
             class="mb-0px!"
           >
-            <el-input v-model="row.emissionAmount" placeholder="请输入排放量" />
+            <el-input-number
+              :precision="2"
+              v-model="row.emissionAmount"
+              placeholder="请输入排放量"
+            />
           </el-form-item>
         </template>
       </el-table-column>

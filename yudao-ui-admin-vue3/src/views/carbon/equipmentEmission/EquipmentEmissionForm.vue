@@ -461,6 +461,13 @@ const emit = defineEmits(['success']) // 定义 success 事件，用于操作成
 const submitForm = async () => {
   // 校验表单
   await formRef.value.validate()
+  // 校验子表单
+  try {
+    await emissionDetailSourceFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'emissionDetail'
+    return
+  }
   // 提交请求
   formLoading.value = true
   try {

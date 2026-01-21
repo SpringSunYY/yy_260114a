@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="800">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="1000">
     <el-form
       ref="formRef"
       :model="formData"
@@ -248,6 +248,17 @@
         </el-col>
       </el-row>
     </el-form>
+    <!-- 子表的表单 -->
+    <el-tabs v-model="subTabsName">
+      <el-tab-pane label="碳排放明细" name="emissionDetail">
+        <EmissionDetailSourceForm
+          ref="emissionDetailSourceFormRef"
+          :source-id="formData.id"
+          source-type="ENTERPRISE"
+          :source-code="formData.enterpriseCode"
+        />
+      </el-tab-pane>
+    </el-tabs>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
@@ -257,6 +268,7 @@
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { EnterpriseEmissionApi, EnterpriseEmission } from '@/api/carbon/enterpriseEmission'
+import EmissionDetailSourceForm from '@/views/carbon/emissionDetail/components/EmissionDetailSourceForm.vue'
 
 /** 企业碳排放数据 表单 */
 defineOptions({ name: 'EnterpriseEmissionForm' })
@@ -304,7 +316,9 @@ const formRules = reactive({
   totalEmission: [{ required: true, message: '总碳排放不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
-
+/** 子表的表单 */
+const subTabsName = ref('emissionDetail')
+const emissionDetailSourceFormRef = ref()
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
@@ -328,10 +342,24 @@ const emit = defineEmits(['success']) // 定义 success 事件，用于操作成
 const submitForm = async () => {
   // 校验表单
   await formRef.value.validate()
+  // 校验子表单
+  try {
+    await emissionDetailSourceFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'emissionDetail'
+    return
+  }
   // 提交请求
   formLoading.value = true
   try {
     const data = formData.value as unknown as EnterpriseEmission
+    // 拼接子表的数据
+    const emissionDetails = emissionDetailSourceFormRef.value.getData()
+    emissionDetails.forEach((item) => {
+      item.sourceType = 'ENTERPRISE'
+      item.sourceCode = data.enterpriseCode
+    })
+    data.emissionDetails = emissionDetails
     if (formType.value === 'create') {
       await EnterpriseEmissionApi.createEnterpriseEmission(data)
       message.success(t('common.createSuccess'))
