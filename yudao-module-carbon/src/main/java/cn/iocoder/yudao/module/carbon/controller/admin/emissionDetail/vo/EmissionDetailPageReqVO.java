@@ -20,6 +20,9 @@ public class EmissionDetailPageReqVO extends PageParam {
     @Schema(description = "企业统一社会信用代码")
     private String enterpriseCode;
 
+    @Schema(description = "来源ID", example = "12367")
+    private String sourceId;
+
     @Schema(description = "来源类型", example = "2")
     private String sourceType;
 

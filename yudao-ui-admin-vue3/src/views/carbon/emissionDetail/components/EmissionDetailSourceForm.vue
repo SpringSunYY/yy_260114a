@@ -257,8 +257,6 @@ watch(
     if (!val) {
       return
     }
-    console.log('props.sourceId:', props.sourceId)
-    console.log('API call with query:', formQuery.value)
     formQuery.value.sourceId = props.sourceId
     formQuery.value.sourceType = props.sourceType
     formQuery.value.sourceCode = props.sourceCode

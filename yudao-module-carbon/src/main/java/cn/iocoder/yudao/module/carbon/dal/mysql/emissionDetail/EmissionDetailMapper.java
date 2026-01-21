@@ -21,6 +21,7 @@ public interface EmissionDetailMapper extends BaseMapperX<EmissionDetailDO> {
         return selectPage(reqVO, new LambdaQueryWrapperX<EmissionDetailDO>()
                 .eqIfPresent(EmissionDetailDO::getEnterpriseId, reqVO.getEnterpriseId())
                 .eqIfPresent(EmissionDetailDO::getEnterpriseCode, reqVO.getEnterpriseCode())
+                .eqIfPresent(EmissionDetailDO::getSourceId, reqVO.getSourceId())
                 .eqIfPresent(EmissionDetailDO::getSourceType, reqVO.getSourceType())
                 .eqIfPresent(EmissionDetailDO::getSourceCode, reqVO.getSourceCode())
                 .likeIfPresent(EmissionDetailDO::getEmissionType, reqVO.getEmissionType())

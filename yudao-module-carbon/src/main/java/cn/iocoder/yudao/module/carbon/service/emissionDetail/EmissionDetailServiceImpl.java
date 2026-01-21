@@ -58,7 +58,6 @@ public class EmissionDetailServiceImpl implements EmissionDetailService {
         EmissionDetailDO emissionDetail = BeanUtils.toBean(createReqVO, EmissionDetailDO.class);
         validateBase(emissionDetail);
         emissionDetailMapper.insert(emissionDetail);
-
         // 返回
         return emissionDetail.getId();
     }
@@ -131,29 +130,7 @@ public class EmissionDetailServiceImpl implements EmissionDetailService {
     public void createEmissionDetailList(Long sourceId, String sourceCode, String sourceType,
                                          LocalDateTime reportStartTime, LocalDateTime reportEndTime,
                                          List<EmissionDetailDO> list) {
-        list.forEach(vo -> {
-            vo.setSourceId(sourceId);
-            vo.setSourceCode(sourceCode);
-            vo.setSourceType(sourceType);
-            if (ObjectUtil.isNotNull(reportEndTime)) {
-                vo.setReportEndDate(reportEndTime);
-            }
-            if (ObjectUtil.isNotNull(reportStartTime)) {
-                vo.setReportStartDate(reportStartTime);
-            }
-        });
-        //校验type，从vo里面获取
-        Set<String> types = list.stream()
-                .map(EmissionDetailDO::getEmissionType)
-                .collect(Collectors.toSet());
-        if (!types.isEmpty()) {
-            Set<String> typeIds = emissionTypeMapper
-                    .selectList(new LambdaQueryWrapperX<EmissionTypeDO>()
-                            .in(EmissionTypeDO::getTypeCode, types)).stream()
-                    .map(EmissionTypeDO::getTypeCode)
-                    .collect(Collectors.toSet());
-            processSourceTypes(EMISSION_TYPE_NOT_EXISTS, typeIds, types);
-        }
+        initDataAndProcess(sourceId, sourceCode, sourceType, reportStartTime, reportEndTime, list);
         emissionDetailMapper.insertOrUpdate(list);
     }
 
