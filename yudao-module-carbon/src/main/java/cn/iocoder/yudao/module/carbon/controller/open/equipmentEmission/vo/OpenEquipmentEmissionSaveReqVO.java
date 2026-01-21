@@ -1,5 +1,6 @@
 package cn.iocoder.yudao.module.carbon.controller.open.equipmentEmission.vo;
 
+import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
 import cn.iocoder.yudao.module.carbon.framework.jackson.FlexibleDateTimeDeserializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -9,6 +10,7 @@ import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Schema(description = "外部接口 - 设备碳排放数据新增/修改 Request VO")
 @Data
@@ -151,5 +153,8 @@ public class OpenEquipmentEmissionSaveReqVO {
 
     @Schema(description = "创建者")
     private String creator;
+
+    @Schema(description = "碳排放明细列表")
+    private List<EmissionDetailDO> emissionDetails;
 
 }

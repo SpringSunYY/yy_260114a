@@ -310,8 +310,8 @@
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
       <el-tab-pane label="碳排放明细" name="emissionDetail">
-        <EmissionDetailForm
-          ref="emissionDetailFormRef"
+        <EmissionDetailSourceForm
+          ref="emissionDetailSourceFormRef"
           :source-id="formData.id"
           source-type="PRODUCT"
           :source-code="formData.productCode"
@@ -325,9 +325,8 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { ProductEmissionApi, ProductEmission } from '@/api/carbon/productEmission'
-import EmissionDetailForm from './components/EmissionDetailForm.vue'
-import { EmissionDetailApi } from '@/api/carbon/emissionDetail'
+import { ProductEmission, ProductEmissionApi } from '@/api/carbon/productEmission'
+import EmissionDetailSourceForm from '@/views/carbon/emissionDetail/components/EmissionDetailSourceForm.vue'
 
 /** 产品碳排放数据 表单 */
 defineOptions({ name: 'ProductEmissionForm' })
@@ -392,7 +391,7 @@ const formRef = ref() // 表单 Ref
 
 /** 子表的表单 */
 const subTabsName = ref('emissionDetail')
-const emissionDetailFormRef = ref()
+const emissionDetailSourceFormRef = ref()
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -419,7 +418,7 @@ const submitForm = async () => {
   await formRef.value.validate()
   // 校验子表单
   try {
-    await emissionDetailFormRef.value.validate()
+    await emissionDetailSourceFormRef.value.validate()
   } catch (e) {
     subTabsName.value = 'emissionDetail'
     return
@@ -429,14 +428,14 @@ const submitForm = async () => {
   try {
     const data = formData.value as unknown as ProductEmission
     // 拼接子表的数据
-    const emissionDetails = emissionDetailFormRef.value.getData()
+    const emissionDetails = emissionDetailSourceFormRef.value.getData()
     emissionDetails.forEach((item) => {
       item.sourceType = 'PRODUCT'
       item.sourceCode = data.productCode
     })
     data.emissionDetails = emissionDetails
     if (formType.value === 'create') {
-       await ProductEmissionApi.createProductEmission(data)
+      await ProductEmissionApi.createProductEmission(data)
       message.success(t('common.createSuccess'))
     } else {
       await ProductEmissionApi.updateProductEmission(data)

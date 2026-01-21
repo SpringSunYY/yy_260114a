@@ -77,6 +77,7 @@ public class ProductEmissionServiceImpl implements ProductEmissionService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void deleteProductEmission(Long id) {
         // 校验存在
         ProductEmissionDO productEmissionDO = validateProductEmissionExists(id);
@@ -88,6 +89,10 @@ public class ProductEmissionServiceImpl implements ProductEmissionService {
 
     @Override
     public void deleteProductEmissionListByIds(List<Long> ids) {
+        for (Long id : ids) {
+            ProductEmissionDO productEmissionDO = validateProductEmissionExists(id);
+            emissionDetailService.deleteEmissionDetailList(productEmissionDO.getId(), productEmissionDO.getProductCode(), CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_PRODUCT.getValue());
+        }
         // 删除
         productEmissionMapper.deleteByIds(ids);
     }

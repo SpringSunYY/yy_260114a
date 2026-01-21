@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="1000">
     <el-form
       ref="formRef"
       :model="formData"
@@ -347,6 +347,17 @@
         </el-col>
       </el-row>
     </el-form>
+    <!-- 子表的表单 -->
+    <el-tabs v-model="subTabsName">
+      <el-tab-pane label="碳排放明细" name="emissionDetail">
+        <EmissionDetailSourceForm
+          ref="emissionDetailSourceFormRef"
+          :source-id="formData.id"
+          source-type="EQUIPMENT"
+          :source-code="formData.equipmentCode"
+        />
+      </el-tab-pane>
+    </el-tabs>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
@@ -356,6 +367,7 @@
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { EquipmentEmissionApi, EquipmentEmission } from '@/api/carbon/equipmentEmission'
+import EmissionDetailSourceForm from '@/views/carbon/emissionDetail/components/EmissionDetailSourceForm.vue'
 
 /** 设备碳排放数据 表单 */
 defineOptions({ name: 'EquipmentEmissionForm' })
@@ -422,6 +434,9 @@ const formRules = reactive({
   energyUnit: [{ required: true, message: '能耗单位不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
+/** 子表的表单 */
+const subTabsName = ref('emissionDetail')
+const emissionDetailSourceFormRef = ref()
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -450,6 +465,13 @@ const submitForm = async () => {
   formLoading.value = true
   try {
     const data = formData.value as unknown as EquipmentEmission
+    // 拼接子表的数据
+    const emissionDetails = emissionDetailSourceFormRef.value.getData()
+    emissionDetails.forEach((item) => {
+      item.sourceType = 'EQUIPMENT'
+      item.sourceCode = data.equipmentCode
+    })
+    data.emissionDetails = emissionDetails
     if (formType.value === 'create') {
       await EquipmentEmissionApi.createEquipmentEmission(data)
       message.success(t('common.createSuccess'))
