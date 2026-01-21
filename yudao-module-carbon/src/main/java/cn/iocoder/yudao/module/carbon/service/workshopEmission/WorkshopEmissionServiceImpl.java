@@ -8,14 +8,18 @@ import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.Works
 import cn.iocoder.yudao.module.carbon.controller.open.workshopEmission.vo.OpenWorkshopEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.workshopEmission.WorkshopEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.workshopEmission.WorkshopEmissionMapper;
+import cn.iocoder.yudao.module.carbon.enums.CarbonEmissionDetailSourceTypeEnum;
+import cn.iocoder.yudao.module.carbon.service.emissionDetail.EmissionDetailService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import javax.annotation.Resource;
 import java.util.List;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
-import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.*;
+import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.WORKSHOP_EMISSION_NOT_EXISTS;
+import static cn.iocoder.yudao.module.carbon.enums.ErrorCodeConstants.WORKSHOP_EMISSION_REPORT_DATE_ERROR;
 
 /**
  * 车间碳排放汇总 Service 实现类
@@ -29,24 +33,40 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
     @Resource
     private WorkshopEmissionMapper workshopEmissionMapper;
 
+    @Resource
+    private EmissionDetailService emissionDetailService;
+
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Long createWorkshopEmission(WorkshopEmissionSaveReqVO createReqVO) {
 
         // 插入
         WorkshopEmissionDO workshopEmission = BeanUtils.toBean(createReqVO, WorkshopEmissionDO.class);
         validateBase(workshopEmission);
         workshopEmissionMapper.insert(workshopEmission);
-
+        emissionDetailService.createEmissionDetailList(
+                workshopEmission.getId(), workshopEmission.getWorkshopCode(),
+                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_WORKSHOP.getValue(),
+                workshopEmission.getReportStartDate(), workshopEmission.getReportEndDate(),
+                createReqVO.getEmissionDetails()
+        );
         // 返回
         return workshopEmission.getId();
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Long createWorkshopEmissionByOpen(OpenWorkshopEmissionSaveReqVO createReqVO) {
-                // 插入
+        // 插入
         WorkshopEmissionDO workshopEmission = BeanUtils.toBean(createReqVO, WorkshopEmissionDO.class);
         validateBase(workshopEmission);
         workshopEmissionMapper.insert(workshopEmission);
+        emissionDetailService.createEmissionDetailList(
+                workshopEmission.getId(), workshopEmission.getWorkshopCode(),
+                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_WORKSHOP.getValue(),
+                workshopEmission.getReportStartDate(), workshopEmission.getReportEndDate(),
+                createReqVO.getEmissionDetails()
+        );
         // 返回
         return workshopEmission.getId();
     }
@@ -62,6 +82,7 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateWorkshopEmission(WorkshopEmissionSaveReqVO updateReqVO) {
         // 校验存在
         validateWorkshopEmissionExists(updateReqVO.getId());
@@ -69,27 +90,51 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
         WorkshopEmissionDO updateObj = BeanUtils.toBean(updateReqVO, WorkshopEmissionDO.class);
         validateBase(updateObj);
         workshopEmissionMapper.updateById(updateObj);
+        emissionDetailService.updateEmissionDetailList(
+                updateReqVO.getId(),
+                updateReqVO.getWorkshopCode(),
+                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_WORKSHOP.getValue(),
+                updateReqVO.getReportStartDate(),
+                updateReqVO.getReportEndDate(),
+                updateReqVO.getEmissionDetails()
+        );
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void deleteWorkshopEmission(Long id) {
         // 校验存在
-        validateWorkshopEmissionExists(id);
+        WorkshopEmissionDO workshopEmissionDO = validateWorkshopEmissionExists(id);
         // 删除
         workshopEmissionMapper.deleteById(id);
+        emissionDetailService.deleteEmissionDetailList(
+                workshopEmissionDO.getId(),
+                workshopEmissionDO.getWorkshopCode(),
+                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_WORKSHOP.getValue()
+        );
     }
 
     @Override
     public void deleteWorkshopEmissionListByIds(List<Long> ids) {
+        for (Long id : ids) {
+            WorkshopEmissionDO workshopEmissionDO = validateWorkshopEmissionExists(id);
+            emissionDetailService.deleteEmissionDetailList(
+                    workshopEmissionDO.getId(),
+                    workshopEmissionDO.getWorkshopCode(),
+                    CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_WORKSHOP.getValue()
+            );
+        }
         // 删除
         workshopEmissionMapper.deleteByIds(ids);
     }
 
 
-    private void validateWorkshopEmissionExists(Long id) {
-        if (workshopEmissionMapper.selectById(id) == null) {
+    private WorkshopEmissionDO validateWorkshopEmissionExists(Long id) {
+        WorkshopEmissionDO workshopEmissionDO = workshopEmissionMapper.selectById(id);
+        if (workshopEmissionDO == null) {
             throw exception(WORKSHOP_EMISSION_NOT_EXISTS);
         }
+        return workshopEmissionDO;
     }
 
     @Override
