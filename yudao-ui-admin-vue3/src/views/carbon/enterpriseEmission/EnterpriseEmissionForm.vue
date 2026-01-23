@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="1000">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="800">
     <el-form
       ref="formRef"
       :model="formData"
@@ -8,9 +8,14 @@
       v-loading="formLoading"
     >
       <el-row :gutter="20">
+        <!-- <el-col :span="12">
+          <el-form-item label="企业编号" prop="enterpriseId">
+            <el-input v-model="formData.enterpriseId" placeholder="请输入企业编号" />
+          </el-form-item>
+        </el-col> -->
         <el-col :span="12">
-          <el-form-item label="企业ID" prop="enterpriseId">
-            <el-input v-model="formData.enterpriseId" placeholder="请输入企业ID" />
+          <el-form-item label="企业名称" prop="enterpriseName">
+            <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -18,11 +23,7 @@
             <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
-          <el-form-item label="企业名称" prop="enterpriseName">
-            <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
-          </el-form-item>
-        </el-col>
+
         <el-col :span="12">
           <el-form-item label="报告日期" prop="reportDate">
             <el-date-picker
@@ -34,29 +35,29 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="报告开始日期" prop="reportStartDate">
+          <el-form-item label="开始日期" prop="reportStartDate">
             <el-date-picker
               v-model="formData.reportStartDate"
               type="date"
               value-format="x"
-              placeholder="选择报告开始日期"
+              placeholder="选择开始日期"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="报告结束日期" prop="reportEndDate">
+          <el-form-item label="结束日期" prop="reportEndDate">
             <el-date-picker
               v-model="formData.reportEndDate"
               type="date"
               value-format="x"
-              placeholder="选择报告结束日期"
+              placeholder="选择结束日期"
             />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="总碳排放" prop="totalEmission">
             <el-input-number
-              :precision="2"
+               :precision="2" :controls="false"
               style="width: 100%"
               v-model="formData.totalEmission"
               placeholder="请输入总碳排放"
@@ -66,7 +67,7 @@
         <el-col :span="12">
           <el-form-item label="能源碳排放" prop="energyEmission">
             <el-input-number
-              :precision="2"
+               :precision="2" :controls="false"
               style="width: 100%"
               v-model="formData.energyEmission"
               placeholder="请输入能源碳排放（吨CO2当量）"
@@ -76,7 +77,7 @@
         <el-col :span="12">
           <el-form-item label="物料碳排放" prop="materialEmission">
             <el-input-number
-              :precision="2"
+               :precision="2" :controls="false"
               style="width: 100%"
               v-model="formData.materialEmission"
               placeholder="请输入物料碳排放（吨CO2当量）"
@@ -86,7 +87,7 @@
         <el-col :span="12">
           <el-form-item label="原材料碳排放" prop="rawMaterialEmission">
             <el-input-number
-              :precision="2"
+               :precision="2" :controls="false"
               style="width: 100%"
               v-model="formData.rawMaterialEmission"
               placeholder="请输入原材料碳排放"
@@ -96,7 +97,7 @@
         <el-col :span="12">
           <el-form-item label="辅料碳排放" prop="auxiliaryMaterialEmission">
             <el-input-number
-              :precision="2"
+               :precision="2" :controls="false"
               style="width: 100%"
               v-model="formData.auxiliaryMaterialEmission"
               placeholder="请输入辅料碳排放"
@@ -106,7 +107,7 @@
         <el-col :span="12">
           <el-form-item label="过程碳排放" prop="processEmission">
             <el-input-number
-              :precision="2"
+               :precision="2" :controls="false"
               style="width: 100%"
               v-model="formData.processEmission"
               placeholder="请输入过程碳排放（吨CO2当量）"
@@ -117,50 +118,72 @@
           <el-form-item label="计算方法" prop="calculationMethod">
             <el-input v-model="formData.calculationMethod" placeholder="请输入计算方法" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="工业总产值" prop="totalOutputValue">
-            <el-input-number
-              :precision="2"
-              style="width: 100%"
-              v-model="formData.totalOutputValue"
-              placeholder="请输入工业总产值（万元）"
-            />
+            <div class="flex items-center">
+              <el-input-number
+                v-model="formData.totalOutputValue"
+                :controls="false"
+                :min="0"
+                :precision="2"
+                placeholder="请输入工业总产值"
+                class="!w-full"
+              />
+              <span class="ml-3">元</span>
+            </div>
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="工业增加值" prop="addedValue">
-            <el-input-number
-              :precision="2"
-              style="width: 100%"
-              v-model="formData.addedValue"
-              placeholder="请输入工业增加值（万元）"
-            />
+            <div class="flex items-center">
+              <el-input-number
+                v-model="formData.addedValue"
+                :controls="false"
+                :min="0"
+                :precision="2"
+                placeholder="请输入工业增加值"
+                class="!w-full"
+              />
+              <span class="ml-1">元</span>
+            </div>
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="职工总数" prop="totalEmployees">
-            <el-input-number
-              style="width: 100%"
-              v-model="formData.totalEmployees"
-              placeholder="请输入职工总数"
-            />
+            <div class="flex items-center">
+              <el-input-number
+                v-model="formData.totalEmployees"
+                :controls="false"
+                :min="0"
+                :precision="2"
+                placeholder="请输入职工总数"
+                class="!w-full"
+              />
+              <span class="ml-3">人</span>
+            </div>
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="建筑面积" prop="totalFloorArea">
-            <el-input-number
-              :precision="2"
-              style="width: 100%"
-              v-model="formData.totalFloorArea"
-              placeholder="请输入建筑面积"
-            />
+            <div class="flex items-center">
+              <el-input-number
+                v-model="formData.totalFloorArea"
+                :controls="false"
+                :min="0"
+                :precision="2"
+                placeholder="请输入建筑面积"
+                class="!w-full"
+              />
+              <span class="ml-3">m&sup2;</span>
+            </div>
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="配额分配量" prop="quotaAllocation">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.quotaAllocation"
               placeholder="请输入配额分配量"
@@ -171,6 +194,7 @@
           <el-form-item label="配额消耗量" prop="quotaConsumption">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.quotaConsumption"
               placeholder="请输入配额消耗量"
@@ -181,13 +205,14 @@
           <el-form-item label="配额结余" prop="quotaBalance">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.quotaBalance"
               placeholder="请输入配额结余"
             />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="数据来源" prop="dataSource">
             <el-input v-model="formData.dataSource" placeholder="请输入数据来源" />
           </el-form-item>
@@ -235,22 +260,22 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
-        <el-col :span="12">
+        </el-col> -->
+        <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" />
+            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="扩展数据" prop="extData">
             <el-input v-model="formData.extData" placeholder="请输入扩展数据" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
       </el-row>
     </el-form>
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
-      <el-tab-pane label="碳排放明细" name="emissionDetail">
+      <el-tab-pane label="碳排明细" name="emissionDetail">
         <EmissionDetailSourceForm
           ref="emissionDetailSourceFormRef"
           :source-id="formData.id"
@@ -266,7 +291,6 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { EnterpriseEmissionApi, EnterpriseEmission } from '@/api/carbon/enterpriseEmission'
 import EmissionDetailSourceForm from '@/views/carbon/emissionDetail/components/EmissionDetailSourceForm.vue'
 
@@ -313,7 +337,9 @@ const formData = ref({
 const formRules = reactive({
   enterpriseCode: [{ required: true, message: '企业统一社会信用代码不能为空', trigger: 'blur' }],
   enterpriseName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
-  totalEmission: [{ required: true, message: '总碳排放不能为空', trigger: 'blur' }]
+  reportDate: [{ required: true, message: '报告日期不能为空', trigger: 'blur' }],
+  reportStartDate: [{ required: true, message: '开始日期不能为空', trigger: 'blur' }],
+  reportEndDate: [{ required: true, message: '结束日期不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 /** 子表的表单 */

@@ -8,25 +8,25 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="排放类型编码" prop="typeCode">
+      <el-form-item label="类型编码" prop="typeCode">
         <el-input
           v-model="queryParams.typeCode"
-          placeholder="请输入排放类型编码"
+          placeholder="请输入类型编码"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="排放类型名称" prop="typeName">
+      <el-form-item label="类型名称" prop="typeName">
         <el-input
           v-model="queryParams.typeName"
-          placeholder="请输入排放类型名称"
+          placeholder="请输入类型名称"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="父级类型编码" prop="parentCode">
+      <!-- <el-form-item label="父级类型编码" prop="parentCode">
         <el-input
           v-model="queryParams.parentCode"
           placeholder="请输入父级类型编码"
@@ -34,7 +34,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="适用层级" prop="levelType">
         <el-select
           v-model="queryParams.levelType"
@@ -50,7 +50,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="单位" prop="unit">
+      <!-- <el-form-item label="单位" prop="unit">
         <el-input
           v-model="queryParams.unit"
           placeholder="请输入单位"
@@ -87,7 +87,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon icon="ep:search" class="mr-5px" />
@@ -140,25 +140,25 @@
       :show-overflow-tooltip="true"
       @selection-change="handleRowCheckboxChange"
     >
-      <el-table-column type="selection" width="55" />
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="排放类型编码" align="center" prop="typeCode" />
-      <el-table-column label="排放类型名称" align="center" prop="typeName" />
-      <el-table-column label="父级类型编码" align="center" prop="parentCode" />
+      <el-table-column type="selection" width="35" />
+      <el-table-column label="编号" align="center" prop="id" />
+      <el-table-column label="类型编码" align="center" prop="typeCode" />
+      <el-table-column label="类型名称" align="center" prop="typeName" />
+      <!-- <el-table-column label="父级类型编码" align="center" prop="parentCode" /> -->
       <el-table-column label="适用层级" align="center" prop="levelType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CARBON_DATA_SCOPE" :value="scope.row.levelType" />
         </template>
       </el-table-column>
       <el-table-column label="单位" align="center" prop="unit" />
-      <el-table-column label="描述" align="center" prop="description" />
+      <!-- <el-table-column label="描述" align="center" prop="description" /> -->
       <el-table-column label="计算公式" align="center" prop="calculationFormula" />
       <el-table-column
         label="创建时间"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
+        width="160px"
       />
       <el-table-column label="创建人" align="center" prop="creator" />
       <el-table-column label="操作" align="center" min-width="120px">

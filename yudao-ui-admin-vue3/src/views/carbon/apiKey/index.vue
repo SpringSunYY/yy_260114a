@@ -108,16 +108,16 @@
       :show-overflow-tooltip="true"
       @selection-change="handleRowCheckboxChange"
     >
-      <el-table-column type="selection" width="55" />
+      <el-table-column type="selection" width="35" />
       <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="名称" align="center" prop="name" />
-      <el-table-column label="AK" align="center" prop="accessKeyId" />
+      <el-table-column label="名称" align="center" prop="name" width="140px" />
+      <el-table-column label="AK" align="center" prop="accessKeyId" width="280px" />
       <el-table-column label="状态" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CARBON_API_KEY_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" />
+      <el-table-column label="备注" align="center" prop="remark" width="180px" />
       <el-table-column label="创建者" align="center" prop="creator" />
       <el-table-column
         label="创建时间"
@@ -126,7 +126,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" min-width="150px">
         <template #default="scope">
           <el-button
             link

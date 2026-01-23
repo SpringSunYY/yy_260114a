@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="1000">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="800">
     <el-form
       ref="formRef"
       :model="formData"
@@ -8,7 +8,7 @@
       v-loading="formLoading"
     >
       <el-row :gutter="20">
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="企业ID" prop="enterpriseId">
             <el-input v-model="formData.enterpriseId" placeholder="请输入企业ID" />
           </el-form-item>
@@ -17,27 +17,27 @@
           <el-form-item label="社会信用代码" prop="enterpriseCode">
             <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="企业名称" prop="enterpriseName">
             <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="车间ID" prop="workshopId">
             <el-input v-model="formData.workshopId" placeholder="请输入车间ID" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="车间编码" prop="workshopCode">
             <el-input v-model="formData.workshopCode" placeholder="请输入车间编码" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="设备ID" prop="equipmentId">
             <el-input v-model="formData.equipmentId" placeholder="请输入设备ID" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="设备编码" prop="equipmentCode">
             <el-input v-model="formData.equipmentCode" placeholder="请输入设备编码" />
@@ -64,22 +64,22 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="报告开始日期" prop="reportStartDate">
+          <el-form-item label="开始日期" prop="reportStartDate">
             <el-date-picker
               v-model="formData.reportStartDate"
               type="date"
               value-format="x"
-              placeholder="选择报告开始日期"
+              placeholder="选择开始日期"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="报告结束日期" prop="reportEndDate">
+          <el-form-item label="结束日期" prop="reportEndDate">
             <el-date-picker
               v-model="formData.reportEndDate"
               type="date"
               value-format="x"
-              placeholder="选择报告结束日期"
+              placeholder="选择结束日期"
             />
           </el-form-item>
         </el-col>
@@ -87,6 +87,7 @@
           <el-form-item label="额定功率" prop="ratedPower">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.ratedPower"
               placeholder="请输入额定功率"
@@ -97,6 +98,7 @@
           <el-form-item label="实际功率" prop="actualPower">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.actualPower"
               placeholder="请输入实际功率"
@@ -107,6 +109,7 @@
           <el-form-item label="负载率" prop="loadRate">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.loadRate"
               placeholder="请输入负载率"
@@ -117,6 +120,7 @@
           <el-form-item label="运行温度" prop="operatingTemperature">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.operatingTemperature"
               placeholder="请输入运行温度"
@@ -127,6 +131,7 @@
           <el-form-item label="运行压力" prop="operatingPressure">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.operatingPressure"
               placeholder="请输入运行压力"
@@ -137,6 +142,7 @@
           <el-form-item label="流量" prop="flowRate">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.flowRate"
               placeholder="请输入流量"
@@ -147,6 +153,7 @@
           <el-form-item label="振动值" prop="vibration">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.vibration"
               placeholder="请输入振动值"
@@ -167,6 +174,7 @@
           <el-form-item label="能耗总量" prop="energyConsumption">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.energyConsumption"
               placeholder="请输入能耗总量"
@@ -182,6 +190,7 @@
           <el-form-item label="尖峰时段能耗" prop="peakConsumption">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.peakConsumption"
               placeholder="请输入尖峰时段能耗"
@@ -192,6 +201,7 @@
           <el-form-item label="平时段能耗" prop="flatConsumption">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.flatConsumption"
               placeholder="请输入平时段能耗"
@@ -202,6 +212,7 @@
           <el-form-item label="谷时段能耗" prop="valleyConsumption">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.valleyConsumption"
               placeholder="请输入谷时段能耗"
@@ -211,6 +222,7 @@
         <el-col :span="12">
           <el-form-item label="功率因数" prop="powerFactor">
             <el-input-number
+              :controls="false"
               :precision="2"
               style="width: 100%"
               v-model="formData.powerFactor"
@@ -222,6 +234,7 @@
           <el-form-item label="产出数量" prop="outputQuantity">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.outputQuantity"
               placeholder="请输入产出数量"
@@ -255,6 +268,7 @@
           <el-form-item label="生产效率" prop="productionRate">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.productionRate"
               placeholder="请输入生产效率"
@@ -265,6 +279,7 @@
           <el-form-item label="单位产出能耗" prop="specificEnergyConsumption">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.specificEnergyConsumption"
               placeholder="请输入单位产出能耗"
@@ -275,6 +290,7 @@
           <el-form-item label="能效比" prop="energyEfficiency">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.energyEfficiency"
               placeholder="请输入能效比"
@@ -285,6 +301,7 @@
           <el-form-item label="能源成本" prop="energyCost">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.energyCost"
               placeholder="请输入能源成本"
@@ -295,13 +312,14 @@
           <el-form-item label="单位产出碳排放" prop="unitEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.unitEmission"
               placeholder="请输入单位产出碳排放"
             />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="数据来源" prop="dataSource">
             <el-input v-model="formData.dataSource" placeholder="请输入数据来源" />
           </el-form-item>
@@ -334,15 +352,15 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" />
+        </el-col> -->
+        <el-col :span="24">
+          <el-form-item label="扩展数据" prop="extData">
+            <el-input type="textarea" v-model="formData.extData" placeholder="请输入扩展数据" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
-          <el-form-item label="扩展数据" prop="extData">
-            <el-input v-model="formData.extData" placeholder="请输入扩展数据" />
+        <el-col :span="24">
+          <el-form-item label="备注" prop="remark">
+            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
           </el-form-item>
         </el-col>
       </el-row>

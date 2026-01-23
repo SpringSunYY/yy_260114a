@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.ToString;
 import lombok.experimental.Accessors;
 
+import java.math.BigInteger;
 import java.time.LocalDateTime;
 import java.util.Map;
 
@@ -53,13 +54,13 @@ public class DepositResult {
     private String chainId;
 
     @Schema(description = "区块高度", example = "123456")
-    private Long blockNumber;
+    private BigInteger blockNumber;
 
     @Schema(description = "区块时间", example = "2023-12-01 10:05:30")
     private LocalDateTime blockTime;
 
     @Schema(description = "gas消耗", example = "21000")
-    private Long gasUsed;
+    private BigInteger gasUsed;
 
     @Schema(description = "交易结果码", example = "0")
     private Integer resultCode;

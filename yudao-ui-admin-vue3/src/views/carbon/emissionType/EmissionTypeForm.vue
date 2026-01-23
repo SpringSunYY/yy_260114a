@@ -18,11 +18,11 @@
             <el-input v-model="formData.typeName" placeholder="请输入排放类型名称" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="父级类型编码" prop="parentCode">
             <el-input v-model="formData.parentCode" placeholder="请输入父级类型编码" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="适用层级" prop="levelType">
             <el-select v-model="formData.levelType" placeholder="请选择适用层级">
@@ -40,14 +40,14 @@
             <el-input v-model="formData.unit" placeholder="请输入单位" />
           </el-form-item>
         </el-col>
-        <el-col :span="24">
-          <el-form-item label="描述" prop="description">
-            <Editor v-model="formData.description" height="150px" />
-          </el-form-item>
-        </el-col>
         <el-col :span="12">
           <el-form-item label="计算公式" prop="calculationFormula">
             <el-input v-model="formData.calculationFormula" placeholder="请输入计算公式" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="描述" prop="description">
+            <el-input type="textarea" v-model="formData.description" placeholder="请输入描述" />
           </el-form-item>
         </el-col>
       </el-row>

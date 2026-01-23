@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.PostConstruct;
+import java.math.BigInteger;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Objects;
@@ -590,8 +591,8 @@ public class AntchainServiceImpl implements AntchainService {
                             .setResultCode(0)
                             .setTxFinish(true)
                             .setTxSuccess(true)
-                            .setBlockNumber(((Number) receiptData.get("blockNumber")).longValue())
-                            .setGasUsed(((Number) receiptData.get("gasUsed")).longValue());
+                            .setBlockNumber((BigInteger) receiptData.get("blockNumber"))
+                            .setGasUsed((BigInteger) receiptData.get("gasUsed"));
 
                     log.info("轮询完成，存证成功，轮询次数: {}", pollCount);
                     break;

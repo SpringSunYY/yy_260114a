@@ -8,7 +8,7 @@
       :inline="true"
       label-width="120px"
     >
-      <el-form-item label="企业名称" prop="enterpriseName">
+      <!-- <el-form-item label="企业名称" prop="enterpriseName">
         <el-input
           v-model="queryParams.enterpriseName"
           placeholder="请输入企业名称"
@@ -16,7 +16,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="产品编码" prop="productCode">
         <el-input
           v-model="queryParams.productCode"
@@ -44,7 +44,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="产品类别" prop="productCategory">
+      <!-- <el-form-item label="产品类别" prop="productCategory">
         <el-input
           v-model="queryParams.productCategory"
           placeholder="请输入产品类别"
@@ -52,7 +52,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="报告日期" prop="reportDate">
         <el-date-picker
           v-model="queryParams.reportDate"
@@ -84,7 +84,7 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="重量单位" prop="weightUnit">
+      <!-- <el-form-item label="重量单位" prop="weightUnit">
         <el-input
           v-model="queryParams.weightUnit"
           placeholder="请输入重量单位"
@@ -110,7 +110,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="创建者" prop="creator">
         <el-input
           v-model="queryParams.creator"
@@ -183,14 +183,11 @@
       :show-overflow-tooltip="true"
       @selection-change="handleRowCheckboxChange"
     >
-      <el-table-column type="selection" width="55" />
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="企业ID" align="center" prop="enterpriseId" />
-      <el-table-column label="社会信用代码" align="center" prop="enterpriseCode" />
-      <el-table-column label="企业名称" align="center" prop="enterpriseName" />
-      <el-table-column label="产品ID" align="center" prop="productId" />
-      <el-table-column label="产品编码" align="center" prop="productCode" />
-      <el-table-column label="产品名称" align="center" prop="productName" />
+      <el-table-column type="selection" width="35" />
+      <!-- <el-table-column label="主键ID" align="center" prop="id" /> -->
+
+      <el-table-column label="产品编码" align="center" prop="productCode" fixed="left" />
+      <el-table-column label="产品名称" align="center" prop="productName" fixed="left" />
       <el-table-column label="产品规格" align="center" prop="productSpec" />
       <el-table-column label="产品型号" align="center" prop="productModel" />
       <el-table-column label="产品类别" align="center" prop="productCategory" />
@@ -199,13 +196,20 @@
         align="center"
         prop="reportDate"
         :formatter="dateFormatter2"
+        fixed="left"
+        width="100"
       />
+      <!-- <el-table-column label="企业ID" align="center" prop="enterpriseId" />
+      <el-table-column label="社会信用代码" align="center" prop="enterpriseCode" /> -->
+      <el-table-column label="企业名称" align="center" prop="enterpriseName" width="170" />
+      <!-- <el-table-column label="产品ID" align="center" prop="productId" /> -->
       <el-table-column label="生产批次" align="center" prop="productionBatch" />
       <el-table-column
         label="生产日期"
         align="center"
         prop="productionDate"
         :formatter="dateFormatter2"
+        width="100"
       />
       <el-table-column label="原材料阶段排放" align="center" prop="rawMaterialEmission" />
       <el-table-column label="生产阶段排放" align="center" prop="productionEmission" />
@@ -234,16 +238,16 @@
       <el-table-column label="数据取舍规则" align="center" prop="dataCutoff" />
       <el-table-column label="分配方法" align="center" prop="allocationMethod" />
       <el-table-column label="系统边界描述" align="center" prop="systemBoundary" />
-      <el-table-column label="备注" align="center" prop="remark" />
+      <!-- <el-table-column label="备注" align="center" prop="remark" /> -->
       <el-table-column label="创建者" align="center" prop="creator" />
       <el-table-column
         label="创建时间"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
+        width="160px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" min-width="120px" fixed="right">
         <template #default="scope">
           <el-button
             link

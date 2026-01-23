@@ -60,6 +60,8 @@ public class QueryChainDataFlowforkmsServiceImpl implements QueryChainDataFlowfo
             CallRestBizParam callRestBizParam = CallRestBizParam.builder()
                     // 查询交易方法标识
                     .method(Method.QUERYTRANSACTION)
+                    //链id
+                    .bizid(restClientProperties.getBizid())
                     // 交易Hash，16进制编码字符串
                     .hash(hash)
                     // TEE链加密密钥

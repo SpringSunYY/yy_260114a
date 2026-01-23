@@ -28,7 +28,7 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="报告开始日期" prop="reportStartDate">
+      <!-- <el-form-item label="开始日期" prop="reportStartDate">
         <el-date-picker
           v-model="queryParams.reportStartDate"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -39,7 +39,7 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="报告结束日期" prop="reportEndDate">
+      <el-form-item label="结束日期" prop="reportEndDate">
         <el-date-picker
           v-model="queryParams.reportEndDate"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -64,8 +64,17 @@
             :value="dict.value"
           />
         </el-select>
+      </el-form-item> -->
+      <el-form-item label="创建者" prop="creator">
+        <el-input
+          v-model="queryParams.creator"
+          placeholder="请输入创建者"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
       </el-form-item>
-      <el-form-item label="数据状态" prop="dataStatus">
+      <!-- <el-form-item label="数据状态" prop="dataStatus">
         <el-select
           v-model="queryParams.dataStatus"
           placeholder="请选择数据状态"
@@ -80,15 +89,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建者" prop="creator">
-        <el-input
-          v-model="queryParams.creator"
-          placeholder="请输入创建者"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
+      
       <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
@@ -99,7 +100,7 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon icon="ep:search" class="mr-5px" />
@@ -152,50 +153,70 @@
       :show-overflow-tooltip="true"
       @selection-change="handleRowCheckboxChange"
     >
-      <el-table-column type="selection" width="55" />
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="企业ID" align="center" prop="enterpriseId" />
-      <el-table-column label="信用代码" align="center" prop="enterpriseCode" />
-      <el-table-column label="企业名称" align="center" prop="enterpriseName" />
+      <el-table-column type="selection" width="35" />
+      <!-- <el-table-column label="主键ID" align="center" prop="id" />
+      <el-table-column label="企业ID" align="center" prop="enterpriseId" /> -->
+      <el-table-column
+        label="企业名称"
+        align="center"
+        prop="enterpriseName"
+        fixed="left"
+        width="160"
+      />
+      <el-table-column
+        label="企业信用代码"
+        align="center"
+        prop="enterpriseCode"
+        fixed="left"
+        width="160"
+      />
       <el-table-column
         label="报告日期"
         align="center"
         prop="reportDate"
         :formatter="dateFormatter2"
+        width="100px"
       />
       <el-table-column
-        label="报告开始日期"
+        label="开始日期"
         align="center"
         prop="reportStartDate"
         :formatter="dateFormatter2"
+        width="100px"
       />
       <el-table-column
-        label="报告结束日期"
+        label="结束日期"
         align="center"
         prop="reportEndDate"
         :formatter="dateFormatter2"
+        width="100px"
       />
-      <el-table-column label="总碳排放" align="center" prop="totalEmission" />
-      <el-table-column label="能源碳排放" align="center" prop="energyEmission" />
-      <el-table-column label="物料碳排放" align="center" prop="materialEmission" />
-      <el-table-column label="原材料碳排放" align="center" prop="rawMaterialEmission" />
-      <el-table-column label="辅料碳排放" align="center" prop="auxiliaryMaterialEmission" />
-      <el-table-column label="过程碳排放" align="center" prop="processEmission" />
-      <el-table-column label="计算方法" align="center" prop="calculationMethod" />
-      <el-table-column label="工业总产值" align="center" prop="totalOutputValue" />
-      <el-table-column label="工业增加值" align="center" prop="addedValue" />
-      <el-table-column label="职工总数" align="center" prop="totalEmployees" />
-      <el-table-column label="建筑面积" align="center" prop="totalFloorArea" />
-      <el-table-column label="配额分配量" align="center" prop="quotaAllocation" />
-      <el-table-column label="配额消耗量" align="center" prop="quotaConsumption" />
+      <el-table-column label="总碳排" align="center" prop="totalEmission" width="100px" />
+      <el-table-column label="能源碳排" align="center" prop="energyEmission" width="100px" />
+      <el-table-column label="物料碳排" align="center" prop="materialEmission" width="100px" />
+      <el-table-column label="原材料碳排" align="center" prop="rawMaterialEmission" width="100px" />
+      <el-table-column
+        label="辅料碳排"
+        align="center"
+        prop="auxiliaryMaterialEmission"
+        width="100px"
+      />
+      <el-table-column label="过程碳排" align="center" prop="processEmission" width="100px" />
+      <!-- <el-table-column label="计算方法" align="center" prop="calculationMethod" /> -->
+      <el-table-column label="工业总产值" align="center" prop="totalOutputValue" width="100px" />
+      <el-table-column label="工业增加值" align="center" prop="addedValue" width="100px" />
+      <el-table-column label="职工数" align="center" prop="totalEmployees" width="80px" />
+      <el-table-column label="建筑面积" align="center" prop="totalFloorArea" width="100px" />
+      <el-table-column label="配额分配量" align="center" prop="quotaAllocation" width="100px" />
+      <el-table-column label="配额消耗量" align="center" prop="quotaConsumption" width="100px" />
       <el-table-column label="配额结余" align="center" prop="quotaBalance" />
       <el-table-column label="数据来源" align="center" prop="dataSource" />
-      <el-table-column label="数据质量等级" align="center" prop="dataQuality">
+      <!-- <el-table-column label="数据质量等级" align="center" prop="dataQuality">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CARBON_DATA_QUALITY" :value="scope.row.dataQuality" />
         </template>
-      </el-table-column>
-      <el-table-column label="数据状态" align="center" prop="dataStatus">
+      </el-table-column> -->
+      <!-- <el-table-column label="数据状态" align="center" prop="dataStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CARBON_DATA_STATUS" :value="scope.row.dataStatus" />
         </template>
@@ -207,16 +228,17 @@
         </template>
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column label="扩展数据" align="center" prop="extData" />
+      <el-table-column label="扩展数据" align="center" prop="extData" /> -->
       <el-table-column label="创建者" align="center" prop="creator" />
+
       <el-table-column
         label="创建时间"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
+        width="160px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" min-width="120px" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -251,7 +273,6 @@
 </template>
 
 <script setup lang="ts">
-import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { isEmpty } from '@/utils/is'
 import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'

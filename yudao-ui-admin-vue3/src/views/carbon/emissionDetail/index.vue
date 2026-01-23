@@ -8,7 +8,7 @@
       :inline="true"
       label-width="120"
     >
-      <el-form-item label="企业ID" prop="enterpriseId">
+      <!-- <el-form-item label="企业ID" prop="enterpriseId">
         <el-input
           v-model="queryParams.enterpriseId"
           placeholder="请输入企业ID"
@@ -16,7 +16,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="社会信用代码" prop="enterpriseCode">
         <el-input
           v-model="queryParams.enterpriseCode"
@@ -41,7 +41,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="来源编码" prop="sourceCode">
+      <!-- <el-form-item label="来源编码" prop="sourceCode">
         <el-input
           v-model="queryParams.sourceCode"
           placeholder="请输入来源编码"
@@ -49,7 +49,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="排放类型编码" prop="emissionType">
         <el-input
           v-model="queryParams.emissionType"
@@ -69,7 +69,7 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="周开始日期" prop="reportStartDate">
+      <!-- <el-form-item label="开始日期" prop="reportStartDate">
         <el-date-picker
           v-model="queryParams.reportStartDate"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -80,7 +80,7 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="周结束日期" prop="reportEndDate">
+      <el-form-item label="结束日期" prop="reportEndDate">
         <el-date-picker
           v-model="queryParams.reportEndDate"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -138,7 +138,7 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="存证状态" prop="depositStatus">
         <el-select
           v-model="queryParams.depositStatus"
@@ -226,9 +226,9 @@
       :show-overflow-tooltip="true"
       @selection-change="handleRowCheckboxChange"
     >
-      <el-table-column type="selection" width="55" />
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="企业ID" align="center" prop="enterpriseId" />
+      <el-table-column type="selection" width="35" />
+      <!-- <el-table-column label="主键ID" align="center" prop="id" />
+      <el-table-column label="企业ID" align="center" prop="enterpriseId" /> -->
       <el-table-column label="社会信用代码" align="center" prop="enterpriseCode" />
       <el-table-column label="来源类型" align="center" prop="sourceType">
         <template #default="scope">
@@ -238,7 +238,7 @@
           />
         </template>
       </el-table-column>
-      <el-table-column label="来源ID" align="center" prop="sourceId" />
+      <!-- <el-table-column label="来源ID" align="center" prop="sourceId" /> -->
       <el-table-column label="来源编码" align="center" prop="sourceCode" />
       <el-table-column label="排放类型编码" align="center" prop="emissionType" />
       <el-table-column
@@ -246,18 +246,21 @@
         align="center"
         prop="reportDate"
         :formatter="dateFormatter2"
+        width="100px"
       />
       <el-table-column
-        label="周开始日期"
+        label="开始日期"
         align="center"
         prop="reportStartDate"
         :formatter="dateFormatter2"
+        width="100px"
       />
       <el-table-column
-        label="周结束日期"
+        label="结束日期"
         align="center"
         prop="reportEndDate"
         :formatter="dateFormatter2"
+        width="100px"
       />
       <el-table-column label="活动数据" align="center" prop="activityData" />
       <el-table-column label="活动数据单位" align="center" prop="activityUnit" />
@@ -265,7 +268,7 @@
       <el-table-column label="排放量" align="center" prop="emissionAmount" />
       <el-table-column label="计算方法" align="center" prop="calculationMethod" />
       <el-table-column label="数据来源" align="center" prop="dataSource" />
-      <el-table-column label="数据质量等级" align="center" prop="dataQuality">
+      <!-- <el-table-column label="数据质量等级" align="center" prop="dataQuality">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CARBON_DATA_QUALITY" :value="scope.row.dataQuality" />
         </template>
@@ -288,18 +291,18 @@
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CHAIN_DEPOSIT_STATUS" :value="scope.row.depositStatus" />
         </template>
-      </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column label="扩展数据" align="center" prop="extData" />
+      </el-table-column> -->
+      <!-- <el-table-column label="备注" align="center" prop="remark" />
+      <el-table-column label="扩展数据" align="center" prop="extData" /> -->
       <el-table-column label="创建者" align="center" prop="creator" />
       <el-table-column
         label="创建时间"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
+        width="160px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" min-width="110px" fixed="right">
         <template #default="scope">
           <el-button
             link

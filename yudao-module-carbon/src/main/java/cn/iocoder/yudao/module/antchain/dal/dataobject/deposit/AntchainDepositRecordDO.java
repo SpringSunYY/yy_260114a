@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.*;
 
+import java.math.BigInteger;
 import java.time.LocalDateTime;
 import java.util.Map;
 
@@ -53,9 +54,9 @@ public class AntchainDepositRecordDO extends BaseDO {
     private Integer verifyStatus;      // 验证状态枚举
 
     // 交易信息
-    private Long blockNumber;
+    private BigInteger blockNumber;
     private LocalDateTime blockTime;
-    private Long gasUsed;
+    private BigInteger gasUsed;
     private Integer resultCode;
     private Integer execCode;
     private Boolean txFinish;

@@ -8,11 +8,11 @@
       v-loading="formLoading"
     >
       <el-row :gutter="20">
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="企业ID" prop="enterpriseId">
             <el-input v-model="formData.enterpriseId" placeholder="请输入企业ID" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="社会信用代码" prop="enterpriseCode">
             <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
@@ -30,11 +30,11 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="来源ID" prop="sourceId">
             <el-input v-model="formData.sourceId" placeholder="请输入来源ID" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="来源编码" prop="sourceCode">
             <el-input v-model="formData.sourceCode" placeholder="请输入来源编码" />
@@ -42,7 +42,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="排放类型编码" prop="emissionType">
-            <el-input v-model="formData.emissionType" placeholder="请输入排放类型编码"/>
+            <el-input v-model="formData.emissionType" placeholder="请输入排放类型编码" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -56,22 +56,22 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="周开始日期" prop="reportStartDate">
+          <el-form-item label="开始日期" prop="reportStartDate">
             <el-date-picker
               v-model="formData.reportStartDate"
               type="date"
               value-format="x"
-              placeholder="选择周开始日期"
+              placeholder="选择开始日期"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="周结束日期" prop="reportEndDate">
+          <el-form-item label="结束日期" prop="reportEndDate">
             <el-date-picker
               v-model="formData.reportEndDate"
               type="date"
               value-format="x"
-              placeholder="选择周结束日期"
+              placeholder="选择结束日期"
             />
           </el-form-item>
         </el-col>
@@ -144,7 +144,7 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="数据状态" prop="dataStatus">
             <el-select v-model="formData.dataStatus" placeholder="请选择数据状态">
               <el-option
@@ -172,15 +172,14 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" />
+        </el-col> --><el-col :span="24">
+          <el-form-item label="扩展数据" prop="extData">
+            <el-input type="textarea" v-model="formData.extData" placeholder="请输入扩展数据" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
-          <el-form-item label="扩展数据" prop="extData">
-            <el-input v-model="formData.extData" placeholder="请输入扩展数据" />
+        <el-col :span="24">
+          <el-form-item label="备注" prop="remark">
+            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
           </el-form-item>
         </el-col>
       </el-row>

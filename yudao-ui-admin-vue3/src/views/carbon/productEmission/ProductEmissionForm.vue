@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="1200">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" :width="800">
     <el-form
       ref="formRef"
       :model="formData"
@@ -8,11 +8,11 @@
       v-loading="formLoading"
     >
       <el-row :gutter="20">
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="企业ID" prop="enterpriseId">
             <el-input v-model="formData.enterpriseId" placeholder="请输入企业ID" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="社会信用代码" prop="enterpriseCode">
             <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
@@ -23,11 +23,11 @@
             <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="产品ID" prop="productId">
             <el-input v-model="formData.productId" placeholder="请输入产品ID" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="产品编码" prop="productCode">
             <el-input v-model="formData.productCode" placeholder="请输入产品编码" />
@@ -82,6 +82,7 @@
           <el-form-item label="原材料阶段排放" prop="rawMaterialEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.rawMaterialEmission"
               placeholder="请输入原材料阶段排放"
@@ -92,6 +93,7 @@
           <el-form-item label="生产阶段排放" prop="productionEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.productionEmission"
               placeholder="请输入生产阶段排放"
@@ -102,6 +104,7 @@
           <el-form-item label="运输阶段排放" prop="transportEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.transportEmission"
               placeholder="请输入运输阶段排放"
@@ -112,6 +115,7 @@
           <el-form-item label="使用阶段排放" prop="usePhaseEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.usePhaseEmission"
               placeholder="请输入使用阶段排放"
@@ -122,6 +126,7 @@
           <el-form-item label="废弃处置排放" prop="endOfLifeEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.endOfLifeEmission"
               placeholder="请输入废弃处置排放"
@@ -132,6 +137,7 @@
           <el-form-item label="材料碳排放" prop="materialEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.materialEmission"
               placeholder="请输入材料碳排放"
@@ -142,6 +148,7 @@
           <el-form-item label="能源碳排放" prop="energyEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.energyEmission"
               placeholder="请输入能源碳排放"
@@ -152,6 +159,7 @@
           <el-form-item label="过程碳排放" prop="processEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.processEmission"
               placeholder="请输入过程碳排放"
@@ -162,6 +170,7 @@
           <el-form-item label="运输碳排放" prop="transportationEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.transportationEmission"
               placeholder="请输入运输碳排放"
@@ -172,6 +181,7 @@
           <el-form-item label="包装碳排放" prop="packagingEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.packagingEmission"
               placeholder="请输入包装碳排放"
@@ -182,6 +192,7 @@
           <el-form-item label="废弃物处理排放" prop="wasteEmission">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.wasteEmission"
               placeholder="请输入废弃物处理排放"
@@ -192,6 +203,7 @@
           <el-form-item label="产品重量" prop="productWeight">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.productWeight"
               placeholder="请输入产品重量（kg）"
@@ -207,6 +219,7 @@
           <el-form-item label="产品体积" prop="productVolume">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.productVolume"
               placeholder="请输入产品体积（m³）"
@@ -217,6 +230,7 @@
           <el-form-item label="使用寿命" prop="serviceLife">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.serviceLife"
               placeholder="请输入使用寿命（年）"
@@ -259,6 +273,7 @@
           <el-form-item label="生产时长" prop="productionDuration">
             <el-input-number
               :precision="2"
+              :controls="false"
               style="width: 100%"
               v-model="formData.productionDuration"
               placeholder="请输入生产时长（小时）"
@@ -300,9 +315,9 @@
             <el-input v-model="formData.systemBoundary" placeholder="请输入系统边界描述" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" />
+            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
           </el-form-item>
         </el-col>
       </el-row>

@@ -32,5 +32,9 @@ public interface DictTypeConstants {
     String CARBON_DATA_STATUS = "carbon_data_status";   // 数据状态: 1-草稿 2-提交 3-审核通过 4-审核驳回
 
     String CHAIN_DEPOSIT_STATUS = "chain_deposit_status"; // 存证状态: 0-未存证 1-存证中 2-存证成功 3-存证失败
+
+    String CARBON_DEPOSIT_BIZ_TYPE = "carbon_deposit_biz_type"; // 存证业务类型：enterprise_energy企业能耗、workshop_energy车间能耗、equipment_energy设备能耗、enterprise_emission企业碳排、workshop_emission车间碳排、equipment_emission设备碳排、product_emission产品碳排
+
+    String CHAIN_DEPOSIT_VERIFY_STATUS = "chain_deposit_verify_status"; // 存证验证状态: 0-未验证 1-验证通过 2-验证失败
 }
 
