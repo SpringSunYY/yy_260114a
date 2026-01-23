@@ -9,6 +9,7 @@ import cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX;
 import cn.iocoder.yudao.module.carbon.controller.admin.emissionDetail.vo.EmissionDetailPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.emissionDetail.vo.EmissionDetailSaveReqVO;
 import cn.iocoder.yudao.module.carbon.controller.open.emissionDetail.vo.OpenEmissionDetailSaveReqVO;
+import cn.iocoder.yudao.module.carbon.core.biz.dto.EmissionDetailDto;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionType.EmissionTypeDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.emissionDetail.EmissionDetailMapper;
@@ -127,23 +128,21 @@ public class EmissionDetailServiceImpl implements EmissionDetailService {
 
 
     @Override
-    public void createEmissionDetailList(Long sourceId, String sourceCode, String sourceType,
-                                         LocalDateTime reportStartTime, LocalDateTime reportEndTime,
+    public void createEmissionDetailList(      EmissionDetailDto dto,
                                          List<EmissionDetailDO> list) {
-        initDataAndProcess(sourceId, sourceCode, sourceType, reportStartTime, reportEndTime, list);
+        initDataAndProcess(dto, list);
         emissionDetailMapper.insertOrUpdate(list);
     }
 
     @Override
-    public void updateEmissionDetailList(Long sourceId, String sourceCode, String sourceType,
-                                         LocalDateTime reportStartTime, LocalDateTime reportEndTime,
+    public void updateEmissionDetailList(EmissionDetailDto dto,
                                          List<EmissionDetailDO> list) {
-        initDataAndProcess(sourceId, sourceCode, sourceType, reportStartTime, reportEndTime, list);
+        initDataAndProcess(dto, list);
         List<EmissionDetailDO> oldList = emissionDetailMapper.selectList(
                 new LambdaQueryWrapperX<EmissionDetailDO>()
-                        .eqIfPresent(EmissionDetailDO::getSourceId, sourceId)
-                        .eqIfPresent(EmissionDetailDO::getSourceCode, sourceCode)
-                        .eqIfPresent(EmissionDetailDO::getSourceType, sourceType)
+                        .eqIfPresent(EmissionDetailDO::getSourceId, dto.getSourceId())
+                        .eqIfPresent(EmissionDetailDO::getSourceCode, dto.getSourceCode())
+                        .eqIfPresent(EmissionDetailDO::getSourceType, dto.getSourceType())
         );
         // 计算差异列表
         Set<Long> newIds = list.stream()
@@ -183,16 +182,27 @@ public class EmissionDetailServiceImpl implements EmissionDetailService {
         }
     }
 
-    private void initDataAndProcess(Long sourceId, String sourceCode, String sourceType, LocalDateTime reportStartTime, LocalDateTime reportEndTime, List<EmissionDetailDO> list) {
+    private void initDataAndProcess(
+            EmissionDetailDto dto,
+            List<EmissionDetailDO> list) {
         list.forEach(vo -> {
-            vo.setSourceId(sourceId);
-            vo.setSourceCode(sourceCode);
-            vo.setSourceType(sourceType);
-            if (ObjectUtil.isNotNull(reportEndTime)) {
-                vo.setReportEndDate(reportEndTime);
+            vo.setSourceId(dto.getSourceId());
+            vo.setSourceCode(dto.getSourceCode());
+            vo.setSourceType(dto.getSourceType());
+            if (ObjectUtil.isNotNull(dto.getReportEndDate())) {
+                vo.setReportEndDate(dto.getReportEndDate());
             }
-            if (ObjectUtil.isNotNull(reportStartTime)) {
-                vo.setReportStartDate(reportStartTime);
+            if (ObjectUtil.isNotNull(dto.getReportStartDate())) {
+                vo.setReportStartDate(dto.getReportStartDate());
+            }
+            if (ObjectUtil.isNotNull(dto.getReportDate())) {
+                vo.setReportDate(dto.getReportDate());
+            }
+            if (ObjectUtil.isNotNull(dto.getEnterpriseId())) {
+                vo.setEnterpriseId(dto.getEnterpriseId());
+            }
+            if (ObjectUtil.isNotNull(dto.getEnterpriseCode())) {
+                vo.setEnterpriseCode(dto.getEnterpriseCode());
             }
         });
         //校验type，从vo里面获取

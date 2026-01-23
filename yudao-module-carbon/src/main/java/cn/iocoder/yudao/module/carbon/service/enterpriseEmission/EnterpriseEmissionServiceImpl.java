@@ -6,6 +6,7 @@ import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.EnterpriseEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.EnterpriseEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.controller.open.enterpriseEmission.vo.OpenEnterpriseEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.core.biz.dto.EmissionDetailDto;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.enterpriseEmission.EnterpriseEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.enterpriseEmission.EnterpriseEmissionMapper;
 import cn.iocoder.yudao.module.carbon.enums.CarbonEmissionDetailSourceTypeEnum;
@@ -44,12 +45,24 @@ public class EnterpriseEmissionServiceImpl implements EnterpriseEmissionService 
         validateBase(enterpriseEmission);
         enterpriseEmissionMapper.insert(enterpriseEmission);
         // 更新子表
-        emissionDetailService.createEmissionDetailList(enterpriseEmission.getId(), enterpriseEmission.getEnterpriseCode(),
-                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_ENTERPRISE.getValue(),
-                enterpriseEmission.getReportStartDate(), enterpriseEmission.getReportEndDate(), createReqVO.getEmissionDetails());
+        EmissionDetailDto emissionDetailDto = initEmissionDetail(enterpriseEmission);
+        emissionDetailService.createEmissionDetailList(emissionDetailDto, createReqVO.getEmissionDetails());
 
         // 返回
         return enterpriseEmission.getId();
+    }
+
+    private static EmissionDetailDto initEmissionDetail(EnterpriseEmissionDO enterpriseEmission) {
+        EmissionDetailDto emissionDetailDto = new EmissionDetailDto();
+        emissionDetailDto.setSourceType(CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_ENTERPRISE.getValue());
+        emissionDetailDto.setSourceId(enterpriseEmission.getId());
+        emissionDetailDto.setSourceCode(enterpriseEmission.getEnterpriseCode());
+        emissionDetailDto.setEnterpriseId(enterpriseEmission.getEnterpriseId());
+        emissionDetailDto.setEnterpriseCode(enterpriseEmission.getEnterpriseCode());
+        emissionDetailDto.setReportDate(enterpriseEmission.getReportDate());
+        emissionDetailDto.setReportStartDate(enterpriseEmission.getReportStartDate());
+        emissionDetailDto.setReportEndDate(enterpriseEmission.getReportEndDate());
+        return emissionDetailDto;
     }
 
     @Override
@@ -59,9 +72,8 @@ public class EnterpriseEmissionServiceImpl implements EnterpriseEmissionService 
         validateBase(enterpriseEmission);
         enterpriseEmissionMapper.insert(enterpriseEmission);
         // 更新子表
-        emissionDetailService.createEmissionDetailList(enterpriseEmission.getId(), enterpriseEmission.getEnterpriseCode(),
-                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_ENTERPRISE.getValue(),
-                enterpriseEmission.getReportStartDate(), enterpriseEmission.getReportEndDate(), createReqVO.getEmissionDetails());
+        EmissionDetailDto emissionDetailDto = initEmissionDetail(enterpriseEmission);
+        emissionDetailService.createEmissionDetailList(emissionDetailDto, createReqVO.getEmissionDetails());
 
         // 返回
         return enterpriseEmission.getId();
@@ -88,9 +100,8 @@ public class EnterpriseEmissionServiceImpl implements EnterpriseEmissionService 
         validateBase(updateObj);
         enterpriseEmissionMapper.updateById(updateObj);
         // 更新子表
-        emissionDetailService.createEmissionDetailList(updateObj.getId(), updateObj.getEnterpriseCode(),
-                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_ENTERPRISE.getValue(),
-                updateObj.getReportStartDate(), updateObj.getReportEndDate(), updateReqVO.getEmissionDetails());
+        EmissionDetailDto emissionDetailDto = initEmissionDetail(updateObj);
+        emissionDetailService.createEmissionDetailList(emissionDetailDto, updateReqVO.getEmissionDetails());
 
     }
 

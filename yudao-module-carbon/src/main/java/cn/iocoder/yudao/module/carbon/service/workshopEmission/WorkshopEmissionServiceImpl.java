@@ -6,6 +6,7 @@ import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.controller.open.workshopEmission.vo.OpenWorkshopEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.core.biz.dto.EmissionDetailDto;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.workshopEmission.WorkshopEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.workshopEmission.WorkshopEmissionMapper;
 import cn.iocoder.yudao.module.carbon.enums.CarbonEmissionDetailSourceTypeEnum;
@@ -45,13 +46,24 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
         validateBase(workshopEmission);
         workshopEmissionMapper.insert(workshopEmission);
         emissionDetailService.createEmissionDetailList(
-                workshopEmission.getId(), workshopEmission.getWorkshopCode(),
-                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_WORKSHOP.getValue(),
-                workshopEmission.getReportStartDate(), workshopEmission.getReportEndDate(),
+                initEmissionDetail(workshopEmission),
                 createReqVO.getEmissionDetails()
         );
         // 返回
         return workshopEmission.getId();
+    }
+
+    private static EmissionDetailDto initEmissionDetail(WorkshopEmissionDO emissionDO) {
+        EmissionDetailDto emissionDetailDto = new EmissionDetailDto();
+        emissionDetailDto.setSourceType(CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_WORKSHOP.getValue());
+        emissionDetailDto.setSourceId(emissionDO.getId());
+        emissionDetailDto.setSourceCode(emissionDO.getWorkshopCode());
+        emissionDetailDto.setEnterpriseId(emissionDO.getEnterpriseId());
+        emissionDetailDto.setEnterpriseCode(emissionDO.getEnterpriseCode());
+        emissionDetailDto.setReportDate(emissionDO.getReportDate());
+        emissionDetailDto.setReportStartDate(emissionDO.getReportStartDate());
+        emissionDetailDto.setReportEndDate(emissionDO.getReportEndDate());
+        return emissionDetailDto;
     }
 
     @Override
@@ -62,9 +74,7 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
         validateBase(workshopEmission);
         workshopEmissionMapper.insert(workshopEmission);
         emissionDetailService.createEmissionDetailList(
-                workshopEmission.getId(), workshopEmission.getWorkshopCode(),
-                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_WORKSHOP.getValue(),
-                workshopEmission.getReportStartDate(), workshopEmission.getReportEndDate(),
+                initEmissionDetail(workshopEmission),
                 createReqVO.getEmissionDetails()
         );
         // 返回
@@ -91,11 +101,7 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
         validateBase(updateObj);
         workshopEmissionMapper.updateById(updateObj);
         emissionDetailService.updateEmissionDetailList(
-                updateReqVO.getId(),
-                updateReqVO.getWorkshopCode(),
-                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_WORKSHOP.getValue(),
-                updateReqVO.getReportStartDate(),
-                updateReqVO.getReportEndDate(),
+                initEmissionDetail(updateObj),
                 updateReqVO.getEmissionDetails()
         );
     }

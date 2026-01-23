@@ -9,28 +9,6 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
-      <el-table-column label="企业ID" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item
-            :prop="`${$index}.enterpriseId`"
-            :rules="formRules.enterpriseId"
-            class="mb-0px!"
-          >
-            <el-input v-model="row.enterpriseId" placeholder="请输入企业ID" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="社会信用代码" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item
-            :prop="`${$index}.enterpriseCode`"
-            :rules="formRules.enterpriseCode"
-            class="mb-0px!"
-          >
-            <el-input v-model="row.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
-          </el-form-item>
-        </template>
-      </el-table-column>
       <el-table-column label="排放类型编码" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item
@@ -39,42 +17,6 @@
             class="mb-0px!"
           >
             <el-input v-model="row.emissionType" placeholder="请输入排放类型编码" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="报告日期" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.reportDate`" class="mb-0px!">
-            <el-date-picker
-              v-model="row.reportDate"
-              type="date"
-              value-format="x"
-              placeholder="选择报告日期"
-            />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="周开始日期" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.reportStartDate`" class="mb-0px!">
-            <el-date-picker
-              v-model="row.reportStartDate"
-              type="date"
-              value-format="x"
-              placeholder="选择周开始日期"
-            />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="周结束日期" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.reportEndDate`" class="mb-0px!">
-            <el-date-picker
-              v-model="row.reportEndDate"
-              type="date"
-              value-format="x"
-              placeholder="选择周结束日期（冗余来源表）"
-            />
           </el-form-item>
         </template>
       </el-table-column>

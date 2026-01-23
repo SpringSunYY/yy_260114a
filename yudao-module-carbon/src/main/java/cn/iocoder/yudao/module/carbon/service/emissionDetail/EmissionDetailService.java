@@ -1,13 +1,14 @@
 package cn.iocoder.yudao.module.carbon.service.emissionDetail;
 
-import java.time.LocalDateTime;
-import java.util.*;
-import javax.validation.*;
-import cn.iocoder.yudao.module.carbon.controller.admin.emissionDetail.vo.*;
-import cn.iocoder.yudao.module.carbon.controller.open.emissionDetail.vo.OpenEmissionDetailSaveReqVO;
-import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
-import cn.iocoder.yudao.framework.common.pojo.PageParam;
+import cn.iocoder.yudao.module.carbon.controller.admin.emissionDetail.vo.EmissionDetailPageReqVO;
+import cn.iocoder.yudao.module.carbon.controller.admin.emissionDetail.vo.EmissionDetailSaveReqVO;
+import cn.iocoder.yudao.module.carbon.controller.open.emissionDetail.vo.OpenEmissionDetailSaveReqVO;
+import cn.iocoder.yudao.module.carbon.core.biz.dto.EmissionDetailDto;
+import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
+
+import javax.validation.Valid;
+import java.util.List;
 
 /**
  * 碳排放明细 Service 接口
@@ -47,10 +48,10 @@ public interface EmissionDetailService {
     void deleteEmissionDetail(Long id);
 
     /**
-    * 批量删除碳排放明细
-    *
-    * @param ids 编号
-    */
+     * 批量删除碳排放明细
+     *
+     * @param ids 编号
+     */
     void deleteEmissionDetailListByIds(List<Long> ids);
 
     /**
@@ -69,13 +70,10 @@ public interface EmissionDetailService {
      */
     PageResult<EmissionDetailDO> getEmissionDetailPage(EmissionDetailPageReqVO pageReqVO);
 
-    void createEmissionDetailList(Long sourceId,
-                                  String sourceCode,String sourceType,
-                                  LocalDateTime reportStartTime,LocalDateTime reportEndTime,
+    void createEmissionDetailList(EmissionDetailDto dto,
                                   List<EmissionDetailDO> list);
 
-    void updateEmissionDetailList(Long sourceId, String sourceCode, String sourceType,
-                                  LocalDateTime reportStartTime, LocalDateTime reportEndTime,
+    void updateEmissionDetailList(EmissionDetailDto dto,
                                   List<EmissionDetailDO> list);
 
     void deleteEmissionDetailList(Long sourceId, String sourceCode, String sourceType);

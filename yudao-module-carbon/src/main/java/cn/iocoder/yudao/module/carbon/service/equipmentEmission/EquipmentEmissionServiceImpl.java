@@ -6,6 +6,7 @@ import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.EquipmentEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.EquipmentEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.controller.open.equipmentEmission.vo.OpenEquipmentEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.core.biz.dto.EmissionDetailDto;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.equipmentEmission.EquipmentEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.equipmentEmission.EquipmentEmissionMapper;
 import cn.iocoder.yudao.module.carbon.enums.CarbonEmissionDetailSourceTypeEnum;
@@ -44,11 +45,24 @@ public class EquipmentEmissionServiceImpl implements EquipmentEmissionService {
         validateBase(equipmentEmission);
         equipmentEmissionMapper.insert(equipmentEmission);
         // 更新子表
-        emissionDetailService.createEmissionDetailList(equipmentEmission.getId(), equipmentEmission.getEquipmentCode(), CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_EQUIPMENT.getValue(),
-                equipmentEmission.getReportStartDate(), equipmentEmission.getReportEndDate(), createReqVO.getEmissionDetails());
+        EmissionDetailDto emissionDetailDto = initEmissionDetail(equipmentEmission);
+        emissionDetailService.createEmissionDetailList(emissionDetailDto, createReqVO.getEmissionDetails());
 
         // 返回
         return equipmentEmission.getId();
+    }
+
+    private static EmissionDetailDto initEmissionDetail(EquipmentEmissionDO emissionDO) {
+        EmissionDetailDto emissionDetailDto = new EmissionDetailDto();
+        emissionDetailDto.setSourceType(CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_EQUIPMENT.getValue());
+        emissionDetailDto.setSourceId(emissionDO.getId());
+        emissionDetailDto.setSourceCode(emissionDO.getEquipmentCode());
+        emissionDetailDto.setEnterpriseId(emissionDO.getEnterpriseId());
+        emissionDetailDto.setEnterpriseCode(emissionDO.getEnterpriseCode());
+        emissionDetailDto.setReportDate(emissionDO.getReportDate());
+        emissionDetailDto.setReportStartDate(emissionDO.getReportStartDate());
+        emissionDetailDto.setReportEndDate(emissionDO.getReportEndDate());
+        return emissionDetailDto;
     }
 
     @Override
@@ -59,8 +73,7 @@ public class EquipmentEmissionServiceImpl implements EquipmentEmissionService {
         validateBase(equipmentEmission);
         equipmentEmissionMapper.insert(equipmentEmission);
         // 更新子表
-        emissionDetailService.createEmissionDetailList(equipmentEmission.getId(), equipmentEmission.getEquipmentCode(), CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_EQUIPMENT.getValue(),
-                equipmentEmission.getReportStartDate(), equipmentEmission.getReportEndDate(), createReqVO.getEmissionDetails());
+        emissionDetailService.createEmissionDetailList(initEmissionDetail(equipmentEmission), createReqVO.getEmissionDetails());
 
         // 返回
         return equipmentEmission.getId();
@@ -85,8 +98,7 @@ public class EquipmentEmissionServiceImpl implements EquipmentEmissionService {
         EquipmentEmissionDO updateObj = BeanUtils.toBean(updateReqVO, EquipmentEmissionDO.class);
         validateBase(updateObj);
         // 更新子表
-        emissionDetailService.updateEmissionDetailList(updateObj.getId(), updateObj.getEquipmentCode(), CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_EQUIPMENT.getValue(),
-                updateObj.getReportStartDate(), updateObj.getReportEndDate(), updateReqVO.getEmissionDetails());
+        emissionDetailService.updateEmissionDetailList(initEmissionDetail(updateObj), updateReqVO.getEmissionDetails());
 
         equipmentEmissionMapper.updateById(updateObj);
     }

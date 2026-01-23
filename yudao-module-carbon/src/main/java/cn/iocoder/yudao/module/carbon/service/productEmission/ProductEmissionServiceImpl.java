@@ -5,6 +5,7 @@ import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.carbon.controller.admin.productEmission.vo.ProductEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.productEmission.vo.ProductEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.controller.open.productEmission.vo.OpenProductEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.core.biz.dto.EmissionDetailDto;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.productEmission.ProductEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.productEmission.ProductEmissionMapper;
 import cn.iocoder.yudao.module.carbon.enums.CarbonEmissionDetailSourceTypeEnum;
@@ -41,7 +42,7 @@ public class ProductEmissionServiceImpl implements ProductEmissionService {
         ProductEmissionDO productEmission = BeanUtils.toBean(createReqVO, ProductEmissionDO.class);
         productEmissionMapper.insert(productEmission);
         // 更新子表
-        emissionDetailService.createEmissionDetailList(productEmission.getId(), productEmission.getProductCode(), CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_PRODUCT.getValue(), null, null, createReqVO.getEmissionDetails());
+        emissionDetailService.createEmissionDetailList(initEmissionDetail(productEmission), createReqVO.getEmissionDetails());
         // 返回
         return productEmission.getId();
     }
@@ -54,8 +55,7 @@ public class ProductEmissionServiceImpl implements ProductEmissionService {
         ProductEmissionDO productEmission = BeanUtils.toBean(createReqVO, ProductEmissionDO.class);
         productEmissionMapper.insert(productEmission);
         emissionDetailService.createEmissionDetailList(
-                productEmission.getId(), productEmission.getProductCode(),
-                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_PRODUCT.getValue(), null, null,
+                initEmissionDetail(productEmission),
                 createReqVO.getEmissionDetails());
         // 返回
         return productEmission.getId();
@@ -71,9 +71,21 @@ public class ProductEmissionServiceImpl implements ProductEmissionService {
         productEmissionMapper.updateById(updateObj);
         // 更新子表
         emissionDetailService.updateEmissionDetailList(
-                updateObj.getId(), updateObj.getProductCode(),
-                CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_PRODUCT.getValue(), null, null,
+                initEmissionDetail(updateObj),
                 updateReqVO.getEmissionDetails());
+    }
+
+    private static EmissionDetailDto initEmissionDetail(ProductEmissionDO emissionDO) {
+        EmissionDetailDto emissionDetailDto = new EmissionDetailDto();
+        emissionDetailDto.setSourceType(CarbonEmissionDetailSourceTypeEnum.CARBON_EMISSION_DETAIL_SOURCE_TYPE_PRODUCT.getValue());
+        emissionDetailDto.setSourceId(emissionDO.getId());
+        emissionDetailDto.setSourceCode(emissionDO.getProductCode());
+        emissionDetailDto.setEnterpriseId(emissionDO.getEnterpriseId());
+        emissionDetailDto.setEnterpriseCode(emissionDO.getEnterpriseCode());
+        emissionDetailDto.setReportDate(emissionDO.getReportDate());
+        emissionDetailDto.setReportStartDate(null);
+        emissionDetailDto.setReportEndDate(null);
+        return emissionDetailDto;
     }
 
     @Override
