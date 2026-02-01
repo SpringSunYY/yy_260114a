@@ -171,27 +171,21 @@
         width="160"
       />
       <el-table-column
-        label="报告日期"
+        label="上报日期"
         align="center"
         prop="reportDate"
         :formatter="dateFormatter2"
         width="100px"
       />
-      <el-table-column
-        label="开始日期"
-        align="center"
-        prop="reportStartDate"
-        :formatter="dateFormatter2"
-        width="100px"
-      />
-      <el-table-column
-        label="结束日期"
-        align="center"
-        prop="reportEndDate"
-        :formatter="dateFormatter2"
-        width="100px"
-      />
-      <el-table-column label="总碳排" align="center" prop="totalEmission" width="100px" />
+      <el-table-column label="报告日期" align="center" width="175">
+        <template #default="{ row }">
+          <div
+            >{{ formatDate(row.reportStartDate, 'YYYY-MM-DD') }}&nbsp;~&nbsp;
+            {{ formatDate(row.reportEndDate, 'YYYY-MM-DD') }}</div
+          >
+        </template>
+      </el-table-column>
+      <el-table-column label="总碳排" align="center" prop="totalEmission" width="100" />
       <el-table-column label="能源碳排" align="center" prop="energyEmission" width="100px" />
       <el-table-column label="物料碳排" align="center" prop="materialEmission" width="100px" />
       <el-table-column label="原材料碳排" align="center" prop="rawMaterialEmission" width="100px" />
@@ -229,6 +223,11 @@
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" />
       <el-table-column label="扩展数据" align="center" prop="extData" /> -->
+      <el-table-column label="存证状态" align="center" prop="depositStatus" width="85px">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CHAIN_DEPOSIT_STATUS" :value="scope.row.depositStatus" />
+        </template>
+      </el-table-column>
       <el-table-column label="创建者" align="center" prop="creator" />
 
       <el-table-column
@@ -238,7 +237,7 @@
         :formatter="dateFormatter"
         width="160px"
       />
-      <el-table-column label="操作" align="center" min-width="120px" fixed="right">
+      <el-table-column label="操作" align="center" min-width="160px" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -247,6 +246,15 @@
             v-hasPermi="['carbon:enterprise-emission:update']"
           >
             编辑
+          </el-button>
+          <el-button
+            link
+            type="danger"
+            @click="depositEnterpriseEmission(scope.row.id)"
+            :disabled="scope.row.depositStatus !== 0"
+            v-hasPermi="['carbon:enterprise-emission:query']"
+          >
+            存证
           </el-button>
           <el-button
             link
@@ -274,7 +282,8 @@
 
 <script setup lang="ts">
 import { isEmpty } from '@/utils/is'
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
+import { DICT_TYPE } from '@/utils/dict'
+import { dateFormatter, dateFormatter2, formatDate } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { EnterpriseEmissionApi, EnterpriseEmission } from '@/api/carbon/enterpriseEmission'
 import EnterpriseEmissionForm from './EnterpriseEmissionForm.vue'
@@ -376,6 +385,14 @@ const handleExport = async () => {
   } finally {
     exportLoading.value = false
   }
+}
+
+const depositEnterpriseEmission = async (id: number) => {
+  try {
+    await EnterpriseEmissionApi.depositEnterpriseEmission(id)
+    message.success(`存证提交成功`)
+    await getList()
+  } catch {}
 }
 
 /** 初始化 **/

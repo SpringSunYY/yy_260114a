@@ -13,16 +13,7 @@
             <el-input v-model="formData.enterpriseId" placeholder="请输入企业ID" />
           </el-form-item>
         </el-col> -->
-        <el-col :span="12">
-          <el-form-item label="社会信用代码" prop="enterpriseCode">
-            <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="企业名称" prop="enterpriseName">
-            <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
-          </el-form-item>
-        </el-col>
+
         <!-- <el-col :span="12">
           <el-form-item label="产品ID" prop="productId">
             <el-input v-model="formData.productId" placeholder="请输入产品ID" />
@@ -54,12 +45,34 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="报告日期" prop="reportDate">
+          <el-form-item label="社会信用代码" prop="enterpriseCode">
+            <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="企业名称" prop="enterpriseName">
+            <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="上报日期" prop="reportDate">
             <el-date-picker
               v-model="formData.reportDate"
               type="date"
               value-format="x"
               placeholder="选择报告日期"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="报告日期" prop="reportRange">
+            <el-date-picker
+              v-model="reportRange"
+              type="daterange"
+              value-format="x"
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
             />
           </el-form-item>
         </el-col>
@@ -365,6 +378,9 @@ const formData = ref({
   productModel: undefined,
   productCategory: undefined,
   reportDate: undefined,
+  reportRange: undefined,
+  reportStartDate: undefined,
+  reportEndDate: undefined,
   productionBatch: undefined,
   productionDate: undefined,
   rawMaterialEmission: undefined,
@@ -399,7 +415,20 @@ const formData = ref({
 const formRules = reactive({
   enterpriseCode: [{ required: true, message: '企业统一社会信用代码不能为空', trigger: 'blur' }],
   enterpriseName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
+  reportDate: [{ required: true, message: '上报日期不能为空', trigger: 'blur' }],
   productCode: [{ required: true, message: '产品编码不能为空', trigger: 'blur' }],
+  reportRange: [
+    {
+      required: true,
+      validator: (rule: any, value: any) => {
+        if (!value || !Array.isArray(value) || value.length !== 2 || !value[0] || !value[1]) {
+          return Promise.reject(new Error('报告日期不能为空'))
+        }
+        return Promise.resolve()
+      },
+      trigger: 'change'
+    }
+  ],
   productName: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
@@ -419,6 +448,11 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await ProductEmissionApi.getProductEmission(id)
+      const s = (formData.value as any).reportStartDate
+      const e = (formData.value as any).reportEndDate
+      if (s || e) {
+        ;(formData.value as any).reportRange = [s, e]
+      }
     } finally {
       formLoading.value = false
     }
@@ -464,6 +498,15 @@ const submitForm = async () => {
   }
 }
 
+/** 开始-结束范围绑定 */
+const reportRange = computed({
+  get: () => [formData.value.reportStartDate, formData.value.reportEndDate],
+  set: (v: any) => {
+    formData.value.reportStartDate = v?.[0]
+    formData.value.reportEndDate = v?.[1]
+  }
+})
+
 /** 重置表单 */
 const resetForm = () => {
   formData.value = {
@@ -478,6 +521,9 @@ const resetForm = () => {
     productModel: undefined,
     productCategory: undefined,
     reportDate: undefined,
+    reportRange: undefined,
+    reportStartDate: undefined,
+    reportEndDate: undefined,
     productionBatch: undefined,
     productionDate: undefined,
     rawMaterialEmission: undefined,

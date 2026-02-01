@@ -36,4 +36,9 @@ public interface EquipmentEmissionMapper extends BaseMapperX<EquipmentEmissionDO
                 .orderByDesc(EquipmentEmissionDO::getId));
     }
 
+    default List<EquipmentEmissionDO> selectListByDepositStatus(Integer depositStatus) {
+        return selectList(new LambdaQueryWrapperX<EquipmentEmissionDO>()
+                .eq(EquipmentEmissionDO::getDepositStatus, depositStatus));
+    }
+
 }

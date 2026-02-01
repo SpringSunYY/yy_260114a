@@ -14,7 +14,9 @@ export interface ProductEmission {
   productSpec: string // 产品规格
   productModel: string // 产品型号
   productCategory: string // 产品类别
-  reportDate: string | Dayjs // 报告日期
+  reportDate: string | Dayjs // 上报日期
+  reportStartDate: string | Dayjs
+  reportEndDate: string | Dayjs
   productionBatch: string // 生产批次
   productionDate: string | Dayjs // 生产日期
   rawMaterialEmission: number // 原材料阶段排放
@@ -45,6 +47,9 @@ export interface ProductEmission {
   allocationMethod: string // 分配方法
   systemBoundary: string // 系统边界描述
   remark: string // 备注
+  dataStatus: number // 数据状态
+  depositRecordId: number // 存证记录ID
+  depositStatus: number // 存证状态
   emissionDetails?: EmissionDetail[]
 }
 
@@ -85,5 +90,10 @@ export const ProductEmissionApi = {
   // 导出产品碳排放数据 Excel
   exportProductEmission: async (params) => {
     return await request.download({ url: `/carbon/product-emission/export-excel`, params })
+  },
+
+  // 产品碳排放数据上链
+  depositProductEmission: async (id) => {
+    return await request.post({ url: `/carbon/workshop-emission/deposit?id=` + id })
   }
 }

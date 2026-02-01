@@ -336,7 +336,7 @@
           <span v-else>-</span>
         </template>
       </el-table-column>
-      <!-- <el-table-column label="文件存储路径/键（如OSS key）" align="center" prop="fileKey" /> -->
+      <!-- <el-table-column label="文件存储路径/键（如OSS key）" align="center" prop="fileKey" />
       <el-table-column label="文件哈希值" align="center" prop="fileHash" width="180px">
         <template #default="scope">
           <el-tooltip v-if="scope.row.fileHash" :content="scope.row.fileHash" placement="top">
@@ -344,7 +344,7 @@
           </el-tooltip>
           <span v-else>-</span>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="存证状态" align="center" prop="depositStatus" width="95px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CHAIN_DEPOSIT_STATUS" :value="scope.row.depositStatus" />
@@ -373,7 +373,14 @@
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.txSuccess" />
         </template>
       </el-table-column>
-      <el-table-column label="交易结果" align="center" prop="txErrorMsg" width="180px" />
+      <el-table-column label="交易结果" align="center" prop="txErrorMsg" width="180px">
+        <template #default="scope">
+          <el-tooltip v-if="scope.row.txErrorMsg" :content="scope.row.txErrorMsg" placement="top">
+            <span>{{ formatMiddle(scope.row.txErrorMsg) }}</span>
+          </el-tooltip>
+          <span v-else>-</span>
+        </template>
+      </el-table-column>
       <el-table-column
         label="存证时间"
         align="center"
@@ -574,7 +581,7 @@ const chainData = ref({} as any) // 详情数据
 const upperChain = async (id: number) => {
   try {
     chainData.value = await RecordApi.upperChain(id)
-    if (chainData.value.depositStatus == 200) {
+    if (chainData.value.code == 0) {
       message.success(`上链成功，哈希：${chainData.value.txHash}`)
     } else {
       message.error('上链失败，暂无交易哈希')

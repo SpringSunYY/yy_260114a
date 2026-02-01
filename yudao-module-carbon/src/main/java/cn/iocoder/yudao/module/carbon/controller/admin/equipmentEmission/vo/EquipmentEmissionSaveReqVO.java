@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo;
 
-import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
+import cn.iocoder.yudao.module.carbon.api.emissionDetail.vo.EmissionDetailApiReqVO;
+import cn.iocoder.yudao.module.carbon.core.biz.dto.CarbonEmissionDetailDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -149,6 +150,6 @@ public class EquipmentEmissionSaveReqVO {
     private String extData;
 
     @Schema(description = "碳排放明细列表")
-    private List<EmissionDetailDO> emissionDetails;
+    private List<CarbonEmissionDetailDTO> emissionDetails;
 
 }

@@ -84,7 +84,7 @@ public class AntchainDepositServiceImpl implements AntchainDepositService {
         record.setTenantId("1111");
 
         // 生成订单ID
-        String orderId = OrderIdGenerator.generateOrderId(createReqVO.getBizType());
+        String orderId = OrderIdGenerator.generateBizNo(createReqVO.getBizType());
         record.setOrderId(orderId);
 
         // 计算内容哈希
@@ -190,6 +190,6 @@ public class AntchainDepositServiceImpl implements AntchainDepositService {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        return null;
+        return transaction;
     }
 }

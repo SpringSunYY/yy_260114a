@@ -86,5 +86,10 @@ export const EquipmentEmissionApi = {
   // 导出设备碳排放数据 Excel
   exportEquipmentEmission: async (params) => {
     return await request.download({ url: `/carbon/equipment-emission/export-excel`, params })
+  },
+
+  // 设备碳排放数据上链
+  depositEquipmentEmission: async (id) => {
+    return await request.post({ url: `/carbon/equipment-emission/deposit?id=` + id })
   }
 }

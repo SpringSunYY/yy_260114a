@@ -121,11 +121,11 @@
           <Icon icon="ep:download" class="mr-5px" /> 导出
         </el-button>
         <el-button
-            type="danger"
-            plain
-            :disabled="isEmpty(checkedIds)"
-            @click="handleDeleteBatch"
-            v-hasPermi="['carbon:enterprise-emission:delete']"
+          type="danger"
+          plain
+          :disabled="isEmpty(checkedIds)"
+          @click="handleDeleteBatch"
+          v-hasPermi="['carbon:enterprise-emission:delete']"
         >
           <Icon icon="ep:delete" class="mr-5px" /> 批量删除
         </el-button>
@@ -136,14 +136,14 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table
-        row-key="id"
-        v-loading="loading"
-        :data="list"
-        :stripe="true"
-        :show-overflow-tooltip="true"
-        @selection-change="handleRowCheckboxChange"
+      row-key="id"
+      v-loading="loading"
+      :data="list"
+      :stripe="true"
+      :show-overflow-tooltip="true"
+      @selection-change="handleRowCheckboxChange"
     >
-    <el-table-column type="selection" width="55" />
+      <el-table-column type="selection" width="55" />
       <el-table-column label="主键ID" align="center" prop="id" />
       <el-table-column label="企业ID" align="center" prop="enterpriseId" />
       <el-table-column label="企业统一社会信用代码" align="center" prop="enterpriseCode" />
@@ -177,9 +177,12 @@
         </template>
       </el-table-column>
       <el-table-column label="存证记录ID" align="center" prop="depositRecordId" />
-      <el-table-column label="存证状态" align="center" prop="depositStatus">
+      <el-table-column label="存证状态" align="center" prop="depositStatus" width="85">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CHAIN_DEPOSIT_VERIFY_STATUS" :value="scope.row.depositStatus" />
+          <dict-tag
+            :type="DICT_TYPE.CHAIN_DEPOSIT_VERIFY_STATUS"
+            :value="scope.row.depositStatus"
+          />
         </template>
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" />
@@ -306,16 +309,16 @@ const handleDeleteBatch = async () => {
   try {
     // 删除的二次确认
     await message.delConfirm()
-    await EnterpriseEmissionApi.deleteEnterpriseEmissionList(checkedIds.value);
-    checkedIds.value = [];
+    await EnterpriseEmissionApi.deleteEnterpriseEmissionList(checkedIds.value)
+    checkedIds.value = []
     message.success(t('common.delSuccess'))
-    await getList();
+    await getList()
   } catch {}
 }
 
 const checkedIds = ref<number[]>([])
 const handleRowCheckboxChange = (records: EnterpriseEmission[]) => {
-  checkedIds.value = records.map((item) => item.id!);
+  checkedIds.value = records.map((item) => item.id!)
 }
 
 /** 导出按钮操作 */

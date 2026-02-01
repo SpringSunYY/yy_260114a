@@ -68,4 +68,12 @@ public interface DepositRecordService {
      */
     void syncChainStatus(@Valid @RequestParam(name = "hash") String hash);
 
+    /**
+     * 创建存证-外部接口
+     *
+     * @param createReqVO 创建信息
+     * @return 编号
+     */
+    Long createDeposit(DepositRecordSaveReqVO createReqVO);
+
 }

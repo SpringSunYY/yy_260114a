@@ -1,9 +1,12 @@
 package cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo;
 
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.ToString;
+import org.apache.ibatis.type.JdbcType;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
@@ -20,8 +23,8 @@ public class DepositCreateReqVO {
     @Size(max = 50, message = "业务类型长度不能超过50个字符")
     private String bizType;
 
-    @Schema(description = "业务ID", requiredMode = Schema.RequiredMode.REQUIRED, example = "CT20231201001")
-    @NotBlank(message = "业务ID不能为空")
+    @Schema(description = "业务编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "CT20231201001")
+    @NotBlank(message = "业务编号不能为空")
     @Size(max = 100, message = "业务ID长度不能超过100个字符")
     private String bizId;
 
@@ -50,6 +53,12 @@ public class DepositCreateReqVO {
     @Schema(description = "备注", example = "重要合同存证")
     @Size(max = 500, message = "备注长度不能超过500个字符")
     private String remark;
+
+    @Schema(description = "创建者", example = "创建者")
+    private String creator;
+
+//    @Schema(description = "租户ID", example = "1")
+//    private String tenantId;
 
 //    @Schema(description = "链ID（默认使用默认链）", example = "a00e36c5")
 //    @Size(max = 50, message = "链ID长度不能超过50个字符")

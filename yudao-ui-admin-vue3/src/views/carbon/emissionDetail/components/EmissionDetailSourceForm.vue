@@ -8,39 +8,81 @@
     :inline-message="true"
   >
     <el-table :data="formData" class="-mt-10px">
-      <el-table-column label="序号" type="index" width="100" />
-      <el-table-column label="排放类型编码" min-width="150">
+      <el-table-column label="序号" type="index" width="55" />
+      <el-table-column label="排放类型" min-width="160">
         <template #default="{ row, $index }">
           <el-form-item
             :prop="`${$index}.emissionType`"
             :rules="formRules.emissionType"
             class="mb-0px!"
           >
-            <el-input v-model="row.emissionType" placeholder="请输入排放类型编码" />
+            <el-select
+              v-model="row.emissionType"
+              filterable
+              remote
+              :remote-method="searchEmissionTypes"
+              :loading="emissionTypeLoading"
+              placeholder="请输入排放类型"
+              clearable
+            >
+              <el-option
+                v-for="opt in emissionTypeOptions"
+                :key="opt.value"
+                :label="opt.label"
+                :value="opt.value"
+              />
+            </el-select>
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="活动数据" min-width="150">
+      <el-table-column label="活动数据（单位）" min-width="200">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.activityData`" class="mb-0px!">
-            <el-input-number
-              :precision="2" v-model="row.activityData" placeholder="请输入活动数据" />
+          <el-form-item
+            :prop="`${$index}.activityData`"
+            :rules="formRules.activityData"
+            class="mb-0px!"
+          >
+            <div style="display: flex; gap: 8px; align-items: center">
+              <el-input-number
+                :precision="2"
+                :min="0"
+                :controls="false"
+                v-model="row.activityData"
+                placeholder="请输入活动数据"
+                style="flex: 0 0 70%"
+              />
+              <el-input v-model="row.activityUnit" placeholder="单位" style="flex: 0 0 30%" />
+            </div>
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="活动数据单位" min-width="150">
+      <!-- <el-table-column label="活动数据单位" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.activityUnit`" class="mb-0px!">
             <el-input-number
-              :precision="2" v-model="row.activityUnit" placeholder="请输入活动数据单位" />
+              :precision="2"
+              :min="0"
+              :controls="false"
+              v-model="row.activityUnit"
+              placeholder="请输入活动数据单位"
+            />
           </el-form-item>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="排放因子" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.emissionFactor`" class="mb-0px!">
+          <el-form-item
+            :prop="`${$index}.emissionFactor`"
+            :rules="formRules.emissionFactor"
+            class="mb-0px!"
+          >
             <el-input-number
-              :precision="2" v-model="row.emissionFactor" placeholder="请输入排放因子" />
+              :precision="2"
+              :min="0"
+              :controls="false"
+              v-model="row.emissionFactor"
+              placeholder="请输入排放因子"
+            />
           </el-form-item>
         </template>
       </el-table-column>
@@ -53,8 +95,11 @@
           >
             <el-input-number
               :precision="2"
+              :min="0"
+              :controls="false"
               v-model="row.emissionAmount"
               placeholder="请输入排放量"
+              :disabled="true"
             />
           </el-form-item>
         </template>
@@ -66,7 +111,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="数据来源" min-width="150">
+      <!-- <el-table-column label="数据来源" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.dataSource`" class="mb-0px!">
             <el-input v-model="row.dataSource" placeholder="请输入数据来源" />
@@ -135,7 +180,8 @@
             </el-select>
           </el-form-item>
         </template>
-      </el-table-column>
+      </el-table-column> -->
+
       <el-table-column label="备注" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.remark`" class="mb-0px!">
@@ -143,13 +189,13 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="扩展数据" min-width="150">
+      <!-- <el-table-column label="扩展数据" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.extData`" class="mb-0px!">
             <el-input v-model="row.extData" placeholder="请输入扩展数据" />
           </el-form-item>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
@@ -158,12 +204,12 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3">
-    <el-button @click="handleAdd" round>+ 添加碳排放明细</el-button>
+    <el-button @click="handleAdd" round>+ 添加碳排明细</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { EmissionDetailApi } from '@/api/carbon/emissionDetail'
+import { EmissionTypeApi } from '@/api/carbon/emissionType'
 
 const props = defineProps<{
   sourceId?: number // 主键ID（主表的关联字段）
@@ -179,6 +225,8 @@ const formRules = reactive({
   sourceId: [{ required: true, message: '来源ID不能为空', trigger: 'blur' }],
   sourceCode: [{ required: true, message: '来源编码不能为空', trigger: 'blur' }],
   emissionType: [{ required: true, message: '排放类型编码不能为空', trigger: 'change' }],
+  activityData: [{ required: true, message: '活动数据不能为空', trigger: 'change' }],
+  emissionFactor: [{ required: true, message: '排放因子不能为空', trigger: 'change' }],
   emissionAmount: [{ required: true, message: '排放量不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
@@ -263,5 +311,57 @@ const getData = () => {
   return formData.value
 }
 
+onMounted(() => {
+  // 预加载少量选项，方便用户首次选择
+  searchEmissionTypes('')
+})
+
+// 实时检索 排放类型选项
+const emissionTypeOptions = ref<{ label: string; value: string }[]>([])
+const emissionTypeLoading = ref(false)
+const searchEmissionTypes = async (query: string) => {
+  emissionTypeLoading.value = true
+  try {
+    const params: any = { pageNo: 1, pageSize: 10 }
+    if (query && query.trim() !== '') {
+      // 支持按编码或名称搜索
+      // params.typeCode = query
+      params.typeName = query
+    }
+    const data = await EmissionTypeApi.getEmissionTypePage(params)
+    emissionTypeOptions.value = (data.list || []).map((it: any) => ({
+      label: `${it.typeName}(${it.typeCode})`,
+      value: it.typeCode
+    }))
+  } finally {
+    emissionTypeLoading.value = false
+  }
+}
 defineExpose({ validate, getData })
+
+// 监听活动数据或排放因子变化，自动计算排放量：emissionAmount = activityData * emissionFactor
+watch(
+  formData,
+  (newVal) => {
+    if (!Array.isArray(newVal)) return
+    newVal.forEach((row) => {
+      const a = Number(row.activityData)
+      const f = Number(row.emissionFactor)
+      if (
+        !isNaN(a) &&
+        !isNaN(f) &&
+        a !== undefined &&
+        f !== undefined &&
+        a !== null &&
+        f !== null
+      ) {
+        // 保留两位小数
+        row.emissionAmount = Math.round(a * f * 100) / 100
+      } else {
+        row.emissionAmount = undefined
+      }
+    })
+  },
+  { deep: true }
+)
 </script>

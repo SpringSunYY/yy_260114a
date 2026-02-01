@@ -266,7 +266,7 @@ export enum DICT_TYPE {
   CARBON_DATA_STATUS = 'carbon_data_status', // 数据状态: 1-草稿 2-提交 3-审核通过 4-审核驳回
 
   CHAIN_DEPOSIT_STATUS = 'chain_deposit_status', // 数据上链状态 0-未存证 1-存证中 2-存证成功 3-存证失败
-  CARBON_EMISSION_DETAIL_SOURCE_TYPE = 'carbon_emission_detail_source_type',
+  CARBON_EMISSION_SOURCE_TYPE = 'carbon_emission_source_type',
   CARBON_CARBON_ENTERPRISE = 'carbon_carbon_enterprise', // 碳排放权归属企业
   CHAIN_DEPOSIT_VERIFY_STATUS = 'chain_deposit_verify_status', // 存证验证状态 0-未验证 1-验证通过 2-验证失败
   CARBON_DEPOSIT_BIZ_TYPE = 'carbon_deposit_biz_type', // 存证业务类型

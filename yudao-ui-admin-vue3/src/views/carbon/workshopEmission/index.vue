@@ -82,7 +82,7 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item> -->
+      </el-form-item>
       <el-form-item label="存证状态" prop="depositStatus">
         <el-select
           v-model="queryParams.depositStatus"
@@ -97,7 +97,7 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="创建者" prop="creator">
         <el-input
           v-model="queryParams.creator"
@@ -173,9 +173,15 @@
       <el-table-column type="selection" width="35" />
       <!-- <el-table-column label="主键ID" align="center" prop="id" /> -->
 
-      <el-table-column label="车间编码" align="center" prop="workshopCode" fixed="left" />
       <el-table-column
-        label="报告日期"
+        label="车间编码"
+        align="center"
+        prop="workshopCode"
+        fixed="left"
+        width="150"
+      />
+      <el-table-column
+        label="上报日期"
         align="center"
         prop="reportDate"
         :formatter="dateFormatter2"
@@ -186,20 +192,14 @@
       <el-table-column label="企业统一社会信用代码" align="center" prop="enterpriseCode" /> -->
       <el-table-column label="企业名称" align="center" prop="enterpriseName" width="170" />
       <!-- <el-table-column label="车间ID" align="center" prop="workshopId" /> -->
-      <el-table-column
-        label="开始日期"
-        align="center"
-        prop="reportStartDate"
-        :formatter="dateFormatter2"
-        width="100"
-      />
-      <el-table-column
-        label="结束日期"
-        align="center"
-        prop="reportEndDate"
-        :formatter="dateFormatter2"
-        width="100"
-      />
+      <el-table-column label="报告日期" align="center" width="175">
+        <template #default="{ row }">
+          <div
+            >{{ formatDate(row.reportStartDate, 'YYYY-MM-DD') }}&nbsp;~&nbsp;
+            {{ formatDate(row.reportEndDate, 'YYYY-MM-DD') }}</div
+          >
+        </template>
+      </el-table-column>
       <el-table-column label="总碳排" align="center" prop="totalEmission" />
       <el-table-column label="能源碳排" align="center" prop="energyEmission" />
       <el-table-column label="物料碳排" align="center" prop="materialEmission" />
@@ -223,7 +223,7 @@
         </template>
       </el-table-column> -->
       <!-- <el-table-column label="存证记录ID" align="center" prop="depositRecordId" /> -->
-      <el-table-column label="存证状态" align="center" prop="depositStatus">
+      <el-table-column label="存证状态" align="center" prop="depositStatus" width="85px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CHAIN_DEPOSIT_STATUS" :value="scope.row.depositStatus" />
         </template>
@@ -238,7 +238,7 @@
         :formatter="dateFormatter"
         width="160px"
       />
-      <el-table-column label="操作" align="center" min-width="120px" fixed="right">
+      <el-table-column label="操作" align="center" min-width="160px" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -248,6 +248,16 @@
           >
             编辑
           </el-button>
+          <el-button
+            link
+            type="danger"
+            @click="depositWorkshopEmission(scope.row.id)"
+            :disabled="scope.row.depositStatus !== 0"
+            v-hasPermi="['carbon:workshop-emission:query']"
+          >
+            存证
+          </el-button>
+
           <el-button
             link
             type="danger"
@@ -273,9 +283,9 @@
 </template>
 
 <script setup lang="ts">
-import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE } from '@/utils/dict'
 import { isEmpty } from '@/utils/is'
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
+import { dateFormatter, dateFormatter2, formatDate } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { WorkshopEmissionApi, WorkshopEmission } from '@/api/carbon/workshopEmission'
 import WorkshopEmissionForm from './WorkshopEmissionForm.vue'
@@ -379,6 +389,14 @@ const handleExport = async () => {
   } finally {
     exportLoading.value = false
   }
+}
+
+const depositWorkshopEmission = async (id: number) => {
+  try {
+    await WorkshopEmissionApi.depositWorkshopEmission(id)
+    message.success(`存证提交成功`)
+    await getList()
+  } catch {}
 }
 
 /** 初始化 **/

@@ -3,10 +3,9 @@ package cn.iocoder.yudao.module.carbon.service.productEmission;
 import java.util.*;
 import javax.validation.*;
 import cn.iocoder.yudao.module.carbon.controller.admin.productEmission.vo.*;
-import cn.iocoder.yudao.module.carbon.controller.open.productEmission.vo.OpenProductEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.api.productEmission.vo.ProductEmissionApiReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.productEmission.ProductEmissionDO;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
-import cn.iocoder.yudao.framework.common.pojo.PageParam;
 
 /**
  * 产品碳排放数据 Service 接口
@@ -29,7 +28,7 @@ public interface ProductEmissionService {
      * @param createReqVO 创建信息
      * @return 编号
      */
-    Long createProductEmissionByOpen(@Valid OpenProductEmissionSaveReqVO createReqVO);
+    Long createProductEmissionByApi(@Valid ProductEmissionApiReqVO createReqVO);
 
     /**
      * 更新产品碳排放数据
@@ -67,5 +66,20 @@ public interface ProductEmissionService {
      * @return 产品碳排放数据分页
      */
     PageResult<ProductEmissionDO> getProductEmissionPage(ProductEmissionPageReqVO pageReqVO);
+
+    /**
+     * 存证产品碳排放汇总
+     *
+     * @param id
+     * @return
+     */
+    Long depositProductEmission(Long id);
+
+    /**
+     * 批量存证产品碳排放数据（处理depositStatus为0的数据）
+     *
+     * @return 成功存证的数量
+     */
+    Integer batchDepositProductEmission();
 
 }

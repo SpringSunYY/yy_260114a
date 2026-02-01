@@ -10,6 +10,7 @@ import cn.iocoder.yudao.module.carbon.dal.dataobject.apiKey.ApiKeyDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.apiKey.ApiKeyMapper;
 import cn.iocoder.yudao.module.carbon.enums.CarbonApiKeyStatusEnum;
 import cn.iocoder.yudao.module.infra.api.config.ConfigApi;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -29,6 +30,7 @@ import static cn.iocoder.yudao.module.system.service.user.AdminUserServiceImpl.U
  */
 @Service
 @Validated
+@Slf4j
 public class ApiKeyServiceImpl implements ApiKeyService {
 
     @Resource
@@ -122,7 +124,7 @@ public class ApiKeyServiceImpl implements ApiKeyService {
         if (apiKey == null) {
             throw exception(API_KEY_NOT_EXISTS);
         }
-        //如果状态禁用，则不允许使用
+        //  如果状态禁用，则不允许使用
         if (apiKey.getStatus().equals(CarbonApiKeyStatusEnum.CARBON_API_KEY_STATUS_2.getValue())) {
             throw exception(API_KEY_STATUS_2);
         }

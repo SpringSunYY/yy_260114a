@@ -2,19 +2,16 @@ package cn.iocoder.yudao.module.antchain.service.chain;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.LocalDateTimeUtil;
-import cn.hutool.core.util.ObjectUtil;
 import cn.iocoder.yudao.framework.common.exception.ServiceException;
 import cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo.DepositCreateReqVO;
-import cn.iocoder.yudao.module.antchain.dal.dataobject.deposit.AntchainDepositRecordDO;
-import cn.iocoder.yudao.module.antchain.dal.mysql.deposit.AntchainDepositRecordMapper;
 import cn.iocoder.yudao.module.antchain.enums.ErrorCodeConstants;
 import cn.iocoder.yudao.module.antchain.service.encrypt.DepositEncryptService;
+import cn.iocoder.yudao.module.antchain.util.DepositBizNoGenerator;
 import cn.iocoder.yudao.module.antchain.util.HashUtils;
 import cn.iocoder.yudao.module.antchain.util.OrderIdGenerator;
 import cn.iocoder.yudao.module.carbon.core.biz.dto.ReceiptDecorationRespDTO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.deposit.DepositRecordDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.deposit.DepositRecordMapper;
-import cn.iocoder.yudao.module.carbon.enums.DepositBizTypeEnum;
 import cn.iocoder.yudao.module.carbon.enums.DepositStatusEnum;
 import cn.iocoder.yudao.module.carbon.enums.VerifyStatusEnum;
 import com.alibaba.fastjson.JSON;
@@ -22,7 +19,6 @@ import com.antfinancial.mychain.baas.tool.restclient.RestClient;
 import com.antfinancial.mychain.baas.tool.restclient.RestClientProperties;
 import com.antfinancial.mychain.baas.tool.restclient.model.CallRestBizParam;
 import com.antfinancial.mychain.baas.tool.restclient.model.Method;
-import com.antfinancial.mychain.baas.tool.restclient.model.ReceiptDecoration;
 import com.antfinancial.mychain.baas.tool.restclient.response.BaseResp;
 import com.antfinancial.mychain.baas.tool.restclient.response.ReplyTransaction;
 import com.antfinancial.mychain.baas.tool.restclient.response.TransactionDO;
@@ -35,7 +31,6 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigInteger;
 import java.time.LocalDateTime;
-import java.util.Collections;
 
 @Service
 @Slf4j
@@ -81,8 +76,8 @@ public class ChainServiceImpl implements ChainService {
             throw new ServiceException(ErrorCodeConstants.ANTCHAIN_DEPOSIT_EXISTS);
         }
 
-        // 1. 设置存证业务类型 TODO 根据业务实际修改
-        String bizType = DepositBizTypeEnum.ENTERPRISE_ENERGY.getCode();
+        // 1. 设置存证业务类型
+        String bizType = createReqVO.getBizType();
 
         // 2. 插入存证记录
         DepositRecordDO deposit = BeanUtil.toBean(createReqVO, DepositRecordDO.class);
@@ -90,13 +85,13 @@ public class ChainServiceImpl implements ChainService {
         deposit.setAccount(restClientProperties.getAccount());
         deposit.setChainId(restClientProperties.getBizid());
         deposit.setKmsId(restClientProperties.getKmsId());
-        deposit.setCreator("api user");
-        deposit.setTenantId("1");
+        deposit.setCreator(createReqVO.getCreator());
+        deposit.setTenantId("1");// TODO 多租户场景下，设置正确的租户ID
 
         // 生成订单ID
-        String orderId = OrderIdGenerator.generateOrderId(bizType,createReqVO.getBizId());
+        String orderId = OrderIdGenerator.generateBizNo(bizType, createReqVO.getBizId());
         deposit.setOrderId(orderId);
-
+        deposit.setBizNo(DepositBizNoGenerator.generateBizNo(bizType));
         // 计算内容哈希
         String contentHash = HashUtils.sha256(createReqVO.getContent());
         deposit.setContentHash(contentHash);

@@ -72,5 +72,10 @@ export const EnterpriseEmissionApi = {
   // 导出企业碳排放数据 Excel
   exportEnterpriseEmission: async (params) => {
     return await request.download({ url: `/carbon/enterprise-emission/export-excel`, params })
+  },
+
+  // 企业碳排放数据上链
+  depositEnterpriseEmission: async (id) => {
+    return await request.post({ url: `/carbon/enterprise-emission/deposit?id=` + id })
   }
 }

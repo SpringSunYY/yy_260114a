@@ -33,6 +33,14 @@ public class ProductEmissionPageReqVO extends PageParam {
     @DateTimeFormat(pattern = FORMAT_YEAR_MONTH_DAY_HOUR_MINUTE_SECOND)
     private LocalDateTime[] reportDate;
 
+    @Schema(description = "报告开始日期")
+    @DateTimeFormat(pattern = FORMAT_YEAR_MONTH_DAY_HOUR_MINUTE_SECOND)
+    private LocalDateTime[] reportStartDate;
+
+    @Schema(description = "报告结束日期")
+    @DateTimeFormat(pattern = FORMAT_YEAR_MONTH_DAY_HOUR_MINUTE_SECOND)
+    private LocalDateTime[] reportEndDate;
+
     @Schema(description = "生产批次")
     private String productionBatch;
 
@@ -55,5 +63,11 @@ public class ProductEmissionPageReqVO extends PageParam {
     @Schema(description = "创建时间")
     @DateTimeFormat(pattern = FORMAT_YEAR_MONTH_DAY_HOUR_MINUTE_SECOND)
     private LocalDateTime[] createTime;
+
+    @Schema(description = "数据状态", example = "1")
+    private Integer dataStatus;
+
+    @Schema(description = "存证状态", example = "1")
+    private Integer depositStatus;
 
 }

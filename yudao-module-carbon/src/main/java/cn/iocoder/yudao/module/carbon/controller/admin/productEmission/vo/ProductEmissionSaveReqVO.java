@@ -1,6 +1,8 @@
 package cn.iocoder.yudao.module.carbon.controller.admin.productEmission.vo;
 
 import cn.iocoder.yudao.module.carbon.controller.admin.emissionDetail.vo.EmissionDetailRespVO;
+import cn.iocoder.yudao.module.carbon.api.emissionDetail.vo.EmissionDetailApiReqVO;
+import cn.iocoder.yudao.module.carbon.core.biz.dto.CarbonEmissionDetailDTO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -50,6 +52,12 @@ public class ProductEmissionSaveReqVO {
 
     @Schema(description = "报告日期")
     private LocalDateTime reportDate;
+
+    @Schema(description = "报告开始日期")
+    private LocalDateTime reportStartDate;
+
+    @Schema(description = "报告结束日期")
+    private LocalDateTime reportEndDate;
 
     @Schema(description = "生产批次")
     private String productionBatch;
@@ -142,6 +150,15 @@ public class ProductEmissionSaveReqVO {
     private String remark;
 
     @Schema(description = "碳排放明细列表")
-    private List<EmissionDetailDO> emissionDetails;
+    private List<CarbonEmissionDetailDTO> emissionDetails;
+
+    @Schema(description = "数据状态", example = "1")
+    private Integer dataStatus;
+
+    @Schema(description = "存证状态", example = "1")
+    private Integer depositStatus;
+
+    @Schema(description = "存证记录ID", example = "12345")
+    private Long depositRecordId;
 
 }

@@ -141,9 +141,9 @@
       @selection-change="handleRowCheckboxChange"
     >
       <el-table-column type="selection" width="35" />
-      <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="类型编码" align="center" prop="typeCode" />
-      <el-table-column label="类型名称" align="center" prop="typeName" />
+      <!-- <el-table-column label="编号" align="center" prop="id" /> -->
+      <el-table-column label="类型编码" align="center" prop="typeCode" width="145" />
+      <el-table-column label="类型名称" align="center" prop="typeName" width="145" />
       <!-- <el-table-column label="父级类型编码" align="center" prop="parentCode" /> -->
       <el-table-column label="适用层级" align="center" prop="levelType">
         <template #default="scope">

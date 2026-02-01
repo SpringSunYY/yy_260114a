@@ -64,6 +64,7 @@
           class="!w-220px"
         />
       </el-form-item>
+
       <el-form-item label="生产批次" prop="productionBatch">
         <el-input
           v-model="queryParams.productionBatch"
@@ -186,11 +187,23 @@
       <el-table-column type="selection" width="35" />
       <!-- <el-table-column label="主键ID" align="center" prop="id" /> -->
 
-      <el-table-column label="产品编码" align="center" prop="productCode" fixed="left" />
-      <el-table-column label="产品名称" align="center" prop="productName" fixed="left" />
-      <el-table-column label="产品规格" align="center" prop="productSpec" />
-      <el-table-column label="产品型号" align="center" prop="productModel" />
-      <el-table-column label="产品类别" align="center" prop="productCategory" />
+      <el-table-column
+        label="产品编码"
+        align="center"
+        prop="productCode"
+        fixed="left"
+        width="120"
+      />
+      <el-table-column
+        label="产品名称"
+        align="center"
+        prop="productName"
+        fixed="left"
+        width="130"
+      />
+      <el-table-column label="产品规格" align="center" prop="productSpec" width="130" />
+      <el-table-column label="产品型号" align="center" prop="productModel" width="130" />
+      <el-table-column label="产品类别" align="center" prop="productCategory" width="130" />
       <el-table-column
         label="报告日期"
         align="center"
@@ -199,6 +212,14 @@
         fixed="left"
         width="100"
       />
+      <el-table-column label="报告日期" align="center" width="175">
+        <template #default="{ row }">
+          <div
+            >{{ formatDate(row.reportStartDate, 'YYYY-MM-DD') }}&nbsp;~&nbsp;
+            {{ formatDate(row.reportEndDate, 'YYYY-MM-DD') }}</div
+          >
+        </template>
+      </el-table-column>
       <!-- <el-table-column label="企业ID" align="center" prop="enterpriseId" />
       <el-table-column label="社会信用代码" align="center" prop="enterpriseCode" /> -->
       <el-table-column label="企业名称" align="center" prop="enterpriseName" width="170" />
@@ -237,7 +258,12 @@
       <el-table-column label="计算标准" align="center" prop="calculationStandard" />
       <el-table-column label="数据取舍规则" align="center" prop="dataCutoff" />
       <el-table-column label="分配方法" align="center" prop="allocationMethod" />
-      <el-table-column label="系统边界描述" align="center" prop="systemBoundary" />
+      <!-- <el-table-column label="系统边界描述" align="center" prop="systemBoundary" /> -->
+      <el-table-column label="存证状态" align="center" prop="depositStatus" width="85px">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CHAIN_DEPOSIT_STATUS" :value="scope.row.depositStatus" />
+        </template>
+      </el-table-column>
       <!-- <el-table-column label="备注" align="center" prop="remark" /> -->
       <el-table-column label="创建者" align="center" prop="creator" />
       <el-table-column
@@ -247,7 +273,7 @@
         :formatter="dateFormatter"
         width="160px"
       />
-      <el-table-column label="操作" align="center" min-width="120px" fixed="right">
+      <el-table-column label="操作" align="center" min-width="160px" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -256,6 +282,15 @@
             v-hasPermi="['carbon:product-emission:update']"
           >
             编辑
+          </el-button>
+          <el-button
+            link
+            type="danger"
+            @click="depositProductEmission(scope.row.id)"
+            :disabled="scope.row.depositStatus !== 0"
+            v-hasPermi="['carbon:product-emission:query']"
+          >
+            存证
           </el-button>
           <el-button
             link
@@ -282,8 +317,9 @@
 </template>
 
 <script setup lang="ts">
+import { DICT_TYPE } from '@/utils/dict'
 import { isEmpty } from '@/utils/is'
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
+import { dateFormatter, dateFormatter2, formatDate } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProductEmissionApi, ProductEmission } from '@/api/carbon/productEmission'
 import ProductEmissionForm from './ProductEmissionForm.vue'
@@ -306,6 +342,8 @@ const queryParams = reactive({
   productModel: undefined,
   productCategory: undefined,
   reportDate: [],
+  reportStartDate: [],
+  reportEndDate: [],
   productionBatch: undefined,
   productionDate: [],
   weightUnit: undefined,
@@ -390,6 +428,14 @@ const handleExport = async () => {
   } finally {
     exportLoading.value = false
   }
+}
+
+const depositProductEmission = async (id: number) => {
+  try {
+    await ProductEmissionApi.depositProductEmission(id)
+    message.success(`存证提交成功`)
+    await getList()
+  } catch {}
 }
 
 /** 初始化 **/

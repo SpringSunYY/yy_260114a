@@ -29,14 +29,7 @@ public class EmissionDetailDO extends BaseDO {
      */
     @TableId
     private Long id;
-    /**
-     * 企业ID
-     */
-    private Long enterpriseId;
-    /**
-     * 企业统一社会信用代码
-     */
-    private String enterpriseCode;
+
     /**
      * 来源类型
      */
@@ -49,6 +42,14 @@ public class EmissionDetailDO extends BaseDO {
      * 来源编码
      */
     private String sourceCode;
+    /**
+     * 企业ID
+     */
+    private Long enterpriseId;
+    /**
+     * 企业统一社会信用代码
+     */
+    private String enterpriseCode;
     /**
      * 排放类型编码
      */

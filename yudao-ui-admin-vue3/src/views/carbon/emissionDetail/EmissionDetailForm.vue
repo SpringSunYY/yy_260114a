@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" width="700">
     <el-form
       ref="formRef"
       :model="formData"
@@ -13,16 +13,12 @@
             <el-input v-model="formData.enterpriseId" placeholder="请输入企业ID" />
           </el-form-item>
         </el-col> -->
+
         <el-col :span="12">
-          <el-form-item label="社会信用代码" prop="enterpriseCode">
-            <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="来源类型" prop="sourceType">
-            <el-select v-model="formData.sourceType" placeholder="请选择来源类型">
+          <el-form-item label="数据类型" prop="sourceType">
+            <el-select v-model="formData.sourceType" placeholder="请选择数据类型">
               <el-option
-                v-for="dict in getStrDictOptions(DICT_TYPE.CARBON_EMISSION_DETAIL_SOURCE_TYPE)"
+                v-for="dict in getStrDictOptions(DICT_TYPE.CARBON_EMISSION_SOURCE_TYPE)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -41,8 +37,28 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="社会信用代码" prop="enterpriseCode">
+            <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
           <el-form-item label="排放类型编码" prop="emissionType">
-            <el-input v-model="formData.emissionType" placeholder="请输入排放类型编码" />
+            <el-select
+              v-model="formData.emissionType"
+              filterable
+              remote
+              :remote-method="searchEmissionTypes"
+              :loading="emissionTypeLoading"
+              placeholder="请输入排放类型编码或名称"
+              clearable
+            >
+              <el-option
+                v-for="opt in emissionTypeOptions"
+                :key="opt.value"
+                :label="opt.label"
+                :value="opt.value"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -90,16 +106,7 @@
             <el-input v-model="formData.activityUnit" placeholder="请输入活动数据单位" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
-          <el-form-item label="排放因子" prop="emissionFactor">
-            <el-input-number
-              :precision="2"
-              style="width: 100%"
-              v-model="formData.emissionFactor"
-              placeholder="请输入排放因子"
-            />
-          </el-form-item>
-        </el-col>
+
         <el-col :span="12">
           <el-form-item label="排放量" prop="emissionAmount">
             <el-input-number
@@ -116,11 +123,21 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="排放因子" prop="emissionFactor">
+            <el-input-number
+              :precision="2"
+              style="width: 100%"
+              v-model="formData.emissionFactor"
+              placeholder="请输入排放因子"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
           <el-form-item label="数据来源" prop="dataSource">
             <el-input v-model="formData.dataSource" placeholder="请输入数据来源" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="数据质量等级" prop="dataQuality">
             <el-select v-model="formData.dataQuality" placeholder="请选择数据质量等级">
               <el-option
@@ -144,7 +161,7 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <!-- <el-col :span="12">
+        <el-col :span="12">
           <el-form-item label="数据状态" prop="dataStatus">
             <el-select v-model="formData.dataStatus" placeholder="请选择数据状态">
               <el-option
@@ -191,8 +208,9 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { EmissionDetailApi, EmissionDetail } from '@/api/carbon/emissionDetail'
+import { EmissionTypeApi } from '@/api/carbon/emissionType'
 
 /** 碳排放明细 表单 */
 defineOptions({ name: 'EmissionDetailForm' })
@@ -239,6 +257,28 @@ const formRules = reactive({
   emissionAmount: [{ required: true, message: '排放量不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
+
+// 实时检索 排放类型选项
+const emissionTypeOptions = ref<{ label: string; value: string }[]>([])
+const emissionTypeLoading = ref(false)
+const searchEmissionTypes = async (query: string) => {
+  emissionTypeLoading.value = true
+  try {
+    const params: any = { pageNo: 1, pageSize: 10 }
+    if (query && query.trim() !== '') {
+      // 支持按编码或名称搜索
+      // params.typeCode = query
+      params.typeName = query
+    }
+    const data = await EmissionTypeApi.getEmissionTypePage(params)
+    emissionTypeOptions.value = (data.list || []).map((it: any) => ({
+      label: `${it.typeName}(${it.typeCode})`,
+      value: it.typeCode
+    }))
+  } finally {
+    emissionTypeLoading.value = false
+  }
+}
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -311,4 +351,9 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+
+onMounted(() => {
+  // 预加载少量选项，方便用户首次选择
+  searchEmissionTypes('')
+})
 </script>

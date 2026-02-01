@@ -101,4 +101,19 @@ public class EnterpriseEmissionController {
                         BeanUtils.toBean(list, EnterpriseEmissionRespVO.class));
     }
 
+    @PostMapping("/deposit")
+    @Operation(summary = "提交企业碳排放存证")
+    @Parameter(name = "id", description = "编号", required = true, example = "1024")
+    @PreAuthorize("@ss.hasPermission('carbon:enterprise-emission:deposit')")
+    public CommonResult<Long> depositEnterpriseEmission(@Valid @RequestParam("id") Long id) {
+        return success(enterpriseEmissionService.depositEnterpriseEmission(id));
+    }
+
+    @PostMapping("/batch-deposit")
+    @Operation(summary = "批量提交企业碳排放存证（处理depositStatus为0的数据）")
+    @PreAuthorize("@ss.hasPermission('carbon:enterprise-emission:deposit')")
+    public CommonResult<Integer> batchDepositEnterpriseEmission() {
+        return success(enterpriseEmissionService.batchDepositEnterpriseEmission());
+    }
+
 }

@@ -34,7 +34,7 @@
           class="!w-240px"
         >
           <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.CARBON_EMISSION_DETAIL_SOURCE_TYPE)"
+            v-for="dict in getStrDictOptions(DICT_TYPE.CARBON_EMISSION_SOURCE_TYPE)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -229,39 +229,31 @@
       <el-table-column type="selection" width="35" />
       <!-- <el-table-column label="主键ID" align="center" prop="id" />
       <el-table-column label="企业ID" align="center" prop="enterpriseId" /> -->
-      <el-table-column label="社会信用代码" align="center" prop="enterpriseCode" />
-      <el-table-column label="来源类型" align="center" prop="sourceType">
+
+      <el-table-column label="数据类型" align="center" prop="sourceType" width="75">
         <template #default="scope">
-          <dict-tag
-            :type="DICT_TYPE.CARBON_EMISSION_DETAIL_SOURCE_TYPE"
-            :value="scope.row.sourceType"
-          />
+          <dict-tag :type="DICT_TYPE.CARBON_EMISSION_SOURCE_TYPE" :value="scope.row.sourceType" />
         </template>
       </el-table-column>
       <!-- <el-table-column label="来源ID" align="center" prop="sourceId" /> -->
-      <el-table-column label="来源编码" align="center" prop="sourceCode" />
-      <el-table-column label="排放类型编码" align="center" prop="emissionType" />
+      <el-table-column label="来源编码" align="center" prop="sourceCode" width="135" />
+      <el-table-column label="社会信用代码" align="center" prop="enterpriseCode" width="135" />
+      <el-table-column label="排放类型编码" align="center" prop="emissionType" width="135" />
       <el-table-column
-        label="报告日期"
+        label="上报日期"
         align="center"
         prop="reportDate"
         :formatter="dateFormatter2"
         width="100px"
       />
-      <el-table-column
-        label="开始日期"
-        align="center"
-        prop="reportStartDate"
-        :formatter="dateFormatter2"
-        width="100px"
-      />
-      <el-table-column
-        label="结束日期"
-        align="center"
-        prop="reportEndDate"
-        :formatter="dateFormatter2"
-        width="100px"
-      />
+      <el-table-column label="报告日期" align="center" width="175">
+        <template #default="{ row }">
+          <div
+            >{{ formatDate(row.reportStartDate, 'YYYY-MM-DD') }}&nbsp;~&nbsp;
+            {{ formatDate(row.reportEndDate, 'YYYY-MM-DD') }}</div
+          >
+        </template>
+      </el-table-column>
       <el-table-column label="活动数据" align="center" prop="activityData" />
       <el-table-column label="活动数据单位" align="center" prop="activityUnit" />
       <el-table-column label="排放因子" align="center" prop="emissionFactor" />
@@ -287,13 +279,14 @@
         </template>
       </el-table-column>
       <el-table-column label="存证记录ID" align="center" prop="depositRecordId" />
-      <el-table-column label="存证状态" align="center" prop="depositStatus">
+       -->
+      <!-- <el-table-column label="备注" align="center" prop="remark" />
+      <el-table-column label="扩展数据" align="center" prop="extData" /> -->
+      <el-table-column label="存证状态" align="center" prop="depositStatus" width="85px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CHAIN_DEPOSIT_STATUS" :value="scope.row.depositStatus" />
         </template>
-      </el-table-column> -->
-      <!-- <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column label="扩展数据" align="center" prop="extData" /> -->
+      </el-table-column>
       <el-table-column label="创建者" align="center" prop="creator" />
       <el-table-column
         label="创建时间"
@@ -339,7 +332,7 @@
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { isEmpty } from '@/utils/is'
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
+import { dateFormatter, dateFormatter2, formatDate } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { EmissionDetailApi, EmissionDetail } from '@/api/carbon/emissionDetail'
 import EmissionDetailForm from './EmissionDetailForm.vue'

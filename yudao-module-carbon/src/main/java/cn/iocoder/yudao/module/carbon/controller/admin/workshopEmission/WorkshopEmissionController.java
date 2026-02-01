@@ -99,4 +99,19 @@ public class WorkshopEmissionController {
                         BeanUtils.toBean(list, WorkshopEmissionRespVO.class));
     }
 
+    @PostMapping("/deposit")
+    @Operation(summary = "提交车间碳排放存证")
+    @Parameter(name = "id", description = "编号", required = true, example = "1024")
+    @PreAuthorize("@ss.hasPermission('carbon:workshop-emission:deposit')")
+    public CommonResult<Long> depositWorkshopEmission(@Valid @RequestParam("id") Long id) {
+        return success(workshopEmissionService.depositWorkshopEmission(id));
+    }
+
+    @PostMapping("/batch-deposit")
+    @Operation(summary = "批量提交车间碳排放存证（处理depositStatus为0的数据）")
+    @PreAuthorize("@ss.hasPermission('carbon:workshop-emission:deposit')")
+    public CommonResult<Integer> batchDepositWorkshopEmission() {
+        return success(workshopEmissionService.batchDepositWorkshopEmission());
+    }
+
 }

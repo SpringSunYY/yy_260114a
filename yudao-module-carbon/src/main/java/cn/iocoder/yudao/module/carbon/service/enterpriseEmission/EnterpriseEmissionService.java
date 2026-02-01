@@ -3,7 +3,7 @@ package cn.iocoder.yudao.module.carbon.service.enterpriseEmission;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.EnterpriseEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.enterpriseEmission.vo.EnterpriseEmissionSaveReqVO;
-import cn.iocoder.yudao.module.carbon.controller.open.enterpriseEmission.vo.OpenEnterpriseEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.api.enterpriseEmission.vo.EnterpriseEmissionApiReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.enterpriseEmission.EnterpriseEmissionDO;
 
 import javax.validation.Valid;
@@ -30,7 +30,7 @@ public interface EnterpriseEmissionService {
      * @param createReqVO 创建信息
      * @return 编号
      */
-    Long createEnterpriseEmissionByOpen(@Valid OpenEnterpriseEmissionSaveReqVO createReqVO);
+    Long createEnterpriseEmissionByApi(@Valid EnterpriseEmissionApiReqVO createReqVO);
 
     /**
      * 更新企业碳排放数据
@@ -68,5 +68,20 @@ public interface EnterpriseEmissionService {
      * @return 企业碳排放数据分页
      */
     PageResult<EnterpriseEmissionDO> getEnterpriseEmissionPage(EnterpriseEmissionPageReqVO pageReqVO);
+
+    /**
+     * 存证企业碳排放汇总
+     *
+     * @param id
+     * @return
+     */
+    Long depositEnterpriseEmission(Long id);
+
+    /**
+     * 批量存证企业碳排放数据（处理depositStatus为0的数据）
+     *
+     * @return 成功存证的数量
+     */
+    Integer batchDepositEnterpriseEmission();
 
 }

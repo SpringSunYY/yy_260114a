@@ -57,6 +57,14 @@ public class ProductEmissionRespVO {
     @ExcelProperty("报告日期")
     private LocalDateTime reportDate;
 
+    @Schema(description = "报告开始日期")
+    @ExcelProperty("报告开始日期")
+    private LocalDateTime reportStartDate;
+
+    @Schema(description = "报告结束日期")
+    @ExcelProperty("报告结束日期")
+    private LocalDateTime reportEndDate;
+
     @Schema(description = "生产批次")
     @ExcelProperty("生产批次")
     private String productionBatch;
@@ -184,5 +192,17 @@ public class ProductEmissionRespVO {
     @Schema(description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
     @ExcelProperty("创建时间")
     private LocalDateTime createTime;
+
+    @Schema(description = "数据状态", example = "1")
+    @ExcelProperty("数据状态")
+    private Integer dataStatus;
+
+    @Schema(description = "存证状态", example = "1")
+    @ExcelProperty("存证状态")
+    private Integer depositStatus;
+
+    @Schema(description = "存证记录ID", example = "12345")
+    @ExcelProperty("存证记录ID")
+    private Long depositRecordId;
 
 }

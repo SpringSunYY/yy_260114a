@@ -1,9 +1,9 @@
 package cn.iocoder.yudao.module.antchain.util;
 
 import cn.iocoder.yudao.module.antchain.enums.AntchainDepositEnums;
+import cn.iocoder.yudao.module.carbon.enums.DepositBizTypeEnum;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.net.InetAddress;
@@ -24,16 +24,6 @@ import java.util.concurrent.atomic.AtomicLong;
 @Component
 @Slf4j
 public class OrderIdGenerator {
-
-    // ========== 配置属性 ==========
-
-    @Value("${server.port:8080}")
-    private String serverPort;
-
-    @Value("${spring.application.name:unknown}")
-    private String applicationName;
-
-    // ========== 内部状态 ==========
 
     private static final DateTimeFormatter TIMESTAMP_FORMATTER =
             DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
@@ -65,7 +55,6 @@ public class OrderIdGenerator {
         }
     }
 
-    // ========== 生成方法 ==========
 
     /**
      * 生成订单ID
@@ -73,8 +62,8 @@ public class OrderIdGenerator {
      * @param bizType 业务类型
      * @return 订单ID
      */
-    public static String generateOrderId(String bizType) {
-        return generateOrderId(bizType, null);
+    public static String generateBizNo(String bizType) {
+        return generateBizNo(bizType, null);
     }
 
     /**
@@ -84,7 +73,7 @@ public class OrderIdGenerator {
      * @param bizId 业务ID（可选）
      * @return 订单ID
      */
-    public static String generateOrderId(String bizType, String bizId) {
+    public static String generateBizNo(String bizType, String bizId) {
         // 1. 获取时间戳
         String timestamp = LocalDateTime.now().format(TIMESTAMP_FORMATTER);
 
@@ -158,7 +147,7 @@ public class OrderIdGenerator {
      * 生成带校验位的订单ID
      */
     public String generateOrderIdWithCheck(String bizType) {
-        String baseId = generateOrderId(bizType);
+        String baseId = generateBizNo(bizType);
         String checkDigit = calculateCheckDigit(baseId);
         return baseId + checkDigit;
     }
@@ -237,7 +226,7 @@ public class OrderIdGenerator {
         }
 
         // 从枚举中查找
-        AntchainDepositEnums.BizType enumBizType = AntchainDepositEnums.BizType.getByCode(bizType);
+        DepositBizTypeEnum enumBizType = DepositBizTypeEnum.getByCode(bizType);
         if (enumBizType != null) {
             // 取前4个大写字母
             return enumBizType.name().substring(0, Math.min(4, enumBizType.name().length())).toUpperCase();
@@ -361,7 +350,7 @@ public class OrderIdGenerator {
     public List<String> batchGenerateOrderIds(String bizType, int count) {
         List<String> orderIds = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
-            orderIds.add(generateOrderId(bizType));
+            orderIds.add(generateBizNo(bizType));
         }
         return orderIds;
     }
@@ -374,7 +363,7 @@ public class OrderIdGenerator {
         int maxAttempts = count * 10; // 最大尝试次数
 
         for (int i = 0; i < maxAttempts && orderIds.size() < count; i++) {
-            orderIds.add(generateOrderId(bizType));
+            orderIds.add(generateBizNo(bizType));
         }
 
         if (orderIds.size() < count) {

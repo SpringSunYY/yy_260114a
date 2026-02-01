@@ -1,6 +1,6 @@
 package cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo;
 
-import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
+import cn.iocoder.yudao.module.carbon.core.biz.dto.CarbonEmissionDetailDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -96,14 +96,14 @@ public class WorkshopEmissionSaveReqVO {
     @Schema(description = "数据来源")
     private String dataSource;
 
-    @Schema(description = "数据状态", example = "1")
-    private Integer dataStatus;
-
-    @Schema(description = "存证记录ID", example = "5094")
-    private Long depositRecordId;
-
-    @Schema(description = "存证状态", example = "1")
-    private Integer depositStatus;
+//    @Schema(description = "数据状态", example = "1")
+//    private Integer dataStatus;
+//
+//    @Schema(description = "存证记录ID", example = "5094")
+//    private Long depositRecordId;
+//
+//    @Schema(description = "存证状态", example = "1")
+//    private Integer depositStatus;
 
     @Schema(description = "备注", example = "随便")
     private String remark;
@@ -112,6 +112,6 @@ public class WorkshopEmissionSaveReqVO {
     private String extData;
 
     @Schema(description = "碳排放明细列表")
-    private List<EmissionDetailDO> emissionDetails;
+    private List<CarbonEmissionDetailDTO> emissionDetails;
 
 }

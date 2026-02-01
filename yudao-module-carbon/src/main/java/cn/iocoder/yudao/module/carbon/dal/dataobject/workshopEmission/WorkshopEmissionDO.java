@@ -1,5 +1,7 @@
 package cn.iocoder.yudao.module.carbon.dal.dataobject.workshopEmission;
 
+import cn.iocoder.yudao.module.carbon.enums.DepositStatusEnum;
+import cn.iocoder.yudao.module.carbon.enums.EmissionDataStatusEnum;
 import lombok.*;
 import java.util.*;
 import java.math.BigDecimal;
@@ -144,7 +146,7 @@ public class WorkshopEmissionDO extends BaseDO {
     /**
      * 数据状态
      *
-     * 枚举 {@link TODO carbon_data_status 对应的类}
+     * 枚举 {@link EmissionDataStatusEnum}
      */
     private Integer dataStatus;
     /**
@@ -154,7 +156,7 @@ public class WorkshopEmissionDO extends BaseDO {
     /**
      * 存证状态
      *
-     * 枚举 {@link TODO chain_deposit_status 对应的类}
+     * 枚举 {@link DepositStatusEnum}
      */
     private Integer depositStatus;
     /**

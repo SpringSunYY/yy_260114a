@@ -29,7 +29,7 @@ public class EmissionDetailRespVO {
 
     @Schema(description = "来源类型", requiredMode = Schema.RequiredMode.REQUIRED, example = "2")
     @ExcelProperty(value = "来源类型", converter = DictConvert.class)
-    @DictFormat("carbon_emission_detail_source_type") // TODO 代码优化：建议设置到对应的 DictTypeConstants 枚举类中
+    @DictFormat("carbon_emission_source_type") // TODO 代码优化：建议设置到对应的 DictTypeConstants 枚举类中
     private String sourceType;
 
     @Schema(description = "来源ID", requiredMode = Schema.RequiredMode.REQUIRED, example = "24330")

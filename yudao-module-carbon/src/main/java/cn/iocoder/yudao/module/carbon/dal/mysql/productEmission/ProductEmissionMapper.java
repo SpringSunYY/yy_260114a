@@ -25,6 +25,8 @@ public interface ProductEmissionMapper extends BaseMapperX<ProductEmissionDO> {
                 .likeIfPresent(ProductEmissionDO::getProductModel, reqVO.getProductModel())
                 .likeIfPresent(ProductEmissionDO::getProductCategory, reqVO.getProductCategory())
                 .betweenIfPresent(ProductEmissionDO::getReportDate, reqVO.getReportDate())
+                .betweenIfPresent(ProductEmissionDO::getReportStartDate, reqVO.getReportStartDate())
+                .betweenIfPresent(ProductEmissionDO::getReportEndDate, reqVO.getReportEndDate())
                 .likeIfPresent(ProductEmissionDO::getProductionBatch, reqVO.getProductionBatch())
                 .betweenIfPresent(ProductEmissionDO::getProductionDate, reqVO.getProductionDate())
                 .likeIfPresent(ProductEmissionDO::getWeightUnit, reqVO.getWeightUnit())
@@ -32,7 +34,14 @@ public interface ProductEmissionMapper extends BaseMapperX<ProductEmissionDO> {
                 .likeIfPresent(ProductEmissionDO::getProductionWorkshop, reqVO.getProductionWorkshop())
                 .likeIfPresent(ProductEmissionDO::getCreator, reqVO.getCreator())
                 .betweenIfPresent(ProductEmissionDO::getCreateTime, reqVO.getCreateTime())
+                .eqIfPresent(ProductEmissionDO::getDataStatus, reqVO.getDataStatus())
+                .eqIfPresent(ProductEmissionDO::getDepositStatus, reqVO.getDepositStatus())
                 .orderByDesc(ProductEmissionDO::getId));
+    }
+
+    default List<ProductEmissionDO> selectListByDepositStatus(Integer depositStatus) {
+        return selectList(new LambdaQueryWrapperX<ProductEmissionDO>()
+                .eq(ProductEmissionDO::getDepositStatus, depositStatus));
     }
 
 }

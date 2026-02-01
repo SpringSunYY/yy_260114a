@@ -32,4 +32,9 @@ public interface WorkshopEmissionMapper extends BaseMapperX<WorkshopEmissionDO> 
                 .orderByDesc(WorkshopEmissionDO::getId));
     }
 
+    default List<WorkshopEmissionDO> selectListByDepositStatus(Integer depositStatus) {
+        return selectList(new LambdaQueryWrapperX<WorkshopEmissionDO>()
+                .eq(WorkshopEmissionDO::getDepositStatus, depositStatus));
+    }
+
 }

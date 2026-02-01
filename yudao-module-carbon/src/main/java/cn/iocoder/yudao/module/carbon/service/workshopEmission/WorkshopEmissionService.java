@@ -3,7 +3,7 @@ package cn.iocoder.yudao.module.carbon.service.workshopEmission;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionSaveReqVO;
-import cn.iocoder.yudao.module.carbon.controller.open.workshopEmission.vo.OpenWorkshopEmissionSaveReqVO;
+import cn.iocoder.yudao.module.carbon.api.workshopEmission.vo.WorkshopEmissionApiSaveReqVO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.workshopEmission.WorkshopEmissionDO;
 
 import javax.validation.Valid;
@@ -30,7 +30,7 @@ public interface WorkshopEmissionService {
      * @param createReqVO 创建信息
      * @return 编号
      */
-    Long createWorkshopEmissionByOpen(@Valid OpenWorkshopEmissionSaveReqVO createReqVO);
+    Long createWorkshopEmissionByApi(@Valid WorkshopEmissionApiSaveReqVO createReqVO);
 
     /**
      * 更新车间碳排放汇总
@@ -68,5 +68,20 @@ public interface WorkshopEmissionService {
      * @return 车间碳排放汇总分页
      */
     PageResult<WorkshopEmissionDO> getWorkshopEmissionPage(WorkshopEmissionPageReqVO pageReqVO);
+
+    /**
+     * 存证车间碳排放汇总
+     *
+     * @param id
+     * @return
+     */
+    Long depositWorkshopEmission(Long id);
+
+    /**
+     * 批量存证车间碳排放汇总（处理depositStatus为0的数据）
+     *
+     * @return 成功存证的数量
+     */
+    Integer batchDepositWorkshopEmission();
 
 }

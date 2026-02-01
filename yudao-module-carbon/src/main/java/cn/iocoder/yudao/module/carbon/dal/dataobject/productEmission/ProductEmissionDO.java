@@ -85,6 +85,14 @@ public class ProductEmissionDO extends BaseDO {
      */
     private LocalDateTime reportDate;
     /**
+     * 报告开始日期
+     */
+    private LocalDateTime reportStartDate;
+    /**
+     * 报告结束日期
+     */
+    private LocalDateTime reportEndDate;
+    /**
      * 生产批次
      */
     private String productionBatch;
@@ -204,6 +212,18 @@ public class ProductEmissionDO extends BaseDO {
      * 备注
      */
     private String remark;
+    /**
+     * 数据状态
+     */
+    private Integer dataStatus;
+    /**
+     * 存证状态
+     */
+    private Integer depositStatus;
+    /**
+     * 存证记录ID
+     */
+    private Long depositRecordId;
 
 
 }

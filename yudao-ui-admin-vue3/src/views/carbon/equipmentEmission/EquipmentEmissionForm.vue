@@ -12,17 +12,8 @@
           <el-form-item label="企业ID" prop="enterpriseId">
             <el-input v-model="formData.enterpriseId" placeholder="请输入企业ID" />
           </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="社会信用代码" prop="enterpriseCode">
-            <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
-          </el-form-item>
         </el-col> -->
-        <el-col :span="12">
-          <el-form-item label="企业名称" prop="enterpriseName">
-            <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
-          </el-form-item>
-        </el-col>
+
         <!-- <el-col :span="12">
           <el-form-item label="车间ID" prop="workshopId">
             <el-input v-model="formData.workshopId" placeholder="请输入车间ID" />
@@ -54,16 +45,38 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="报告日期" prop="reportDate">
+          <el-form-item label="企业名称" prop="enterpriseName">
+            <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="社会信用代码" prop="enterpriseCode">
+            <el-input v-model="formData.enterpriseCode" placeholder="请输入企业统一社会信用代码" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="上报日期" prop="reportDate">
             <el-date-picker
               v-model="formData.reportDate"
               type="date"
               value-format="x"
-              placeholder="选择报告日期"
+              placeholder="选择上报日期"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="报告日期" prop="reportRange">
+            <el-date-picker
+              v-model="reportRange"
+              type="daterange"
+              value-format="x"
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+            />
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="12">
           <el-form-item label="开始日期" prop="reportStartDate">
             <el-date-picker
               v-model="formData.reportStartDate"
@@ -82,7 +95,7 @@
               placeholder="选择结束日期"
             />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="额定功率" prop="ratedPower">
             <el-input-number
@@ -399,16 +412,17 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
-  enterpriseId: undefined,
-  enterpriseCode: undefined,
-  enterpriseName: undefined,
-  workshopId: undefined,
   workshopCode: undefined,
   equipmentId: undefined,
   equipmentCode: undefined,
   equipmentName: undefined,
   equipmentType: undefined,
+  enterpriseId: undefined,
+  enterpriseCode: undefined,
+  enterpriseName: undefined,
+  workshopId: undefined,
   reportDate: undefined,
+  reportRange: undefined,
   reportStartDate: undefined,
   reportEndDate: undefined,
   ratedPower: undefined,
@@ -449,6 +463,19 @@ const formRules = reactive({
   equipmentName: [{ required: true, message: '设备名称不能为空', trigger: 'blur' }],
   equipmentType: [{ required: true, message: '设备类型不能为空', trigger: 'blur' }],
   energyConsumption: [{ required: true, message: '能耗总量不能为空', trigger: 'blur' }],
+  reportDate: [{ required: true, message: '上报日期不能为空', trigger: 'blur' }],
+  reportRange: [
+    {
+      required: true,
+      validator: (rule: any, value: any) => {
+        if (!value || !Array.isArray(value) || value.length !== 2 || !value[0] || !value[1]) {
+          return Promise.reject(new Error('报告日期不能为空'))
+        }
+        return Promise.resolve()
+      },
+      trigger: 'change'
+    }
+  ],
   energyUnit: [{ required: true, message: '能耗单位不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
@@ -467,6 +494,11 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await EquipmentEmissionApi.getEquipmentEmission(id)
+      const s = (formData.value as any).reportStartDate
+      const e = (formData.value as any).reportEndDate
+      if (s || e) {
+        ;(formData.value as any).reportRange = [s, e]
+      }
     } finally {
       formLoading.value = false
     }
@@ -512,20 +544,30 @@ const submitForm = async () => {
   }
 }
 
+/** 开始-结束范围绑定 */
+const reportRange = computed({
+  get: () => [formData.value.reportStartDate, formData.value.reportEndDate],
+  set: (v: any) => {
+    formData.value.reportStartDate = v?.[0]
+    formData.value.reportEndDate = v?.[1]
+  }
+})
+
 /** 重置表单 */
 const resetForm = () => {
   formData.value = {
     id: undefined,
+    equipmentId: undefined,
+    equipmentCode: undefined,
+    equipmentName: undefined,
+    equipmentType: undefined,
     enterpriseId: undefined,
     enterpriseCode: undefined,
     enterpriseName: undefined,
     workshopId: undefined,
     workshopCode: undefined,
-    equipmentId: undefined,
-    equipmentCode: undefined,
-    equipmentName: undefined,
-    equipmentType: undefined,
     reportDate: undefined,
+    reportRange: undefined,
     reportStartDate: undefined,
     reportEndDate: undefined,
     ratedPower: undefined,

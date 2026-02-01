@@ -9,6 +9,16 @@
     >
       <el-row :gutter="20">
         <!-- <el-col :span="12">
+          <el-form-item label="车间ID" prop="workshopId">
+            <el-input v-model="formData.workshopId" placeholder="请输入车间ID" />
+          </el-form-item>
+        </el-col> -->
+        <el-col :span="12">
+          <el-form-item label="车间编码" prop="workshopCode">
+            <el-input v-model="formData.workshopCode" placeholder="请输入车间编码" />
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="12">
           <el-form-item label="企业ID" prop="enterpriseId">
             <el-input v-model="formData.enterpriseId" placeholder="请输入企业ID" />
           </el-form-item>
@@ -23,27 +33,29 @@
             <el-input v-model="formData.enterpriseName" placeholder="请输入企业名称" />
           </el-form-item>
         </el-col>
-        <!-- <el-col :span="12">
-          <el-form-item label="车间ID" prop="workshopId">
-            <el-input v-model="formData.workshopId" placeholder="请输入车间ID" />
-          </el-form-item>
-        </el-col> -->
         <el-col :span="12">
-          <el-form-item label="车间编码" prop="workshopCode">
-            <el-input v-model="formData.workshopCode" placeholder="请输入车间编码" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="报告日期" prop="reportDate">
+          <el-form-item label="上报日期" prop="reportDate">
             <el-date-picker
               v-model="formData.reportDate"
               type="date"
               value-format="x"
-              placeholder="选择报告日期"
+              placeholder="选择上报日期"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="报告日期" prop="reportRange">
+            <el-date-picker
+              v-model="reportRange"
+              type="daterange"
+              value-format="x"
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+            />
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="12">
           <el-form-item label="开始日期" prop="reportStartDate">
             <el-date-picker
               v-model="formData.reportStartDate"
@@ -62,7 +74,7 @@
               placeholder="选择结束日期"
             />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="总碳排放" prop="totalEmission">
             <el-input-number
@@ -198,6 +210,9 @@
         <el-col :span="12">
           <el-form-item label="设备总数" prop="equipmentCount">
             <el-input-number
+              :precision="0"
+              :min="0"
+              :controls="false"
               style="width: 100%"
               v-model="formData.equipmentCount"
               placeholder="请输入设备总数"
@@ -207,6 +222,9 @@
         <el-col :span="12">
           <el-form-item label="运行设备数" prop="runningEquipment">
             <el-input-number
+              :precision="0"
+              :min="0"
+              :controls="false"
               style="width: 100%"
               v-model="formData.runningEquipment"
               placeholder="请输入运行设备数"
@@ -302,6 +320,7 @@
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { WorkshopEmissionApi, WorkshopEmission } from '@/api/carbon/workshopEmission'
 import EmissionDetailSourceForm from '@/views/carbon/emissionDetail/components/EmissionDetailSourceForm.vue'
+import { start } from 'nprogress'
 
 /** 车间碳排放汇总 表单 */
 defineOptions({ name: 'WorkshopEmissionForm' })
@@ -321,6 +340,7 @@ const formData = ref({
   workshopId: undefined,
   workshopCode: undefined,
   reportDate: undefined,
+  reportRange: undefined,
   reportStartDate: undefined,
   reportEndDate: undefined,
   totalEmission: undefined,
@@ -349,6 +369,20 @@ const formData = ref({
 const formRules = reactive({
   enterpriseCode: [{ required: true, message: '企业统一社会信用代码不能为空', trigger: 'blur' }],
   enterpriseName: [{ required: true, message: '企业名称不能为空', trigger: 'blur' }],
+  reportDate: [{ required: true, message: '上报日期不能为空', trigger: 'blur' }],
+  reportRange: [
+    {
+      required: true,
+      validator: (rule: any, value: any) => {
+        if (!value || !Array.isArray(value) || value.length !== 2 || !value[0] || !value[1]) {
+          return Promise.reject(new Error('报告日期不能为空'))
+        }
+        return Promise.resolve()
+      },
+      trigger: 'change'
+    }
+  ], //reportStartDate: [{ required: true, message: '开始日期不能为空', trigger: 'change' }],
+  //reportEndDate: [{ required: true, message: '结束日期不能为空', trigger: 'change' }],
   workshopCode: [{ required: true, message: '车间编码不能为空', trigger: 'blur' }],
   totalEmission: [{ required: true, message: '总碳排放不能为空', trigger: 'blur' }]
 })
@@ -367,6 +401,11 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await WorkshopEmissionApi.getWorkshopEmission(id)
+      const s = (formData.value as any).reportStartDate
+      const e = (formData.value as any).reportEndDate
+      if (s || e) {
+        ;(formData.value as any).reportRange = [s, e]
+      }
     } finally {
       formLoading.value = false
     }
@@ -395,7 +434,7 @@ const submitForm = async () => {
     const emissionDetails = emissionDetailSourceFormRef.value.getData()
     emissionDetails.forEach((item) => {
       item.sourceType = 'WORKSHOP'
-      item.sourceCode = data.productCode
+      item.sourceCode = data.workshopCode
     })
     data.emissionDetails = emissionDetails
     if (formType.value === 'create') {
@@ -413,6 +452,15 @@ const submitForm = async () => {
   }
 }
 
+/** 开始-结束范围绑定 */
+const reportRange = computed({
+  get: () => [formData.value.reportStartDate, formData.value.reportEndDate],
+  set: (v: any) => {
+    formData.value.reportStartDate = v?.[0]
+    formData.value.reportEndDate = v?.[1]
+  }
+})
+
 /** 重置表单 */
 const resetForm = () => {
   formData.value = {
@@ -423,6 +471,7 @@ const resetForm = () => {
     workshopId: undefined,
     workshopCode: undefined,
     reportDate: undefined,
+    reportRange: undefined,
     reportStartDate: undefined,
     reportEndDate: undefined,
     totalEmission: undefined,

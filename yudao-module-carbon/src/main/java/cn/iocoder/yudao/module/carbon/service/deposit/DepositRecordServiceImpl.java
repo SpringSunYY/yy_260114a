@@ -44,7 +44,6 @@ public class DepositRecordServiceImpl implements DepositRecordService {
         // 插入
         DepositRecordDO record = BeanUtils.toBean(createReqVO, DepositRecordDO.class);
         recordMapper.insert(record);
-
         // 返回
         return record.getId();
     }
@@ -96,6 +95,16 @@ public class DepositRecordServiceImpl implements DepositRecordService {
         recordMapper.selectByHash(hash);
         ReplyTransaction transaction = queryChainDataFlowforkmsService.queryTransaction(hash);
         queryChainDataFlowforkmsService.queryTransaction(hash);
+    }
+
+    @Override
+    public Long createDeposit(DepositRecordSaveReqVO createReqVO) {
+        // 插入
+        DepositRecordDO record = BeanUtils.toBean(createReqVO, DepositRecordDO.class);
+        recordMapper.insert(record);
+
+        // 返回
+        return record.getId();
     }
 
 }

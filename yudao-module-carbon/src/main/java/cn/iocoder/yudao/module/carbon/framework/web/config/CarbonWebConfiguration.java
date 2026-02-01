@@ -34,8 +34,8 @@ public class CarbonWebConfiguration {
     @Bean
     public GroupedOpenApi carbonOpenGroupedOpenApi() {
         return GroupedOpenApi.builder()
-                .group("carbon-open")
-                .pathsToMatch("/api/carbon/open/**")
+                .group("carbonApi")
+                .pathsToMatch("/api/carbon/**")
                 .addOperationCustomizer(buildOperationIdCustomizer())
                 .build();
     }

@@ -30,4 +30,9 @@ public interface EnterpriseEmissionMapper extends BaseMapperX<EnterpriseEmission
                 .orderByDesc(EnterpriseEmissionDO::getId));
     }
 
+    default List<EnterpriseEmissionDO> selectListByDepositStatus(Integer depositStatus) {
+        return selectList(new LambdaQueryWrapperX<EnterpriseEmissionDO>()
+                .eq(EnterpriseEmissionDO::getDepositStatus, depositStatus));
+    }
+
 }

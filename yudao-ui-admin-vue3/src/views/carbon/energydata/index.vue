@@ -249,7 +249,7 @@
         </template>
       </el-table-column>
       <!-- <el-table-column label="存证记录编号" align="center" prop="depositRecordId" /> -->
-      <el-table-column label="存证状态" align="center" prop="depositStatus">
+      <el-table-column label="存证状态" align="center" prop="depositStatus" width="85px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CHAIN_DEPOSIT_STATUS" :value="scope.row.depositStatus" />
         </template>

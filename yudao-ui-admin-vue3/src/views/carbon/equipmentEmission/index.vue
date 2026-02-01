@@ -210,31 +210,43 @@
       <!-- <el-table-column label="主键ID" align="center" prop="id" /> -->
 
       <!-- <el-table-column label="设备ID" align="center" prop="equipmentId" /> -->
-      <el-table-column label="设备编码" align="center" prop="equipmentCode" fixed="left" />
-      <el-table-column label="设备名称" align="center" prop="equipmentName" fixed="left" />
-      <el-table-column label="设备类型" align="center" prop="equipmentType" fixed="left" />
       <el-table-column
-        label="报告日期"
+        label="设备编码"
+        align="center"
+        prop="equipmentCode"
+        fixed="left"
+        width="120"
+      />
+      <el-table-column
+        label="设备名称"
+        align="center"
+        prop="equipmentName"
+        fixed="left"
+        width="140"
+      />
+      <el-table-column
+        label="设备类型"
+        align="center"
+        prop="equipmentType"
+        fixed="left"
+        width="160"
+      />
+      <el-table-column
+        label="上报日期"
         align="center"
         prop="reportDate"
         :formatter="dateFormatter2"
         fixed="left"
         width="100"
       />
-      <el-table-column
-        label="开始日期"
-        align="center"
-        prop="reportStartDate"
-        :formatter="dateFormatter2"
-        width="100"
-      />
-      <el-table-column
-        label="结束日期"
-        align="center"
-        prop="reportEndDate"
-        :formatter="dateFormatter2"
-        width="100"
-      />
+      <el-table-column label="报告日期" align="center" width="175">
+        <template #default="{ row }">
+          <div
+            >{{ formatDate(row.reportStartDate, 'YYYY-MM-DD') }}&nbsp;~&nbsp;
+            {{ formatDate(row.reportEndDate, 'YYYY-MM-DD') }}</div
+          >
+        </template>
+      </el-table-column>
       <!--  <el-table-column label="企业ID" align="center" prop="enterpriseId" />
       <el-table-column label="企业统一社会信用代码" align="center" prop="enterpriseCode" /> -->
       <el-table-column label="企业名称" align="center" prop="enterpriseName" width="170" />
@@ -270,7 +282,7 @@
         </template>
       </el-table-column> -->
       <!-- <el-table-column label="存证记录" align="center" prop="depositRecordId" /> -->
-      <el-table-column label="存证状态" align="center" prop="depositStatus">
+      <el-table-column label="存证状态" align="center" prop="depositStatus" width="85px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CHAIN_DEPOSIT_STATUS" :value="scope.row.depositStatus" />
         </template>
@@ -285,7 +297,7 @@
         :formatter="dateFormatter"
         width="160px"
       />
-      <el-table-column label="操作" align="center" min-width="120px" fixed="right">
+      <el-table-column label="操作" align="center" min-width="160px" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -295,6 +307,16 @@
           >
             编辑
           </el-button>
+          <el-button
+            link
+            type="danger"
+            @click="depositEquipmentEmission(scope.row.id)"
+            :disabled="scope.row.depositStatus !== 0"
+            v-hasPermi="['carbon:equipment-emission:query']"
+          >
+            存证
+          </el-button>
+
           <el-button
             link
             type="danger"
@@ -322,7 +344,7 @@
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { isEmpty } from '@/utils/is'
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
+import { dateFormatter, dateFormatter2, formatDate } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { EquipmentEmissionApi, EquipmentEmission } from '@/api/carbon/equipmentEmission'
 import EquipmentEmissionForm from './EquipmentEmissionForm.vue'
@@ -430,6 +452,14 @@ const handleExport = async () => {
   } finally {
     exportLoading.value = false
   }
+}
+
+const depositEquipmentEmission = async (id: number) => {
+  try {
+    await EquipmentEmissionApi.depositEquipmentEmission(id)
+    message.success(`存证提交成功`)
+    await getList()
+  } catch {}
 }
 
 /** 初始化 **/
