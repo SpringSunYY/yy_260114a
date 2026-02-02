@@ -4,7 +4,7 @@ import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.json.JsonUtils;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo.DepositCreateReqVO;
-import cn.iocoder.yudao.module.antchain.service.chain.ChainService;
+import cn.iocoder.yudao.module.antchain.service.chain.AntChainService;
 import cn.iocoder.yudao.module.carbon.controller.admin.productEmission.vo.ProductEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.productEmission.vo.ProductEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.api.productEmission.vo.ProductEmissionApiReqVO;
@@ -14,16 +14,13 @@ import cn.iocoder.yudao.module.carbon.core.biz.dto.emissionDetail.EmissionDetail
 import cn.iocoder.yudao.module.carbon.core.biz.dto.productEmission.ProductEmissionChainDTO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.productEmission.ProductEmissionDO;
-import cn.iocoder.yudao.module.carbon.dal.dataobject.workshopEmission.WorkshopEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.productEmission.ProductEmissionMapper;
 import cn.iocoder.yudao.module.carbon.enums.CarbonEmissionSourceTypeEnum;
 import cn.iocoder.yudao.module.carbon.enums.DepositBizTypeEnum;
 import cn.iocoder.yudao.module.carbon.enums.DepositStatusEnum;
 import cn.iocoder.yudao.module.carbon.enums.EmissionDataStatusEnum;
 import cn.iocoder.yudao.module.carbon.service.emissionDetail.EmissionDetailService;
-import com.alibaba.druid.filter.logging.Log4j2Filter;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -53,7 +50,7 @@ public class ProductEmissionServiceImpl implements ProductEmissionService {
     private EmissionDetailService emissionDetailService;
 
     @Resource
-    private ChainService chainService;
+    private AntChainService antChainService;
 
 
     @Override
@@ -214,7 +211,7 @@ public class ProductEmissionServiceImpl implements ProductEmissionService {
         createReqVO.setContent(content);
         log.info("完成创建存证信息，createReqVO: {}", createReqVO);
         log.info("完成创建车间碳排信息查询: {}, content: {}", productEmissionChain, content);
-        Long depositId = chainService.createDeposit(createReqVO);
+        Long depositId = antChainService.createDepositRecord(createReqVO);
         // 更新存证记录信息
         productEmissionDO.setDepositRecordId(depositId);
         productEmissionDO.setDepositStatus(DepositStatusEnum.PROCESSING.getCode());

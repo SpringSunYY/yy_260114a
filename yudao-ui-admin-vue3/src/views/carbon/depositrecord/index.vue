@@ -576,16 +576,10 @@ const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
-const chainData = ref({} as any) // 详情数据
-
 const upperChain = async (id: number) => {
   try {
-    chainData.value = await RecordApi.upperChain(id)
-    if (chainData.value.code == 0) {
-      message.success(`上链成功，哈希：${chainData.value.txHash}`)
-    } else {
-      message.error('上链失败，暂无交易哈希')
-    }
+    await RecordApi.upperChain(id)
+    message.success(`上链成功`)
     await getList()
   } catch {}
 }
@@ -597,6 +591,7 @@ const queryChain = async (txHash: string) => {
     await getList()
   } catch {}
 }
+
 const queryTransaction = async (txHash: string) => {
   try {
     await RecordApi.queryTransaction(txHash)

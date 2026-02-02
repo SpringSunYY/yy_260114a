@@ -153,6 +153,10 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <!-- 关键配置：包含 system scope 的依赖 -->
+                <configuration>
+                    <includeSystemScope>true</includeSystemScope>
+                </configuration>
                 <version>${spring.boot.version}</version>
                 <executions>
                     <execution>

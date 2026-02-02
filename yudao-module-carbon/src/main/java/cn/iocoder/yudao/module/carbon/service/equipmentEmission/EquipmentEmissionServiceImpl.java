@@ -5,7 +5,7 @@ import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.json.JsonUtils;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo.DepositCreateReqVO;
-import cn.iocoder.yudao.module.antchain.service.chain.ChainService;
+import cn.iocoder.yudao.module.antchain.service.chain.AntChainService;
 import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.EquipmentEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.equipmentEmission.vo.EquipmentEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.api.equipmentEmission.vo.EquipmentEmissionApiReqVO;
@@ -15,7 +15,6 @@ import cn.iocoder.yudao.module.carbon.core.biz.dto.emissionDetail.EmissionDetail
 import cn.iocoder.yudao.module.carbon.core.biz.dto.equipmentEmission.EquipmentEmissionChainDTO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.emissionDetail.EmissionDetailDO;
 import cn.iocoder.yudao.module.carbon.dal.dataobject.equipmentEmission.EquipmentEmissionDO;
-import cn.iocoder.yudao.module.carbon.dal.dataobject.productEmission.ProductEmissionDO;
 import cn.iocoder.yudao.module.carbon.dal.mysql.equipmentEmission.EquipmentEmissionMapper;
 import cn.iocoder.yudao.module.carbon.enums.CarbonEmissionSourceTypeEnum;
 import cn.iocoder.yudao.module.carbon.enums.DepositBizTypeEnum;
@@ -51,7 +50,7 @@ public class EquipmentEmissionServiceImpl implements EquipmentEmissionService {
     private EmissionDetailService emissionDetailService;
 
     @Resource
-    private ChainService chainService;
+    private AntChainService antChainService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -194,7 +193,7 @@ public class EquipmentEmissionServiceImpl implements EquipmentEmissionService {
         String content = JsonUtils.toJsonString(equipmentEmissionChain);
         createReqVO.setContent(content);
         log.info("完成创建设备碳排信息查询: {}, content: {}", equipmentEmissionChain, content);
-        Long depositId = chainService.createDeposit(createReqVO);
+        Long depositId = antChainService.createDepositRecord(createReqVO);
         // 更新存证记录信息
         equipmentEmissionDO.setDepositRecordId(depositId);
         equipmentEmissionDO.setDepositStatus(DepositStatusEnum.PROCESSING.getCode());

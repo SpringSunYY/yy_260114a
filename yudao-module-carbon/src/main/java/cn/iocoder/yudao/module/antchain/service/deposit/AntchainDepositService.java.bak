@@ -4,12 +4,6 @@
  */
 package cn.iocoder.yudao.module.antchain.service.deposit;
 
-import cn.iocoder.yudao.framework.common.pojo.PageResult;
-import cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo.*;
-import cn.iocoder.yudao.module.antchain.dal.dataobject.deposit.AntchainDepositRecordDO;
-
-import java.util.List;
-
 /**
  * 存证服务接口
  */
@@ -18,14 +12,12 @@ public interface AntchainDepositService {
     /**
      * 创建存证记录
      */
-    Long createDeposit(DepositCreateReqVO createReqVO);
+    // Long createDeposit(DepositCreateReqVO createReqVO);
 
     /**
      * 执行存证上链
      */
-    void executeDeposit(Long id);
-
-    void test(String  hash);
+    // void executeDeposit(Long id);
 
     /**
      * 查询存证记录

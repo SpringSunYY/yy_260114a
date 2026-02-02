@@ -1,96 +1,57 @@
 package cn.iocoder.yudao.module.antchain.service.chain;
 
-import cn.iocoder.yudao.module.antchain.util.DepositResult;
-import cn.iocoder.yudao.module.antchain.service.query.QueryResult;
+import cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo.DepositCreateReqVO;
+import cn.iocoder.yudao.module.carbon.dal.dataobject.deposit.DepositRecordDO;
 
 /**
- * 蚂蚁链服务接口
+ * 上链服务接口20260119
  */
-public interface AntchainService {
-
-    // ========== 存证相关 ==========
+public interface AntChainService {
 
     /**
-     * 异步存证到蚂蚁链
+     * 保存存证记录
+     *
+     * @param createReqVO 20260119
+     * @return Long 存证记录ID
      */
-    DepositResult depositToChain(String content, String orderId);
+    Long createDepositRecord(DepositCreateReqVO createReqVO);
 
     /**
-     * 同步存证到蚂蚁链
+     * 执行存证操作
+     *
+     * @param id 存证记录ID
+     * @return 存证结果
      */
-    DepositResult depositToChainSync(String content, String orderId);
+    String executeDeposit(Long id);
 
     /**
-     * 可靠存证（带重试机制）
+     * 根据交易Hash查询存证记录
+     * @param hash
+     *
+     * @return DepositRecordDO
      */
-    DepositResult reliableDeposit(String content, String orderId);
-
-    // ========== 查询相关 ==========
+    DepositRecordDO queryByChain(String hash);
 
     /**
-     * 根据交易哈希查询交易内容
+     * 根据交易Hash查询存证记录
+     * @param hash
+     *
+     * @return DepositRecordDO
      */
-    QueryResult queryTransactionByHash(String txHash);
+    void queryChainInfo(String hash);
 
     /**
-     * 根据交易哈希查询交易回执
+     * 根据交易Hash查询交易内容
+     * @param hash
+     *
+     * @return DepositRecordDO
      */
-    QueryResult queryReceiptByHash(String txHash);
+    DepositRecordDO queryTransaction(String hash);
 
     /**
-     * 根据订单ID查询交易内容
+     * 根据交易Hash查询交易回执内容
+     *
+     * @param hash 交易 hash
      */
-    QueryResult queryTransactionByOrderId(String orderId);
-
-    /**
-     * 根据订单ID查询交易回执
-     */
-    QueryResult queryReceiptByOrderId(String orderId);
-
-    /**
-     * 查询区块信息
-     */
-    // QueryResult queryBlock(Long blockNumber);
-
-    // ========== 账户相关 ==========
-
-    /**
-     * 查询账户余额
-     */
-    // QueryResult queryAccountBalance(String account);
-
-    /**
-     * 查询账户信息
-     */
-    // QueryResult queryAccountInfo(String account);
-
-    // ========== 验证相关 ==========
-
-    /**
-     * 验证链上数据
-     */
-    boolean verifyOnChain(String txHash, String expectedContentHash);
-
-    /**
-     * 验证存证有效性
-     */
-    boolean verifyDepositValidity(String txHash, String orderId, String contentHash);
-
-    // ========== 工具方法 ==========
-
-    /**
-     * 生成订单ID
-     */
-    String generateOrderId(String bizType);
-
-    /**
-     * 获取链状态
-     */
-    QueryResult getChainStatus();
-
-    /**
-     * 测试连接
-     */
-    boolean testConnection();
-
+    DepositRecordDO queryReceipt(String hash);
 }

@@ -36,15 +36,15 @@ public class EmissionDetailApiReqVO {
     @NotEmpty(message = "排放类型编码不能为空")
     private String emissionType;
 
-//    @Schema(description = "报告日期，支持格式：yyyy-MM-dd HH:mm:ss")
+//    @Schema(description = "报告日期，格式：yyyy-MM-dd HH:mm:ss")
 //    @JsonDeserialize(using = FlexibleDateTimeDeserializer.class)
 //    private LocalDateTime reportDate;
 //
-//    @Schema(description = "开始日期，支持格式：yyyy-MM-dd HH:mm:ss")
+//    @Schema(description = "开始日期，格式：yyyy-MM-dd HH:mm:ss")
 //    @JsonDeserialize(using = FlexibleDateTimeDeserializer.class)
 //    private LocalDateTime reportStartDate;
 //
-//    @Schema(description = "结束日期，支持格式：yyyy-MM-dd HH:mm:ss")
+//    @Schema(description = "结束日期，格式：yyyy-MM-dd HH:mm:ss")
 //    @JsonDeserialize(using = FlexibleDateTimeDeserializer.class)
 //    private LocalDateTime reportEndDate;
 

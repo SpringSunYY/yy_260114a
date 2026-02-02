@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -14,18 +15,6 @@ import java.util.List;
 @Schema(description = "外部接口 - 产品碳排放数据新增/修改 Request VO")
 @Data
 public class ProductEmissionApiReqVO {
-
-
-//    @Schema(description = "企业ID", example = "14763")
-//    private Long enterpriseId;
-
-    @Schema(description = "企业统一社会信用代码", requiredMode = Schema.RequiredMode.REQUIRED)
-    @NotEmpty(message = "企业统一社会信用代码不能为空")
-    private String enterpriseCode;
-
-    @Schema(description = "企业名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "XXX有限公司")
-    @NotEmpty(message = "企业名称不能为空")
-    private String enterpriseName;
 
     @Schema(description = "产品ID", example = "19592")
     private Long productId;
@@ -47,18 +36,29 @@ public class ProductEmissionApiReqVO {
     @Schema(description = "产品类别")
     private String productCategory;
 
-    @Schema(description = "上报日期（默认当前日期），支持格式：yyyy-MM-dd HH:mm:ss")
+    //    @Schema(description = "企业ID", example = "14763")
+//    private Long enterpriseId;
+
+    @Schema(description = "企业统一社会信用代码", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "企业统一社会信用代码不能为空")
+    private String enterpriseCode;
+
+    @Schema(description = "企业名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "XXX有限公司")
+    @NotEmpty(message = "企业名称不能为空")
+    private String enterpriseName;
+
+    @Schema(description = "上报日期（默认当前日期），格式：yyyy-MM-dd HH:mm:ss")
     @JsonDeserialize(using = FlexibleDateTimeDeserializer.class)
     private LocalDateTime reportDate;
 
-    @Schema(description = "报告开始日期，支持格式：yyyy-MM-dd HH:mm:ss")
+    @Schema(description = "报告开始日期，格式：yyyy-MM-dd HH:mm:ss")
     @JsonDeserialize(using = FlexibleDateTimeDeserializer.class)
-    @NotEmpty(message = "报告开始日期不能为空")
+    @NotNull(message = "报告开始日期不能为空")
     private LocalDateTime reportStartDate;
 
-    @Schema(description = "报告结束日期，支持格式：yyyy-MM-dd HH:mm:ss")
+    @Schema(description = "报告结束日期，格式：yyyy-MM-dd HH:mm:ss")
     @JsonDeserialize(using = FlexibleDateTimeDeserializer.class)
-    @NotEmpty(message = "报告结束日期不能为空")
+    @NotNull(message = "报告结束日期不能为空")
     private LocalDateTime reportEndDate;
 
     @Schema(description = "生产批次")
@@ -149,11 +149,11 @@ public class ProductEmissionApiReqVO {
     @Schema(description = "系统边界描述")
     private String systemBoundary;
 
-    @Schema(description = "备注", example = "随便")
+    @Schema(description = "备注")
     private String remark;
 
-    @Schema(description = "创建者")
-    private String creator;
+//    @Schema(description = "创建者")
+//    private String creator;
 
     @Schema(description = "碳排放明细列表")
     private List<EmissionDetailApiReqVO> emissionDetails;

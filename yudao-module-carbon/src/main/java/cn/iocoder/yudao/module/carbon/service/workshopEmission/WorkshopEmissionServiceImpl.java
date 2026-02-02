@@ -5,7 +5,7 @@ import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.framework.common.util.json.JsonUtils;
 import cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo.DepositCreateReqVO;
-import cn.iocoder.yudao.module.antchain.service.chain.ChainService;
+import cn.iocoder.yudao.module.antchain.service.chain.AntChainService;
 import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.workshopEmission.vo.WorkshopEmissionSaveReqVO;
 import cn.iocoder.yudao.module.carbon.api.workshopEmission.vo.WorkshopEmissionApiSaveReqVO;
@@ -52,7 +52,7 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
     private EmissionDetailService emissionDetailService;
 
     @Resource
-    private ChainService chainService;
+    private AntChainService antChainService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -216,7 +216,7 @@ public class WorkshopEmissionServiceImpl implements WorkshopEmissionService {
         String content = JsonUtils.toJsonString(workshopEmissionChain);
         createReqVO.setContent(content);
         log.info("完成创建车间碳排信息查询: {}, content: {}", workshopEmissionChain, content);
-        Long depositId = chainService.createDeposit(createReqVO);
+        Long depositId = antChainService.createDepositRecord(createReqVO);
         // 更新存证记录信息
         workshopEmissionDO.setDepositRecordId(depositId);
         workshopEmissionDO.setDepositStatus(DepositStatusEnum.PROCESSING.getCode());

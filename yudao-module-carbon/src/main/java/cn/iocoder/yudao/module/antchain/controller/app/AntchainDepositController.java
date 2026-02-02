@@ -2,11 +2,8 @@ package cn.iocoder.yudao.module.antchain.controller.app;
 
 import cn.iocoder.yudao.framework.common.pojo.CommonResult;
 import cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo.DepositCreateReqVO;
-import cn.iocoder.yudao.module.antchain.service.deposit.AntchainDepositService;
-import cn.iocoder.yudao.module.antchain.service.deposit.DepositFlowforkmsService;
+import cn.iocoder.yudao.module.antchain.service.chain.AntChainService;
 import cn.iocoder.yudao.module.antchain.service.query.QueryChainDataFlowforkmsService;
-import com.antfinancial.mychain.baas.tool.restclient.RestClient;
-import com.antfinancial.mychain.baas.tool.restclient.RestClientProperties;
 import com.antfinancial.mychain.baas.tool.restclient.model.ReceiptDecoration;
 import com.antfinancial.mychain.baas.tool.restclient.response.ReplyTransaction;
 import io.swagger.v3.oas.annotations.Operation;
@@ -14,7 +11,6 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,19 +30,16 @@ import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
 public class AntchainDepositController {
 
     @Resource
-    private AntchainDepositService antchainDepositService;
+    private AntChainService antChainService;
 
     @Resource
     private QueryChainDataFlowforkmsService queryChainDataFlowforkmsService;
-
-    @Resource
-    private DepositFlowforkmsService depositFlowforkmsService;
 
 
     @PostMapping("/create")
     @Operation(summary = "√ 创建存证")
     public CommonResult<Long> createDeposit(@Valid @RequestBody DepositCreateReqVO createReqVO) {
-        return success(antchainDepositService.createDeposit(createReqVO));
+        return success(antChainService.createDepositRecord(createReqVO));
     }
 
     /**

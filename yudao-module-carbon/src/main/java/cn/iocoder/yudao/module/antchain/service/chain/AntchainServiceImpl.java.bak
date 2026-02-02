@@ -6,7 +6,7 @@ import cn.iocoder.yudao.module.antchain.dal.dataobject.config.AntchainAccountCon
 import cn.iocoder.yudao.module.antchain.dal.mysql.config.AntchainAccountConfigMapper;
 import cn.iocoder.yudao.module.antchain.dal.mysql.deposit.AntchainDepositRecordMapper;
 import cn.iocoder.yudao.module.antchain.enums.ErrorCodeConstants;
-import cn.iocoder.yudao.module.antchain.service.deposit.result.DepositResult;
+import cn.iocoder.yudao.module.antchain.util.DepositResult;
 import cn.iocoder.yudao.module.antchain.service.query.QueryResult;
 import com.antfinancial.mychain.baas.tool.restclient.RestClient;
 import com.antfinancial.mychain.baas.tool.restclient.RestClientProperties;
@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.PostConstruct;
+import java.math.BigInteger;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Objects;
@@ -30,22 +31,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Slf4j
 public class AntchainServiceImpl implements AntchainService {
 
-    // ========== 配置属性 ==========
-
-    @Value("${mychain.rest.default-account:能碳数据可信存证}")
-    private String defaultAccountName;
-
-    @Value("${mychain.rest.default-chain:a00e36c5}")
-    private String defaultChainId;
 
     @Value("${mychain.rest.deposit-timeout:300}")
     private Integer depositTimeout;
 
-    @Value("${mychain.rest.max-retry:3}")
-    private Integer maxRetry;
-
-    @Value("${mychain.rest.retry-interval:1000}")
-    private Integer retryInterval;
 
     // ========== 依赖注入 ==========
 
@@ -55,73 +44,6 @@ public class AntchainServiceImpl implements AntchainService {
     @Autowired
     private RestClientProperties restClientProperties;
 
-    @Autowired
-    private AntchainAccountConfigMapper accountConfigMapper;
-
-    @Autowired
-    private AntchainDepositRecordMapper depositRecordMapper;
-
-    @PostConstruct
-    public void init() {
-        log.info("初始化蚂蚁链服务...");
-
-        try {
-            // 加载默认账户配置
-            loadDefaultAccountConfig();
-
-            // 测试连接
-            boolean connected = testConnection();
-            if (connected) {
-                log.info("蚂蚁链服务初始化成功，当前账户：{}，链ID：{}",
-                        currentAccountConfig.getAccountName(),
-                        currentAccountConfig.getChainId());
-            } else {
-                log.warn("蚂蚁链服务连接测试失败，请检查配置");
-            }
-        } catch (Exception e) {
-            log.error("蚂蚁链服务初始化失败", e);
-            throw new ServiceException(ErrorCodeConstants.ANTCHAIN_INIT_FAILE);
-        }
-    }
-
-    private void loadDefaultAccountConfig() {
-        // 先尝试从数据库加载
-        currentAccountConfig = accountConfigMapper
-                .selectByAccountAndChain(defaultAccountName, defaultChainId);
-
-        if (currentAccountConfig == null) {
-            log.warn("数据库中没有找到账户配置，使用配置文件中的默认配置");
-
-            // 使用配置文件中的配置
-            currentAccountConfig = new AntchainAccountConfigDO();
-            currentAccountConfig.setAccountName(restClientProperties.getAccount());
-            currentAccountConfig.setChainId(restClientProperties.getBizid());
-            currentAccountConfig.setTenantId(restClientProperties.getTenantid());
-            currentAccountConfig.setKmsId(restClientProperties.getKmsId());
-            currentAccountConfig.setAccessId(restClientProperties.getAccessId());
-            currentAccountConfig.setAccessKeyPath(restClientProperties.getAccessSecret());
-            currentAccountConfig.setRestUrl(restClientProperties.getRestUrl());
-            currentAccountConfig.setDefaultGas(50000L);
-            currentAccountConfig.setConfigType("KMS");
-
-            log.info("使用配置文件账户配置：{}", currentAccountConfig);
-        }
-
-        // 更新配置到 RestClientProperties
-        updateRestClientProperties(currentAccountConfig);
-    }
-
-    private void updateRestClientProperties(AntchainAccountConfigDO config) {
-        restClientProperties.setAccount(config.getAccountName());
-        restClientProperties.setBizid(config.getChainId());
-        restClientProperties.setTenantid(config.getTenantId());
-        restClientProperties.setKmsId(config.getKmsId());
-        restClientProperties.setAccessId(config.getAccessId());
-        restClientProperties.setAccessSecret(config.getAccessKeyPath());
-        restClientProperties.setRestUrl(config.getRestUrl());
-    }
-
-    // ========== 存证方法实现 ==========
 
     @Override
     public DepositResult depositToChain(String content, String orderId) {
@@ -143,9 +65,6 @@ public class AntchainServiceImpl implements AntchainService {
             // 处理响应
             processDepositResponse(result, resp);
 
-            // 更新使用统计
-            updateAccountUsage(true);
-
         } catch (Exception e) {
             log.error("异步存证失败，orderId: {}", orderId, e);
             handleDepositError(result, e);
@@ -155,96 +74,6 @@ public class AntchainServiceImpl implements AntchainService {
         log.info("异步存证完成，结果: {}", result.getFormattedResult());
 
         return result;
-    }
-
-    @Override
-    public DepositResult depositToChainSync(String content, String orderId) {
-        log.info("开始同步存证，orderId: {}", orderId);
-
-        DepositResult result = new DepositResult()
-                .setOrderId(orderId)
-                .setRequestTime(LocalDateTime.now());
-
-        try {
-            // 构建同步存证参数
-            CallRestBizParam callRestBizParam = buildDepositParam(content, orderId);
-
-            // 发送存证请求
-            BaseResp resp = restClient.chainCallForBiz(callRestBizParam);
-
-            // 处理响应
-            processDepositResponse(result, resp);
-
-            // 如果是处理中状态，轮询获取结果
-            if (result.getResultCode() == 104) {
-                result = pollDepositResult(orderId, result.getTxHash());
-            }
-
-            // 更新使用统计
-            updateAccountUsage(result.isSuccess());
-
-        } catch (Exception e) {
-            log.error("同步存证失败，orderId: {}", orderId, e);
-            handleDepositError(result, e);
-        }
-
-        result.setResponseTime(LocalDateTime.now());
-        log.info("同步存证完成，结果: {}", result.getFormattedResult());
-
-        return result;
-    }
-
-    @Override
-    public DepositResult reliableDeposit(String content, String orderId) {
-        log.info("开始可靠存证（带重试），orderId: {}", orderId);
-
-        DepositResult finalResult = null;
-        int retryCount = 0;
-
-        while (retryCount <= maxRetry) {
-            try {
-                if (retryCount > 0) {
-                    log.info("第 {} 次重试存证，orderId: {}", retryCount, orderId);
-                    Thread.sleep(retryInterval);
-                }
-
-                // 尝试存证
-                DepositResult attemptResult = depositToChain(content, orderId);
-
-                if (attemptResult.isSuccess()) {
-                    finalResult = attemptResult;
-                    break;
-                }
-
-                // 判断是否需要重试
-                if (attemptResult.needRetry()) {
-                    attemptResult.setRetryCount(retryCount);
-                    retryCount++;
-                    continue;
-                }
-
-                finalResult = attemptResult;
-                break;
-
-            } catch (Exception e) {
-                log.error("可靠存证第 {} 次尝试失败，orderId: {}", retryCount, orderId, e);
-                retryCount++;
-
-                if (retryCount > maxRetry) {
-                    finalResult = new DepositResult()
-                            .setOrderId(orderId)
-                            .setSuccess(false)
-                            .setErrorCode("MAX_RETRY_EXCEEDED")
-                            .setErrorMsg("超过最大重试次数");
-                }
-            }
-        }
-
-        if (finalResult != null) {
-            finalResult.setRetryCount(retryCount - 1);
-        }
-
-        return finalResult;
     }
 
     // ========== 查询方法实现 ==========
@@ -262,10 +91,10 @@ public class AntchainServiceImpl implements AntchainService {
             // 构建查询参数
             CallRestBizParam param = CallRestBizParam.builder()
                     .method(Method.QUERYTRANSACTION)
-                    .bizid(currentAccountConfig.getChainId())
-                    .tenantid(currentAccountConfig.getTenantId())
-                    .account(currentAccountConfig.getAccountName())
-                    .mykmsKeyId(currentAccountConfig.getKmsId())
+                    .bizid(restClientProperties.getBizid())
+                    .tenantid(restClientProperties.getTenantid())
+                    .account(restClientProperties.getAccount())
+                    .mykmsKeyId(restClientProperties.getKmsId())
                     .content(txHash)
                     .build();
 
@@ -299,10 +128,10 @@ public class AntchainServiceImpl implements AntchainService {
             // 构建查询参数
             CallRestBizParam param = CallRestBizParam.builder()
                     .method(Method.QUERYRECEIPT)
-                    .bizid(currentAccountConfig.getChainId())
-                    .tenantid(currentAccountConfig.getTenantId())
-                    .account(currentAccountConfig.getAccountName())
-                    .mykmsKeyId(currentAccountConfig.getKmsId())
+                    .bizid(restClientProperties.getBizid())
+                    .tenantid(restClientProperties.getTenantid())
+                    .account(restClientProperties.getAccount())
+                    .mykmsKeyId(restClientProperties.getKmsId())
                     .content(txHash)
                     .build();
 
@@ -336,10 +165,10 @@ public class AntchainServiceImpl implements AntchainService {
             // 构建查询参数
             CallRestBizParam param = CallRestBizParam.builder()
                     .method(Method.QUERYTRANSACTIONBIZ)
-                    .bizid(currentAccountConfig.getChainId())
-                    .tenantid(currentAccountConfig.getTenantId())
-                    .account(currentAccountConfig.getAccountName())
-                    .mykmsKeyId(currentAccountConfig.getKmsId())
+                    .bizid(restClientProperties.getBizid())
+                    .tenantid(restClientProperties.getTenantid())
+                    .account(restClientProperties.getAccount())
+                    .mykmsKeyId(restClientProperties.getKmsId())
                     .orderId(orderId)
                     .build();
 
@@ -373,10 +202,10 @@ public class AntchainServiceImpl implements AntchainService {
             // 构建查询参数
             CallRestBizParam param = CallRestBizParam.builder()
                     .method(Method.QUERYTRANSACTIONBIZ)
-                    .bizid(currentAccountConfig.getChainId())
-                    .tenantid(currentAccountConfig.getTenantId())
-                    .account(currentAccountConfig.getAccountName())
-                    .mykmsKeyId(currentAccountConfig.getKmsId())
+                    .bizid(restClientProperties.getBizid())
+                    .tenantid(restClientProperties.getTenantid())
+                    .account(restClientProperties.getAccount())
+                    .mykmsKeyId(restClientProperties.getKmsId())
                     .orderId(orderId)
                     .build();
 
@@ -396,6 +225,8 @@ public class AntchainServiceImpl implements AntchainService {
         result.setResponseTime(LocalDateTime.now());
         return result;
     }
+
+
 
     // ========== 验证方法实现 ==========
 
@@ -522,7 +353,7 @@ public class AntchainServiceImpl implements AntchainService {
             result.setSuccess(true)
                     .setData(Map.of(
                             "blockNumber", 123456,
-                            "chainId", currentAccountConfig.getChainId(),
+                            "chainId", restClientProperties.getBizid(),
                             "status", "running",
                             "timestamp", System.currentTimeMillis()
                     ));
@@ -552,43 +383,6 @@ public class AntchainServiceImpl implements AntchainService {
         }
     }
 
-    @Override
-    public AccountConfig getDefaultAccountConfig() {
-        return convertToAccountConfig(currentAccountConfig);
-    }
-
-    @Override
-    public boolean switchAccountConfig(String accountName, String chainId) {
-        log.info("切换账户配置，account: {}, chainId: {}", accountName, chainId);
-
-        try {
-            AntchainAccountConfigDO newConfig = accountConfigMapper
-                    .selectByAccountAndChain(accountName, chainId);
-
-            if (newConfig == null) {
-                log.error("找不到账户配置，account: {}, chainId: {}", accountName, chainId);
-                return false;
-            }
-
-            // 更新当前配置
-            currentAccountConfig = newConfig;
-            updateRestClientProperties(currentAccountConfig);
-
-            // 测试新配置
-            boolean connected = testConnection();
-            if (!connected) {
-                log.error("新账户配置连接测试失败");
-                return false;
-            }
-
-            log.info("账户配置切换成功");
-            return true;
-
-        } catch (Exception e) {
-            log.error("切换账户配置失败", e);
-            return false;
-        }
-    }
 
     // ========== 私有辅助方法 ==========
 
@@ -596,12 +390,11 @@ public class AntchainServiceImpl implements AntchainService {
         return CallRestBizParam.builder()
                 .method(Method.DEPOSIT)
                 .orderId(orderId)
-                .bizid(currentAccountConfig.getChainId())
-                .account(currentAccountConfig.getAccountName())
-                .tenantid(currentAccountConfig.getTenantId())
-                .mykmsKeyId(currentAccountConfig.getKmsId())
+                .bizid(restClientProperties.getBizid())
+                .tenantid(restClientProperties.getTenantid())
+                .account(restClientProperties.getAccount())
+                .mykmsKeyId(restClientProperties.getKmsId())
                 .content(content)
-                .gas(currentAccountConfig.getDefaultGas())
                 .build();
     }
 
@@ -699,8 +492,8 @@ public class AntchainServiceImpl implements AntchainService {
                             .setResultCode(0)
                             .setTxFinish(true)
                             .setTxSuccess(true)
-                            .setBlockNumber(((Number) receiptData.get("blockNumber")).longValue())
-                            .setGasUsed(((Number) receiptData.get("gasUsed")).longValue());
+                            .setBlockNumber((BigInteger) receiptData.get("blockNumber"))
+                            .setGasUsed((BigInteger) receiptData.get("gasUsed"));
 
                     log.info("轮询完成，存证成功，轮询次数: {}", pollCount);
                     break;
@@ -800,54 +593,4 @@ public class AntchainServiceImpl implements AntchainService {
         return "";
     }
 
-    private void updateAccountUsage(boolean success) {
-        if (currentAccountConfig.getId() == null) {
-            return; // 配置文件中的账户，不更新统计
-        }
-
-        currentAccountConfig.setLastUseTime(LocalDateTime.now());
-        currentAccountConfig.setTotalDepositCount(
-                currentAccountConfig.getTotalDepositCount() + 1);
-
-        if (success) {
-            currentAccountConfig.setSuccessDepositCount(
-                    currentAccountConfig.getSuccessDepositCount() + 1);
-        }
-
-        accountConfigMapper.updateById(currentAccountConfig);
-    }
-
-    private AccountConfig convertToAccountConfig(AntchainAccountConfigDO config) {
-        AccountConfig result = new AccountConfig();
-        result.setAccountName(config.getAccountName());
-        result.setChainId(config.getChainId());
-        result.setTenantId(config.getTenantId());
-        result.setKmsId(config.getKmsId());
-        result.setRestUrl(config.getRestUrl());
-        result.setConfigType(config.getConfigType());
-        result.setStatus(config.getStatus());
-        result.setDefaultGas(config.getDefaultGas());
-        result.setTotalDepositCount(config.getTotalDepositCount());
-        result.setSuccessDepositCount(config.getSuccessDepositCount());
-        result.setLastUseTime(config.getLastUseTime());
-        return result;
-    }
-
-    // ========== 内部类 ==========
-
-    @Data
-    public static class AccountConfig {
-        private String accountName;
-        private String chainId;
-        private String tenantId;
-        private String kmsId;
-        private String accessId;
-        private String restUrl;
-        private String configType;
-        private Integer status;
-        private Long defaultGas;
-        private Integer totalDepositCount;
-        private Integer successDepositCount;
-        private LocalDateTime lastUseTime;
-    }
 }

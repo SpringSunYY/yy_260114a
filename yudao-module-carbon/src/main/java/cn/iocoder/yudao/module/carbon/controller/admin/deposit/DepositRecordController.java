@@ -1,16 +1,10 @@
 package cn.iocoder.yudao.module.carbon.controller.admin.deposit;
 
-import cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo.DepositCreateReqVO;
-import cn.iocoder.yudao.module.antchain.controller.admin.deposit.vo.DepositRespVO;
-import cn.iocoder.yudao.module.antchain.service.chain.ChainService;
-import cn.iocoder.yudao.module.antchain.service.deposit.AntchainDepositService;
-import cn.iocoder.yudao.module.antchain.service.query.QueryChainDataFlowforkmsService;
+import cn.iocoder.yudao.module.antchain.service.chain.AntChainService;
 import cn.iocoder.yudao.module.carbon.controller.admin.deposit.vo.DepositRecordPageReqVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.deposit.vo.DepositRecordRespVO;
 import cn.iocoder.yudao.module.carbon.controller.admin.deposit.vo.DepositRecordSaveReqVO;
 import cn.iocoder.yudao.module.carbon.service.deposit.DepositRecordService;
-import com.antfinancial.mychain.baas.tool.restclient.model.ReceiptDecoration;
-import com.antfinancial.mychain.baas.tool.restclient.response.ReplyTransaction;
 import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import org.springframework.validation.annotation.Validated;
@@ -47,13 +41,7 @@ public class DepositRecordController {
     private DepositRecordService depositRecordService;
 
     @Resource
-    private QueryChainDataFlowforkmsService queryChainDataFlowforkmsService;
-
-    @Resource
-    private  AntchainDepositService antchainDepositService;
-
-    @Resource
-    private ChainService chainService;
+    private AntChainService antChainService;
 
     @PostMapping("/create")
     @Operation(summary = "创建存证记录")
@@ -123,7 +111,7 @@ public class DepositRecordController {
     @Operation(summary = "存证数据上链")
     @PreAuthorize("@ss.hasPermission('deposit:record:query')")
     public CommonResult<String> upperChain(@Valid @RequestParam("id") Long id) {
-        String hash = chainService.executeDeposit(id);
+        String hash = antChainService.executeDeposit(id);
         return success(hash);
     }
 
@@ -131,7 +119,7 @@ public class DepositRecordController {
     @Operation(summary = "存证数据上链")
     @PreAuthorize("@ss.hasPermission('deposit:record:query')")
     public CommonResult<Boolean> queryChain(@Valid String hash) {
-        chainService.queryChainInfo(hash);
+        antChainService.queryChainInfo(hash);
         return success(true);
     }
 
@@ -139,7 +127,7 @@ public class DepositRecordController {
     @Operation(summary = "存证数据上链")
     @PreAuthorize("@ss.hasPermission('deposit:record:query')")
     public CommonResult<DepositRecordRespVO> queryTransaction(@Valid String hash) {
-        DepositRecordDO record = chainService.queryTransaction(hash);
+        DepositRecordDO record = antChainService.queryTransaction(hash);
         return success(BeanUtils.toBean(record, DepositRecordRespVO.class));
     }
 
@@ -148,7 +136,7 @@ public class DepositRecordController {
     @PostMapping("/query-receipt")
     @Operation(summary = "查询上链交易回执20260119")
     public CommonResult<DepositRecordRespVO> queryReceipt(@Valid String hash) {
-        DepositRecordDO record = chainService.queryReceipt(hash);
+        DepositRecordDO record = antChainService.queryReceipt(hash);
         return success(BeanUtils.toBean(record, DepositRecordRespVO.class));
     }
 

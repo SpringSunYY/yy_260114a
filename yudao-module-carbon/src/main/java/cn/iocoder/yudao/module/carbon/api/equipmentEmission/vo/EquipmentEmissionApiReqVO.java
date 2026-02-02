@@ -17,6 +17,23 @@ import java.util.List;
 public class EquipmentEmissionApiReqVO {
 
 
+
+
+    @Schema(description = "设备ID", example = "120")
+    private Long equipmentId;
+
+    @Schema(description = "设备编码", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "设备编码不能为空")
+    private String equipmentCode;
+
+    @Schema(description = "设备名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "自动装配机")
+    @NotEmpty(message = "设备名称不能为空")
+    private String equipmentName;
+
+    @Schema(description = "设备类型", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "设备类型不能为空")
+    private String equipmentType;
+
     @Schema(description = "企业ID", example = "12589")
     private Long enterpriseId;
 
@@ -24,7 +41,7 @@ public class EquipmentEmissionApiReqVO {
     @NotEmpty(message = "企业统一社会信用代码不能为空")
     private String enterpriseCode;
 
-    @Schema(description = "企业名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "张三")
+    @Schema(description = "企业名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "XXX有限公司")
     @NotEmpty(message = "企业名称不能为空")
     private String enterpriseName;
 
@@ -35,33 +52,18 @@ public class EquipmentEmissionApiReqVO {
     @NotEmpty(message = "车间编码不能为空")
     private String workshopCode;
 
-    @Schema(description = "设备ID", example = "120")
-    private Long equipmentId;
-
-    @Schema(description = "设备编码", requiredMode = Schema.RequiredMode.REQUIRED)
-    @NotEmpty(message = "设备编码不能为空")
-    private String equipmentCode;
-
-    @Schema(description = "设备名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "张三")
-    @NotEmpty(message = "设备名称不能为空")
-    private String equipmentName;
-
-    @Schema(description = "设备类型", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
-    @NotEmpty(message = "设备类型不能为空")
-    private String equipmentType;
-
-    @Schema(description = "上报日期（默认当前日期），支持格式：yyyy-MM-dd HH:mm:ss")
+    @Schema(description = "上报日期（默认当前日期），格式：yyyy-MM-dd HH:mm:ss")
     @JsonDeserialize(using = FlexibleDateTimeDeserializer.class)
     private LocalDateTime reportDate;
 
-    @Schema(description = "报告开始日期，支持格式：yyyy-MM-dd HH:mm:ss")
+    @Schema(description = "报告开始日期，格式：yyyy-MM-dd HH:mm:ss")
     @JsonDeserialize(using = FlexibleDateTimeDeserializer.class)
-    @NotEmpty(message = "报告开始日期不能为空")
+    @NotNull(message = "报告开始日期不能为空")
     private LocalDateTime reportStartDate;
 
-    @Schema(description = "报告结束日期，支持格式：yyyy-MM-dd HH:mm:ss")
+    @Schema(description = "报告结束日期，格式：yyyy-MM-dd HH:mm:ss")
     @JsonDeserialize(using = FlexibleDateTimeDeserializer.class)
-    @NotEmpty(message = "报告结束日期不能为空")
+    @NotNull(message = "报告结束日期不能为空")
     private LocalDateTime reportEndDate;
 
     @Schema(description = "额定功率")
@@ -135,26 +137,26 @@ public class EquipmentEmissionApiReqVO {
     @Schema(description = "单位产出碳排放")
     private BigDecimal unitEmission;
 
-    @Schema(description = "数据来源")
-    private String dataSource;
+//    @Schema(description = "数据来源")
+//    private String dataSource;
 
-    @Schema(description = "数据状态", example = "1")
-    private Integer dataStatus;
+//    @Schema(description = "数据状态", example = "1")
+//    private Integer dataStatus;
 
-    @Schema(description = "存证记录", example = "6921")
-    private Long depositRecordId;
+//    @Schema(description = "存证记录", example = "6921")
+//    private Long depositRecordId;
+//
+//    @Schema(description = "存证状态", example = "1")
+//    private Integer depositStatus;
 
-    @Schema(description = "存证状态", example = "1")
-    private Integer depositStatus;
-
-    @Schema(description = "备注", example = "随便")
+    @Schema(description = "备注")
     private String remark;
 
     @Schema(description = "扩展数据")
     private String extData;
 
-    @Schema(description = "创建者")
-    private String creator;
+//    @Schema(description = "创建者")
+//    private String creator;
 
     @Schema(description = "碳排放明细列表")
     private List<EmissionDetailApiReqVO> emissionDetails;
