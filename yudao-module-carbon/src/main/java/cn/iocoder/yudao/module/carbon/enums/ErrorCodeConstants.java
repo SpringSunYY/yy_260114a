@@ -64,8 +64,11 @@ public interface ErrorCodeConstants {
 
     // ========== APIKEY信息 ==========
     ErrorCode API_KEY_NOT_EXISTS = new ErrorCode(1001000101, "APIKEY信息不存在");
-    ErrorCode API_KEY_STATUS_2 = new ErrorCode(1001000102, "APIKEY状态异常");
+    ErrorCode API_KEY_STATUS_DISABLED = new ErrorCode(1001000102, "APIKEY状态异常");
 
     ErrorCode DEPOSIT_RECORD_NOT_EXISTS = new ErrorCode(1001000101, "碳排存证信息不存在");
+
+    // ========== 碳排账户配置 TODO 补充编号 ==========
+    ErrorCode ACCOUNT_NOT_EXISTS = new ErrorCode(1001001101, "碳排账户配置不存在");
 
 }

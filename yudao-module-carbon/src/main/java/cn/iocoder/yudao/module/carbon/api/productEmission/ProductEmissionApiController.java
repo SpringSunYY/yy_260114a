@@ -1,4 +1,4 @@
-package cn.iocoder.yudao.module.carbon.controller.open.productEmission;
+package cn.iocoder.yudao.module.carbon.api.productEmission;
 
 import cn.iocoder.yudao.framework.common.pojo.CommonResult;
 import cn.iocoder.yudao.module.carbon.api.productEmission.vo.ProductEmissionApiReqVO;

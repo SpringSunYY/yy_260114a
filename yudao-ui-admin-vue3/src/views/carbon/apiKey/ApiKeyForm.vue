@@ -17,7 +17,7 @@
           <el-form-item label="状态" prop="status">
             <el-radio-group v-model="formData.status">
               <el-radio
-                v-for="dict in getStrDictOptions(DICT_TYPE.CARBON_API_KEY_STATUS)"
+                v-for="dict in getStrDictOptions(DICT_TYPE.CARBON_COMMON_STATUS)"
                 :key="dict.value"
                 :label="dict.value"
               >

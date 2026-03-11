@@ -28,7 +28,7 @@ public class ApiKeyDO extends BaseDO {
     @TableId
     private Long id;
     /**
-     * 名称
+     * 企业名称
      */
     private String name;
     /**
@@ -44,6 +44,7 @@ public class ApiKeyDO extends BaseDO {
      * SK
      */
     private String secretAccessKey;
+
     /**
      * 备注
      */

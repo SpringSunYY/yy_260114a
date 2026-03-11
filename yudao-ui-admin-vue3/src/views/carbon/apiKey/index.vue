@@ -29,7 +29,7 @@
       <el-form-item label="状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
           <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.CARBON_API_KEY_STATUS)"
+            v-for="dict in getStrDictOptions(DICT_TYPE.CARBON_COMMON_STATUS)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -114,7 +114,7 @@
       <el-table-column label="AK" align="center" prop="accessKeyId" width="280px" />
       <el-table-column label="状态" align="center" prop="status">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CARBON_API_KEY_STATUS" :value="scope.row.status" />
+          <dict-tag :type="DICT_TYPE.CARBON_COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" width="180px" />

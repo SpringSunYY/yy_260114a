@@ -41,9 +41,6 @@ public class AntChainServiceImpl implements AntChainService {
     @Autowired
     private DepositEncryptService depositEncryptService;
 
-
-    // ========== 依赖注入 ==========
-
     @Autowired
     private RestClient restClient;
 
@@ -206,7 +203,6 @@ public class AntChainServiceImpl implements AntChainService {
 
             BaseResp resp = restClient.chainCallForBiz(callRestBizParam);
             log.info("[查询交易内容] , hash is: {}, BaseResp: {}", hash, resp.toString());
-            log.info("[查询交易内容] Code: {}, data is: {}, hash is: {}", resp.getCode(), resp.getData(), hash);
             // 2. 如果交易信息显示已确认，则直接返回
             // 解析返回的交易内容
             transaction = JSON.parseObject(resp.getData(), ReplyTransaction.class);
@@ -228,10 +224,13 @@ public class AntChainServiceImpl implements AntChainService {
         return record;
     }
 
-// TODO 需要完善
+
     public void queryChainInfo(String hash){
         queryTransaction(hash);
         queryReceipt(hash);
+
+
+
     }
     /**
      * 根据交易Hash查询交易回执内容
@@ -293,5 +292,7 @@ public class AntChainServiceImpl implements AntChainService {
         }
         return record;
     }
+
+
 
 }

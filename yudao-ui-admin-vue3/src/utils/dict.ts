@@ -250,7 +250,7 @@ export enum DICT_TYPE {
   IOT_OTA_TASK_RECORD_STATUS = 'iot_ota_task_record_status', // IoT OTA 记录状态
 
   CARBON_ENTERPRISE_INDUSTRY = 'carbon_enterprise_industry', // 所属行业
-  CARBON_COMMON_STATUS = 'carbon_common_status', // 企业状态
+  CARBON_COMMON_STATUS = 'carbon_common_status', // 碳排通用状态
   CARBON_WORKSHOP_TYPE = 'carbon_workshop_type', // 车间类型
   CARBON_WORKSHOP_STATUS = 'carbon_workshop_status', // 车间状态
   CARBON_EQUIPMENT_STATUS = 'carbon_equipment_status', // 设备状态
@@ -267,8 +267,7 @@ export enum DICT_TYPE {
 
   CHAIN_DEPOSIT_STATUS = 'chain_deposit_status', // 数据上链状态 0-未存证 1-存证中 2-存证成功 3-存证失败
   CARBON_EMISSION_SOURCE_TYPE = 'carbon_emission_source_type',
-  CARBON_CARBON_ENTERPRISE = 'carbon_carbon_enterprise', // 碳排放权归属企业
   CHAIN_DEPOSIT_VERIFY_STATUS = 'chain_deposit_verify_status', // 存证验证状态 0-未验证 1-验证通过 2-验证失败
   CARBON_DEPOSIT_BIZ_TYPE = 'carbon_deposit_biz_type', // 存证业务类型
-  CARBON_API_KEY_STATUS = 'carbon_api_key_status'
+  CARBON_ACCOUNT_CONFIG_TYPE = 'carbon_account_config_type' // 账户配置类型
 }
